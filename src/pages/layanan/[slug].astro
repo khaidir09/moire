@@ -1,0 +1,63 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { getServices } from "../../content/services-data";
+import Marketing from "../../layouts/Marketing.astro";
+export async function getStaticPaths() {
+  return (await getServices()).map(({ id, data }) => ({
+    params: { slug: id },
+    props: { service: data },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { service } = Astro.props;
+---
+
+<Marketing title={service.title} description={service.description}>
+  <a class="inline-flex py-4 font-bold text-primary underline" href="/layanan">
+    ← Semua layanan
+  </a>
+  <header class="rounded-lg bg-primary p-6 text-surface lg:p-12">
+    <h1 class="text-display font-extrabold leading-tight tracking-tight">
+      {service.title}
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg">{service.problem}</p>
+  </header>
+  <div class="grid gap-8 py-12 md:grid-cols-2">
+    {(
+      [
+        ["Usulan hasil kerja", service.deliverables],
+        ["Di luar cakupan", service.exclusions],
+      ] as const
+    ).map(([title, items]) => (
+      <section class="border-t-2 border-primary pt-5">
+        <h2>{title}</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-muted">
+          {items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <section class="grid gap-6 rounded-lg bg-dark p-6 text-surface md:grid-cols-[2fr_3fr] lg:p-12">
+    <h2>Proses kerja</h2>
+    <ol class="list-decimal space-y-4 pl-6 marker:font-bold marker:text-accent">
+      {service.steps.map((step) => (
+        <li class="pl-2">{step}</li>
+      ))}
+    </ol>
+  </section>
+  <a
+    class="my-8 inline-flex rounded-sm bg-accent px-5 py-4 font-extrabold text-dark hover:underline"
+    href="/#konsultasi"
+  >
+    Siapkan konsultasi
+  </a>
+</Marketing>
+<style>
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+</style>

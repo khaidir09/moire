@@ -1,0 +1,19 @@
+{
+  "order": 4,
+  "title": "Pertumbuhan terpadu",
+  "description": "Satukan iklan, konten, website, dan tindak lanjut penjualan dalam satu rencana kampanye.",
+  "problem": "Iklan mendatangkan kunjungan, tetapi tim pemasaran dan penjualan belum tahu kanal mana yang menghasilkan percakapan relevan.",
+  "deliverables": [
+    "Rencana kampanye lintas kanal",
+    "Peta alur dari iklan ke penjualan",
+    "Laporan evaluasi dan prioritas eksperimen"
+  ],
+  "exclusions": ["Anggaran media dan operasional tim penjualan"],
+  "steps": [
+    "Sepakati kriteria calon pelanggan yang sesuai.",
+    "Selaraskan pesan iklan, konten, dan halaman tujuan.",
+    "Luncurkan kampanye dan tinjau kualitas permintaan.",
+    "Uji satu perbaikan berdasarkan hasil evaluasi."
+  ],
+  "draft": false
+}

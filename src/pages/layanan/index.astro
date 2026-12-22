@@ -1,0 +1,46 @@
+---
+import Marketing from "../../layouts/Marketing.astro";
+import { getServices } from "../../content/services-data";
+const services = await getServices();
+---
+
+<Marketing title="Layanan pemasaran digital">
+  <header class="rounded-lg bg-primary p-6 text-surface lg:p-12">
+    <h1 class="text-display font-extrabold leading-tight tracking-tight">
+      Layanan pemasaran digital
+    </h1>
+    <p class="mt-4 max-w-xl text-lg">
+      Pilih kendala yang paling dekat dengan kondisi bisnis Anda untuk melihat
+      usulan pekerjaan dan batasannya.
+    </p>
+  </header>
+  <ul class="my-8">
+    {services.map(({ id, data }) => (
+      <li class="border-b border-muted/40">
+        <a
+          href={`/layanan/${id}`}
+          class="group grid items-center gap-3 py-8 md:grid-cols-[2fr_3fr_auto] md:gap-8"
+        >
+          <h2 class="flex justify-between text-2xl font-extrabold tracking-tight text-primary group-hover:underline lg:text-3xl">
+            {data.title}
+            <span aria-hidden="true" class="md:hidden">
+              →
+            </span>
+          </h2>
+          <p class="leading-relaxed text-muted">{data.problem}</p>
+          <span
+            class="hidden text-3xl text-primary md:block"
+            aria-hidden="true"
+          >
+            →
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {!services.length && (
+    <a href="/#konsultasi" class="underline">
+      Belum ada layanan yang tersedia. Lihat panduan konsultasi.
+    </a>
+  )}
+</Marketing>

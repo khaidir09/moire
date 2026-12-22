@@ -1,0 +1,163 @@
+---
+import Marketing from "../layouts/Marketing.astro";
+import { getServices } from "../content/services-data";
+const services = await getServices();
+const steps = [
+  [
+    "Petakan perjalanan pelanggan",
+    "Dari mana orang mengenal bisnis Anda? Telusuri langkah mereka sampai menghubungi tim penjualan.",
+  ],
+  [
+    "Bangun satu kampanye",
+    "Satukan pesan iklan, konten sosial, dan halaman tujuan dengan satu ajakan yang jelas.",
+  ],
+  [
+    "Ukur dan perbaiki",
+    "Bandingkan jumlah kunjungan dengan pertanyaan yang relevan. Uji perubahan di titik yang paling banyak ditinggalkan.",
+  ],
+];
+---
+
+<Marketing title="Agensi kreatif dan pemasaran digital">
+  <section class="grid items-center rounded-lg bg-primary text-surface md:grid-cols-[56%_44%]">
+    <div class="p-6 md:pr-0 lg:p-12 lg:pr-0">
+      <p class="mb-6 text-sm font-bold">Agensi kreatif dan pemasaran digital</p>
+      <h1 class="text-display font-extrabold leading-[1.07] tracking-[-0.055em]">
+        Ubah perhatian audiens menjadi peluang penjualan.
+      </h1>
+      <p class="my-6 max-w-lg leading-relaxed lg:text-lg">
+        Kami memadukan strategi pemasaran, konten kreatif, dan website agar Anda
+        bisa mengukur kampanye mana yang mendatangkan calon pelanggan.
+      </p>
+      <a
+        class="inline-flex items-center gap-5 rounded-sm bg-accent px-5 py-4 font-extrabold text-dark hover:bg-surface focus-visible:outline-white"
+        href="#konsultasi"
+      >
+        Siapkan konsultasi <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <svg
+      viewBox="0 0 480 480"
+      class="w-full text-accent max-md:h-52 max-md:mb-4"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 48 }, (_, i) => (
+        <ellipse
+          cx="240"
+          cy="204"
+          rx="204"
+          ry="102"
+          transform={`rotate(${i * 7.5} 240 240)`}
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        />
+      ))}
+    </svg>
+  </section>
+  {services.length > 0 && (
+    <section id="layanan" tabindex="-1" class="py-12 lg:py-24">
+      <h2>Layanan yang saling terhubung</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {services.slice(0, 3).map(({ id, data }) => (
+          <article class="border-t-2 border-primary pt-5">
+            <h3>
+              <a
+                class="inline-flex min-h-11 items-center hover:underline"
+                href={`/layanan/${id}`}
+              >
+                {data.title}
+              </a>
+            </h3>
+            <p>{data.description}</p>
+          </article>
+        ))}
+      </div>
+      <a
+        class="mt-6 inline-flex py-3 font-bold text-primary underline"
+        href="/layanan"
+      >
+        Jelajahi semua layanan
+      </a>
+    </section>
+  )}
+  <section
+    id="proses"
+    tabindex="-1"
+    class="grid gap-8 rounded-lg bg-dark p-6 text-surface md:grid-cols-[2fr_3fr] lg:p-12"
+  >
+    <h2>Proses kerja</h2>
+    <ol class="grid gap-8">
+      {steps.map(([name, description], i) => (
+        <li class="flex gap-4">
+          <span class="text-2xl font-bold text-accent">0{i + 1}</span>
+          <div>
+            <h3>{name}</h3>
+            <p class="text-paper">{description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section
+    id="faq"
+    tabindex="-1"
+    class="grid gap-8 py-12 md:grid-cols-[2fr_3fr] lg:py-24"
+  >
+    <h2>Pertanyaan umum</h2>
+    <div>
+      {[
+        [
+          "Apakah perlu membuat website baru?",
+          "Belum tentu. Periksa dulu apakah pengunjung bisa memahami penawaran dan menemukan cara menghubungi Anda dari ponsel.",
+        ],
+        [
+          "Bagaimana mengukur hasil kampanye?",
+          "Catat sumber setiap pertanyaan dan berapa yang berlanjut ke percakapan penjualan. Klik tombol kontak saja belum menunjukkan adanya permintaan.",
+        ],
+      ].map(([q, a]) => (
+        <details class="border-b border-muted/40 py-3">
+          <summary class="cursor-pointer py-3 text-lg font-bold">{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section
+    id="konsultasi"
+    tabindex="-1"
+    class="rounded-lg bg-accent p-6 lg:p-12"
+  >
+    <h2>Siapkan konsultasi</h2>
+    <p class="mt-4 max-w-2xl text-lg">
+      Catat produk yang ingin Anda pasarkan, siapa calon pembelinya, dan satu
+      kendala utama. Bawa contoh kampanye terakhir agar kita bisa membahas apa
+      yang perlu diperbaiki.
+    </p>
+    <a class="mt-4 inline-flex py-3 font-bold underline" href="/kontak">
+      Buka pratinjau formulir
+    </a>
+  </section>
+</Marketing>
+<style>
+  h2 {
+    font-size: clamp(1.75rem, 3.5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+  }
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  h3 + p,
+  details p {
+    margin-top: 0.75rem;
+    line-height: 1.7;
+  }
+  article p,
+  details p {
+    color: var(--color-muted);
+  }
+</style>

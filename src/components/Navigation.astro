@@ -1,0 +1,69 @@
+---
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  ["Beranda", "/"],
+  ["Layanan", "/layanan"],
+  ["Tentang", "/tentang"],
+  ["Proses", "/#proses"],
+  ["FAQ", "/#faq"],
+  ["Kontak", "/kontak"],
+];
+---
+
+<nav aria-label="Utama" class="font-bold">
+  {["desktop", "mobile"].map((mode) => {
+    const list = (
+      <ul class="md:flex md:flex-wrap md:gap-4 lg:gap-6">
+        {links.map(([label, href]) => (
+          <li>
+            <a
+              class="flex min-h-11 items-center hover:underline aria-[current]:text-primary"
+              aria-current={
+                current === href
+                  ? "page"
+                  : href === "/layanan" && current.startsWith("/layanan/")
+                    ? "location"
+                    : undefined
+              }
+              href={href}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+    return mode === "desktop" ? (
+      <div class="hidden md:block">{list}</div>
+    ) : (
+      <details class="md:hidden">
+        <summary class="cursor-pointer py-3">Menu</summary>
+        <div class="absolute inset-x-0 z-10 rounded-md bg-surface p-6 shadow-lg">
+          {list}
+        </div>
+      </details>
+    );
+  })}
+</nav>
+<script>
+  const menu = document.querySelector("nav details");
+  if (menu instanceof HTMLDetailsElement) {
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (
+        event.target instanceof Element &&
+        (!menu.contains(event.target) || event.target.closest("a"))
+      )
+        menu.open = false;
+    });
+    document.addEventListener("focusin", (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target))
+        menu.open = false;
+    });
+  }
+</script>

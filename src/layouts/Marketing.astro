@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import { site } from "../config/site";
+import Navigation from "../components/Navigation.astro";
+interface Props {
+  title: string;
+  description?: string;
+}
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    {Astro.props.description && (
+      <meta name="description" content={Astro.props.description} />
+    )}
+    <title>{Astro.props.title} · Pratinjau internal</title>
+  </head>
+  <body class="mx-auto w-[90%] max-w-content">
+    <a
+      href="#utama"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-surface focus:p-4"
+    >
+      Lewati ke konten utama
+    </a>
+    <header
+      id="atas"
+      class="relative flex items-center justify-between py-3 md:py-5"
+    >
+      <p class="flex items-center gap-2 text-sm font-bold text-muted">
+        <span class="size-2 rounded-full bg-primary"></span>Pratinjau internal
+      </p>
+      <Navigation />
+    </header>
+    <main id="utama" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm font-bold">
+      <p>Strategi, kreativitas, dan teknologi</p>
+      <a class="py-3 underline" href="/privasi">
+        Privasi (draf)
+      </a>
+      <a class="py-3 underline" href="#atas">
+        Kembali ke atas ↑
+      </a>
+    </footer>
+  </body>
+</html>

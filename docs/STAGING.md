@@ -1,0 +1,27 @@
+# Batch 3H · Preflight dan staging terbatas
+
+23 Desember 2026 · [ADR 0009](adr/0009-staging.md) · **Aktivasi ditahan**. Belum ada perubahan infrastruktur. Templat tidak menerapkan kontrol akses.
+
+## Kandidat dan GitHub Actions
+
+- **PASS**. Pohon awal 3G `1c2a7a29ad3a9bbc4622902b9ea829c3fa391761` cocok. `git ls-remote --symref origin HEAD refs/heads/main` dan API cabang menunjukkan basis `9e1d5383c3f0944a699704b210670335a12f59eb`. Kandidat 3H menambahkan pemeriksaan TypeScript ke job verify, templat, pengujian dan dokumentasi. Usulan pesan commit untuk seluruh indeks adalah `feat: prepare Astro marketing site and protected lead integration for staging review`.
+- **Risiko publikasi**. Saat pemeriksaan, `gh repo view` menunjukkan repositori publik. Cabang main tidak dilindungi dan API aturan cabang mengembalikan daftar kosong. Push cabang fitur juga memublikasikan kode. Tinjau hak publikasi seluruh isi termasuk PRD, dokumen, migrasi dan artefak. Setelah diizinkan, gunakan cabang tinjauan dan PR. Sarankan proteksi main dan pemeriksaan wajib verify setelah job tersedia.
+- **PASS pin**. `git ls-remote` pada repositori resmi masing-masing mencocokkan seluruh SHA di [ci.yml](../.github/workflows/ci.yml) dengan tag checkout v7.0.1, setup-node v7.2.0 dan upload-artifact v7.0.2. Workflow berjalan pada push dan pull_request, hanya meminta contents read, tidak memakai rahasia penyedia dan tidak melakukan deploy. Gunakan fixture sintetis karena laporan Playwright diunggah selama tujuh hari.
+- **NOT VERIFIED**. `gh api` untuk actions/workflows dan actions/runs menunjukkan nol workflow dan nol run di remote. Endpoint actions/permissions dan actions/permissions/workflow mengembalikan 403 untuk token saat ini. Status Actions tidak dapat disimpulkan. Pemilik perlu memastikan kebijakan mengizinkan Actions, tiga action yang dipatok dan runner Ubuntu 24.04. Sesudah push yang disetujui, cocokkan SHA head pada run push, periksa job verify, log, laporan dan hasil PR sebelum merge. Jangan menaruh rahasia staging dalam job PR.
+
+## Pemetaan konfigurasi
+
+[Templat kosong](staging.example.json) adalah inventaris untuk operator. Jangan mengisinya di Git atau mengimpornya ke aplikasi. Gunakan pengaturan terpisah per lingkungan. Jangan aktifkan WORKER_SMOKE, GA atau Clarity.
+
+| Kelompok | Target dan syarat sebelum aktivasi                                                                                                                                                                                                                                                                                                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| build    | PUBLIC_TURNSTILE_SITE_KEY dibaca saat build halaman kontak. Biarkan kosong untuk pratinjau. Untuk uji terintegrasi gunakan site key khusus hostname staging dan build ulang.                                                                                                                                                         |
+| worker   | PUBLIC_SITE_URL adalah origin HTTPS staging, dibaca saat runtime meski berawalan PUBLIC_. SUPABASE_URL harus menunjuk proyek staging https://&lt;ref&gt;.supabase.co. LEAD_PRIVACY_VERSION berisi versi uji 1–64 karakter. LEAD_FROM_EMAIL adalah pengirim terverifikasi dan LEAD_NOTIFICATION_EMAIL hanya inbox uji yang disetujui. |
+| secrets  | Simpan SUPABASE_SERVICE_ROLE_KEY proyek staging, TURNSTILE_SECRET_KEY pasangan widget, LEAD_RATE_SECRET acak minimal 32 karakter dan RESEND_API_KEY terbatas sebagai empat rahasia Worker berbeda. Jangan masukkan dalam build, log atau laporan.                                                                                    |
+
+## Urutan verifikasi setelah otorisasi
+
+1. **D06**. Catat pemilik, anggaran, kuota, region dan identitas proyek tanpa nilai rahasia. Siapkan Worker staging terpisah. Jangan gunakan nama Worker dasar sebagai target tanpa memverifikasi akun dan lingkungan. Batasi host dengan Cloudflare Access untuk penguji berizin saja. Tutup akses langsung dan URL alternatif termasuk workers.dev dan preview.
+2. **Tanpa binding**. Verifikasi dari sesi anonim bahwa halaman dan POST /api/leads tidak mencapai aplikasi. Dari sesi berizin periksa HTTPS, header, noindex, ketiadaan /__probe dan /sistem-visual, mode pratinjau dan 503 untuk POST valid seorigin tanpa konfigurasi. Hentikan bila ada jalur publik. Noindex dan kunci widget kosong tidak mengamankan API.
+3. **Database dan penyedia**. Ikuti [urutan migrasi dan matriks](STAGE_3.md) dengan izin terpisah, backup dan T09 sebelum jalur tulis. Setelah izin integrasi sintetis, cocokkan endpoint, ingress IP, hostname dan action lead_submit. Periksa CSP report-only untuk widget serta SPF/DKIM dan inbox uji. Pasang binding lengkap terakhir karena API dapat aktif terlepas dari mode UI.
+4. **Gerbang Stage 3**. Uji ulang T03–T10/T14 melalui jaringan. Catat revisi, waktu, pemeriksa dan bukti tersanitasi per ID. Saat gagal, blokir akses, nonaktifkan binding server, pulihkan Worker kompatibel dan lakukan [rekonsiliasi](RUNBOOK.md). Jangan otomatis membalik migrasi. D04 dan D05 tetap diperlukan untuk pengunjung nyata.
