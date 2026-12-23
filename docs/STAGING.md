@@ -134,3 +134,9 @@ Uji langsung melalui modul aplikasi ke Supabase staging dan Resend menghasilkan 
 Versi `244ee289-8f4d-46ab-8ef5-0988a5564467` menggantikan versi integrasi pertama pada 100% trafik staging. Nama dan tipe binding serta nilai variabel teks tetap sama. Enam pemeriksaan Access anonim lulus. Pada percobaan yang dilaporkan sebelum perbaikan, widget menunggu interaksi dan Network belum memperlihatkan POST /api/leads. Penyebab kegagalan awal setelah verifikasi belum diketahui.
 
 Widget memakai ukuran fleksibel mulai lebar kontainer 300 px dan mode ringkas di bawahnya. Uji lokal Playwright 5/5 dengan simulasi penyedia mencakup batas waktu interaktif pada viewport 921 × 642, isian tetap tersedia dan tepat satu POST setelah percobaan ulang berhasil. Tes unit 48/48 dan Astro check lulus. Uji ulang melalui sesi Access berizin dengan widget asli masih diperlukan.
+
+### Perbaikan fetch Worker 23 Desember 2026
+
+Pada 15.07 WITA, Turnstile mencatat dua verifikasi Android berhasil. Pada menit yang sama Worker menerima dua permintaan tanpa subrequest. Reproduksi lokal di workerd menunjukkan bahwa mode redirect error ditolak sebelum koneksi keluar pada konfigurasi ini. Versi `b222db1d-2101-424e-8d9d-d51013d55b7c` memakai mode manual untuk Supabase, Siteverify dan Resend sehingga kredensial tidak diteruskan ke lokasi pengalihan.
+
+Uji bundel dengan fetch asli ke server HTTP lokal menghasilkan 201 untuk enam panggilan sukses dan 503 tanpa mengikuti redirect 307 pada pembatas. Pemeriksaan Access anonim lulus 6/6 setelah deployment. Uji ulang browser berizin masih diperlukan. Kode 600010 di sisi browser merupakan kegagalan terpisah sebelum POST.

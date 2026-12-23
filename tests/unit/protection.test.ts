@@ -160,7 +160,7 @@ it("T03 T06 only captures after rate and Siteverify on each attempt", async () =
     expect(url).toBe(
       "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     );
-    expect(options?.redirect).toBe("error");
+    expect(options?.redirect).toBe("manual");
     expect(options?.signal).toBeDefined();
     expect(String(options?.body)).toBe(
       "secret=synthetic-turnstile&response=synthetic-token",
@@ -168,5 +168,19 @@ it("T03 T06 only captures after rate and Siteverify on each attempt", async () =
     expect(String(mock.mock.calls[offset + 2][0])).toContain(
       "/rpc/capture_lead",
     );
+  }
+});
+
+it("stops before capture on redirects from the limiter or Siteverify", async () => {
+  const redirect = () => Response.redirect("https://example.org/other", 307);
+  const mock = transport()
+    .mockResolvedValueOnce(redirect())
+    .mockResolvedValueOnce(Response.json(0))
+    .mockResolvedValueOnce(redirect());
+  expect((await submit()).status).toBe(503);
+  expect((await submit()).status).toBe(503);
+  expect(mock).toHaveBeenCalledTimes(3);
+  for (const [, options] of mock.mock.calls) {
+    expect(options?.redirect).toBe("manual");
   }
 });

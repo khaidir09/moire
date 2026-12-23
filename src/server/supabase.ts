@@ -33,7 +33,7 @@ export async function rpc(
   const { SUPABASE_URL: origin, SUPABASE_SERVICE_ROLE_KEY: key } = config;
   const response = await transport(new URL("/rest/v1/rpc/" + name, origin), {
     method: "POST",
-    redirect: "error",
+    redirect: "manual",
     signal: AbortSignal.timeout(4000),
     headers: {
       "Content-Type": "application/json",
