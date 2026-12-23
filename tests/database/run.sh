@@ -67,3 +67,23 @@ for pid in "${pids[@]}"; do wait "$pid"; done
 [[ $(grep -hx 0 "$dir"/claim* | wc -l) == 4 ]]
 "${sql[@]}" -f tests/database/notifications.sql
 echo 'PASS T08: exclusive claim, failure, stale pending recovery, terminal sent and grants'
+
+# Restore data into a freshly migrated database. A full schema restore would
+# bring back the default anon grants that the migrations revoke.
+createdb -h "$dir" -U postgres restored
+restored=(psql -X -h "$dir" -U postgres -d restored -v ON_ERROR_STOP=1 -qAt)
+"${restored[@]}" <<'SQL'
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+SQL
+for migration in supabase/migrations/*.sql; do
+  "${restored[@]}" -f "$migration"
+done
+pg_dump -h "$dir" -U postgres -d postgres -Fc --data-only --table=public.leads -f "$dir/leads.dump"
+pg_restore -h "$dir" -U postgres -d restored --data-only --single-transaction --exit-on-error "$dir/leads.dump"
+rows="select count(*), md5(string_agg(l::text, E'\n' order by id)) from public.leads l"
+expected=$("${sql[@]}" -c "$rows")
+[[ $expected != 0\|* && $("${restored[@]}" -c "$rows") == "$expected" ]]
+"${restored[@]}" -f tests/database/verify-staging.sql
+[[ $("${restored[@]}" -c "set role service_role; select public.capture_lead('$payload','v1')->>'outcome'") == retry ]]
+echo 'PASS restore: identical leads, grants intact and idempotency preserved'

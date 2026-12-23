@@ -101,3 +101,7 @@ Situs tetap noindex sampai domain disetujui dan gerbang rilis terpenuhi. Lihat [
 ## Stage 5 · Hardening
 
 Header keamanan, CSP, perbaikan aksesibilitas serta batas ukuran halaman sudah diuji secara lokal dan dikonfirmasi penguji di staging. Lihat [bukti dan sisa pekerjaan](docs/STAGE_5.md).
+
+## Stage 6 · Persiapan rilis
+
+Rilis ditahan. Lihat [daftar periksa](docs/STAGE_6.md), [deployment dan pemulihan](docs/DEPLOYMENT.md), [arsitektur](docs/ARCHITECTURE.md), [pengembangan](docs/DEVELOPMENT.md) dan [changelog](CHANGELOG.md).
