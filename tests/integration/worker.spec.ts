@@ -18,7 +18,7 @@ test("Pratinjau statis", async ({ page }, info) => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Ubah perhatian audiens menjadi peluang penjualan.",
+      "Kerja repetitif berkurang, bisnis makin jalan.",
     );
     await page.evaluate(() => document.fonts.ready);
     expect(
@@ -72,7 +72,7 @@ test("T13 pembesaran CSS 200% dan CTA seluler", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  const cta = page.getByRole("link", { name: "Siapkan konsultasi" });
+  const cta = page.getByRole("link", { name: "Ceritakan tugas Anda" });
   await expect(cta).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.evaluate(() => (document.body.style.zoom = "2"));
