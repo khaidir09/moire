@@ -1,6 +1,6 @@
 # Fondasi situs agensi
 
-Batch 3G · [Audit Stage 3](docs/STAGE_3.md) · [Formulir kontak](docs/adr/0007-contact.md) · [Panduan operator](docs/RUNBOOK.md) · [Kontrak API](docs/API.md) · [Database](docs/DATABASE.md) · [Status Stage 2](docs/STAGE_2.md). Beranda, [katalog dan detail layanan](docs/CONTENT_GUIDE.md) di /layanan, halaman 404, `/tentang`, `/kontak` dan `/privasi` tersedia untuk tinjauan lokal. Contoh visual Stage 1 tersedia di /sistem-visual hanya saat dev. Lihat [ADR 0002](docs/adr/0002-marketing.md). Identitas bisnis dan kontak masih kosong. Jangan publikasikan build ini. Tag noindex tidak membatasi akses.
+Batch 3I · [Persiapan staging](docs/STAGING.md) · [Audit Stage 3](docs/STAGE_3.md) · [Formulir kontak](docs/adr/0007-contact.md) · [Panduan operator](docs/RUNBOOK.md) · [Kontrak API](docs/API.md) · [Database](docs/DATABASE.md) · [Status Stage 2](docs/STAGE_2.md). Beranda, [katalog dan detail layanan](docs/CONTENT_GUIDE.md) di /layanan, halaman 404, `/tentang`, `/kontak` dan `/privasi` tersedia untuk tinjauan lokal. Contoh visual Stage 1 tersedia di /sistem-visual hanya saat dev. Lihat [ADR 0002](docs/adr/0002-marketing.md). Identitas bisnis dan kontak masih kosong. Jangan publikasikan build ini. Tag noindex tidak membatasi akses.
 
 ## Menjalankan proyek
 
@@ -84,4 +84,12 @@ Audit penuh lokal kembali bersih setelah [override terbatas untuk SVGO](docs/adr
 
 ## Batch 3H · Kandidat dan preflight
 
-Lihat [hasil pemeriksaan GitHub dan persiapan staging](docs/STAGING.md). Templat kosong hanya untuk pemetaan konfigurasi. CI jarak jauh dan staging belum terverifikasi.
+Lihat [hasil pemeriksaan GitHub dan persiapan staging](docs/STAGING.md). Templat kosong hanya untuk pemetaan konfigurasi. CI main lulus setelah merge PR #1. Status aktivasi terbaru tercatat pada bagian 3I.
+
+## Batch 3I · Staging terbatas
+
+Gunakan [panduan pemeriksaan offline](docs/STAGING.md) untuk menyiapkan enam nilai nonrahasia dengan `pnpm --silent staging:check --template`. Hasil pemeriksaan tidak mengaktifkan integrasi.
+
+### Cloudflare staging
+
+Integrasi sintetis aktif di balik Cloudflare Access. Enam uji anonim lulus. Pengiriman melalui browser dengan Turnstile asli masih perlu dikonfirmasi. Lihat [bukti deployment dan batas verifikasi](docs/STAGING.md). Jalankan `pnpm staging:build` untuk membangun ulang pratinjau secara lokal tanpa deployment.

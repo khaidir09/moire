@@ -1,5 +1,5 @@
 import { checkFields } from "./validate";
-import { challenge } from "./turnstile";
+import { challenge, VerificationError } from "./turnstile";
 
 const controls = {
   name: ["nama", "Nama harus terdiri dari 2–100 karakter."],
@@ -116,8 +116,10 @@ export function initContact(form: HTMLFormElement) {
       }
       button.textContent = "Memverifikasi…";
       status.textContent =
-        "Selesaikan verifikasi keamanan untuk mengirim isian.";
-      const turnstileToken = await challenge(container, sitekey);
+        "Jika kotak verifikasi muncul, centang untuk mengirim isian.";
+      const turnstileToken = await challenge(container, sitekey, (message) => {
+        status.textContent = message;
+      });
       verifying = false;
       button.textContent = "Mengirim…";
       status.textContent =
@@ -188,7 +190,9 @@ export function initContact(form: HTMLFormElement) {
             "Pengiriman belum terkonfirmasi. Coba lagi tanpa mengubah isian agar tidak terkirim dua kali.",
           );
       }
-    } catch {
+    } catch (error) {
+      if (verifying && error instanceof VerificationError)
+        return feedback(error.message);
       feedback(
         verifying
           ? "Verifikasi tidak selesai. Periksa koneksi dan coba lagi."

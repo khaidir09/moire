@@ -23,6 +23,7 @@ SQL
 for migration in supabase/migrations/*.sql; do
   "${sql[@]}" -f "$migration"
 done
+"${sql[@]}" -f tests/database/verify-staging.sql
 if [[ ${1:-} == --browser ]]; then
   shift
   MOIRE_TEST_SOCKET="$dir" pnpm exec playwright test "$@"

@@ -13,6 +13,8 @@ async function prepare(page: Page, first = "callback", target = url) {
  render(el,options){
  if(options.action!=='lead_submit'||options.sitekey!=='synthetic-local-widget') throw Error('Unexpected widget');
  const count=++n;
+ options['before-interactive-callback']();
+ el.dataset.size=options.size;
  const btn=document.createElement('button');
  btn.type='button';
  btn.textContent='Verifikasi uji';
@@ -178,4 +180,35 @@ test("T05 T07 script failure recovers and unconfigured Worker refuses capture", 
   await expect(page.locator("#email")).toHaveValue("sample@example.com");
   await expect(page.locator("#privasi")).toBeChecked();
   await expect(button).toBeEnabled();
+});
+
+test("Turnstile guides the user and recovers from an interactive timeout before posting", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 921, height: 642 });
+  const { button, widget, status } = await prepare(page, "timeout-callback");
+  let posts = 0;
+  await page.route("**/api/leads", (route) => {
+    posts++;
+    return route.fulfill({
+      status: 201,
+      json: { ok: true, requestId: "test" },
+    });
+  });
+  await button.click();
+  await expect(status).toContainText("Centang kotak");
+  await expect(page.locator("#challenge")).toHaveAttribute(
+    "data-size",
+    "flexible",
+  );
+  await widget.click();
+  await expect(status).toContainText("waktu habis");
+  expect(posts).toBe(0);
+  await expect(page.locator("#pesan")).toHaveValue(
+    "Diskusi strategi pemasaran",
+  );
+  await button.click();
+  await widget.click();
+  await expect(status).toContainText("sudah diterima");
+  expect(posts).toBe(1);
 });
