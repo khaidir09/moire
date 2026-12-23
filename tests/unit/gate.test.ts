@@ -10,7 +10,7 @@ const env = {
   SUPABASE_URL: "https://fixture.supabase.co",
   SUPABASE_SERVICE_ROLE_KEY: "fixture-service-key",
   LEAD_PRIVACY_VERSION: "test-v1",
-  LEAD_RATE_SECRET: "fixture-rate-secret-with-32-characters",
+  LEAD_RATE_SECRET: "synthetic-rate-material".repeat(2),
   TURNSTILE_SECRET_KEY: "fixture-turnstile-secret",
   RESEND_API_KEY: "fixture-mail-key",
   LEAD_FROM_EMAIL: "from@example.com",
