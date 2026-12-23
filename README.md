@@ -92,4 +92,4 @@ Gunakan [panduan pemeriksaan offline](docs/STAGING.md) untuk menyiapkan enam nil
 
 ### Cloudflare staging
 
-Integrasi sintetis aktif di balik Cloudflare Access. Enam uji anonim lulus. Pengiriman melalui browser dengan Turnstile asli masih perlu dikonfirmasi. Lihat [bukti deployment dan batas verifikasi](docs/STAGING.md). Jalankan `pnpm staging:build` untuk membangun ulang pratinjau secara lokal tanpa deployment.
+Integrasi sintetis aktif di balik Cloudflare Access. Enam uji anonim lulus. Pengiriman melalui browser dengan Turnstile asli lulus pada 23 Desember 2026 (T03). T04, T09 dan T14 juga lulus. Sisa T05 serta T06–T08 dan T10 masih menunggu bukti staging. Lihat [bukti deployment dan batas verifikasi](docs/STAGING.md). Jalankan `pnpm staging:build` untuk membangun ulang pratinjau secara lokal tanpa deployment.
