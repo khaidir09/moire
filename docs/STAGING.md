@@ -180,3 +180,13 @@ unset CF_ACCESS_SESSION
 3. Pastikan jumlah baris tidak berubah. Catat waktu dan requestId tanpa cookie.
 
 T05 untuk token kedaluwarsa, replay, hostname dan action salah memerlukan pengujian terpisah. T06, T07, T08 dan T10 masih terbuka.
+
+## Stage 5 · Deployment hardening 23 Desember 2026
+
+Versi `66c84298-c63a-4423-9f5e-4a27d39a8a9b` dari revisi `6aa6d62` menerima 100% trafik staging. Versi diunggah tanpa trafik lebih dahulu. Binding dan tanggal kompatibilitasnya sama dengan `b222db1d-2101-424e-8d9d-d51013d55b7c`, yang menjadi titik rollback. Enam pemeriksaan Access anonim lulus sebelum dan sesudah deployment.
+
+Penguji mengonfirmasi pemeriksaan header di konsol dan pengiriman formulir setelah login, serta pengujian di iPhone tanpa masalah. Kode HTTP, requestId, baris database dan versi iOS tidak direkam.
+
+Konsol mencatat satu blokir CSP, yaitu `static.cloudflareinsights.com/beacon.min.js`. Skrip Cloudflare Web Analytics ini tidak ada di kode atau hasil build. Penyisipan otomatis dari Cloudflare adalah penyebab yang paling mungkin, pengaturan zona belum diperiksa. Pertahankan blokir ini. Analitik belum disetujui (D05) dan FR10 melarang pelacak opsional tanpa persetujuan. Agar konsol bersih, pemilik zona dapat mengecualikan hostname staging di dasbor Web Analytics. Periksa hal yang sama pada domain produksi.
+
+**NOT VERIFIED** untuk pemeriksaan ulang workers.dev dan URL versi.

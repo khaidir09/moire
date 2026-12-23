@@ -1,6 +1,6 @@
 # Stage 5 · Hardening
 
-23 Desember 2026 · Dimulai atas permintaan pengguna sebelum gerbang Stage 3 dan Stage 4 terpenuhi. Basis 588bc22, belum di-deploy. [Skenario Stage 3 yang ditunda](STAGE_3.md#status-gerbang-staging) dan [keputusan Stage 4](STAGE_4.md#yang-masih-diperlukan) tetap menahan rilis.
+23 Desember 2026 · Dimulai atas permintaan pengguna sebelum gerbang Stage 3 dan Stage 4 terpenuhi. Basis 588bc22. Aktif di [staging](STAGING.md#stage-5--deployment-hardening-23-desember-2026), dengan pemeriksaan setelah login dikonfirmasi penguji. [Skenario Stage 3 yang ditunda](STAGE_3.md#status-gerbang-staging) dan [keputusan Stage 4](STAGE_4.md#yang-masih-diperlukan) tetap menahan rilis.
 
 ## Batch 5A · Header keamanan dan CSP
 
@@ -10,7 +10,7 @@ Satu sumber di `src/config/headers.ts` dipakai dua jalur. Build menulis `_header
 - Server dev tidak memasang CSP karena hot reload memakai gaya dan skrip inline. Uji CSP memakai hasil build.
 - HSTS belum dipasang sampai domain produksi terverifikasi (D01).
 
-**PASS lokal**: widget Turnstile asli dengan kunci uji publik Cloudflare, mode otomatis dan interaktif, tanpa pelanggaran CSP. CSP langsung ditegakkan di lokal, mode report-only tidak dipakai. **NOT VERIFIED** di staging. Periksa konsol saat pengiriman pertama setelah deployment.
+**PASS lokal**: widget Turnstile asli dengan kunci uji publik Cloudflare, mode otomatis dan interaktif, tanpa pelanggaran CSP. CSP langsung ditegakkan di lokal, mode report-only tidak dipakai. **PASS staging** menurut konfirmasi penguji. Satu-satunya blokir yang dilaporkan adalah [skrip Cloudflare Web Analytics](STAGING.md#stage-5--deployment-hardening-23-desember-2026), yang memang belum disetujui.
 
 ## Batch 5B · Aksesibilitas
 
@@ -20,7 +20,7 @@ Temuan yang diperbaiki:
 - Pesan kesalahan formulir memakai `aria-errormessage` yang tidak valid menurut axe. Kini memakai `aria-describedby` tanpa menghapus petunjuk isian.
 - Judul privasi melebar melewati layar 320 px saat jarak teks diperbesar.
 
-**PASS lokal** untuk aturan axe WCAG 2.2 AA pada halaman, menu terbuka, FAQ terbuka dan formulir salah isi. **NOT VERIFIED** untuk pembaca layar, Safari dan perangkat fisik.
+**PASS lokal** untuk aturan axe WCAG 2.2 AA pada halaman, menu terbuka, FAQ terbuka dan formulir salah isi. Penguji mengonfirmasi formulir staging berjalan di iPhone. **NOT VERIFIED** untuk pembaca layar dan Safari desktop.
 
 ## Batch 5C · Kinerja
 
@@ -43,11 +43,10 @@ Favicon titik biru mengikuti penanda di header dan menghilangkan 404 `/favicon.i
 
 ## Batch 5D · Persetujuan pelacakan
 
-FR10 dan T12. Tidak ada analitik, sehingga spanduk persetujuan tidak ditampilkan. Uji smoke memastikan halaman tidak memanggil pihak ketiga dan tidak menulis cookie atau penyimpanan lokal. Skenario persetujuan diberikan **NOT VERIFIED** sampai D05 memutuskan analitik.
+FR10 dan T12. Tidak ada analitik, sehingga spanduk persetujuan tidak ditampilkan. Uji smoke memastikan halaman tidak memanggil pihak ketiga dan tidak menulis cookie atau penyimpanan lokal. Uji lokal tidak mencakup skrip yang disisipkan Cloudflare. Di staging skrip tersebut diblokir CSP. Skenario persetujuan diberikan **NOT VERIFIED** sampai D05 memutuskan analitik.
 
 ## Yang masih diperlukan
 
-1. Persetujuan untuk deployment ke staging, lalu pemeriksaan header dan pengiriman formulir di sana.
-2. Pemeriksaan manual Safari atau iPhone dan satu pembaca layar.
-3. D05, pendiri: keputusan GA4 atau Clarity.
-4. Sisa T05 serta T06, T07, T08 dan T10 di staging.
+1. Pemeriksaan dengan satu pembaca layar, misalnya VoiceOver di iPhone.
+2. D05, pendiri: keputusan analitik, termasuk Cloudflare Web Analytics, GA4 atau Clarity.
+3. Sisa T05 serta T06, T07, T08 dan T10 di staging.
