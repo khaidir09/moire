@@ -91,3 +91,7 @@ Semua baris berstatus **belum diuji di staging**. Jalur bukti relatif terhadap `
 | T04, T14     | PASS, [uji jaringan dan nol insert](STAGING.md#uji-penolakan-dan-batas-laju-23-desember-2026)                   |
 | T05          | SEBAGIAN, origin asing dan token salah lulus. Token kedaluwarsa, replay, hostname dan action salah NOT VERIFIED |
 | T06–T08, T10 | NOT VERIFIED                                                                                                    |
+
+**Ditunda atas permintaan pengguna, 23 Desember 2026.** Sisa T05 serta T06, T07, T08 dan T10 belum diuji di staging. Penundaan ini tidak meluluskan gerbang. Semuanya wajib lulus sebelum rilis atau menerima data nyata.
+
+T06 dan T05 untuk token kedaluwarsa, replay dan action salah dapat dijalankan dengan `scripts/staging-duplicates.js`. Tempel skrip di konsol halaman kontak staging, tutup DevTools, lalu klik Mulai. Skrip lulus uji lokal dengan SQL nyata dan penyedia simulasi. Uji ini menambah satu prospek sintetis dan mengirim satu email ke inbox uji.

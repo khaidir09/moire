@@ -1,6 +1,7 @@
 ---
 import Marketing from "../layouts/Marketing.astro";
 import { getServices } from "../content/services-data";
+import { whatsapp } from "../config/whatsapp";
 const services = await getServices();
 const steps = [
   [
@@ -18,7 +19,10 @@ const steps = [
 ];
 ---
 
-<Marketing title="Agensi kreatif dan pemasaran digital">
+<Marketing
+  title="Agensi kreatif dan pemasaran digital"
+  description="Padukan strategi pemasaran, konten kreatif, dan website untuk mengukur kampanye mana yang mendatangkan calon pelanggan."
+>
   <section class="grid items-center rounded-lg bg-primary text-surface md:grid-cols-[56%_44%]">
     <div class="p-6 md:pr-0 lg:p-12 lg:pr-0">
       <p class="mb-6 text-sm font-bold">Agensi kreatif dan pemasaran digital</p>
@@ -134,9 +138,20 @@ const steps = [
       kendala utama. Bawa contoh kampanye terakhir agar kita bisa membahas apa
       yang perlu diperbaiki.
     </p>
-    <a class="mt-4 inline-flex py-3 font-bold underline" href="/kontak">
-      Buka pratinjau formulir
-    </a>
+    <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-bold">
+      {whatsapp && (
+        <a
+          class="inline-flex min-h-11 items-center rounded-sm bg-dark px-5 py-3 text-surface hover:underline"
+          href={whatsapp.href}
+          rel="noreferrer"
+        >
+          Chat WhatsApp
+        </a>
+      )}
+      <a class="inline-flex py-3 underline" href="/kontak">
+        Buka pratinjau formulir
+      </a>
+    </div>
   </section>
 </Marketing>
 <style>

@@ -2,8 +2,15 @@ import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import mdx from "@astrojs/mdx";
 import tailwind from "@tailwindcss/vite";
+import { indexableSite } from "./src/config/seo.ts";
+import { site } from "./src/config/site.ts";
+
+const staging =
+  process.env.STAGING_PREVIEW === "1" ||
+  process.env.STAGING_INTEGRATION === "1";
 
 export default defineConfig({
+  site: indexableSite(site, staging),
   adapter: cloudflare({ imageService: "compile" }),
   session: false,
   integrations: [

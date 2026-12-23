@@ -1,6 +1,7 @@
 ---
 import Marketing from "../layouts/Marketing.astro";
 import { getServices } from "../content/services-data";
+import { whatsapp } from "../config/whatsapp";
 const services = await getServices();
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
 ---
@@ -25,9 +26,25 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
           Gunakan data contoh.{" "}
           {sitekey
             ? "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi."
-            : "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman dan WhatsApp belum tersedia, sehingga Anda tidak akan menerima balasan."}
+            : "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman formulir belum tersedia, sehingga Anda tidak akan menerima balasan dari isian ini."}
         </p>
       </div>
+      {whatsapp && (
+        <div class="mt-8 border-t border-white/50 pt-6">
+          <h2 class="text-xl font-bold">WhatsApp</h2>
+          <p class="mt-3 leading-relaxed">
+            Tanyakan kebutuhan pemasaran Anda lewat percakapan. Hindari mengirim
+            informasi sensitif.
+          </p>
+          <a
+            class="mt-4 inline-flex min-h-11 items-center rounded-sm bg-accent px-5 py-3 font-extrabold text-dark hover:underline focus-visible:outline-white"
+            href={whatsapp.href}
+            rel="noreferrer"
+          >
+            Chat {whatsapp.label}
+          </a>
+        </div>
+      )}
     </header>
     <form
       method="dialog"
@@ -41,8 +58,10 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
       <noscript>
         <p>
           Aktifkan JavaScript untuk memeriksa isian dan menjalankan verifikasi
-          jika pengiriman tersedia. Kontak alternatif belum tersedia. Anda tetap
-          bisa membaca{" "}
+          jika pengiriman tersedia.{" "}
+          {whatsapp &&
+            "Anda juga bisa menghubungi kami lewat tautan WhatsApp di halaman ini."}{" "}
+          Anda tetap bisa membaca{" "}
           <a href="/privasi" class="underline">
             draf privasi
           </a>

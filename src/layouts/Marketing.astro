@@ -1,11 +1,18 @@
 ---
 import "../styles/global.css";
 import { site } from "../config/site";
+import { canonical } from "../config/seo";
 import Navigation from "../components/Navigation.astro";
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  index?: boolean;
 }
+const { title, description, index = true } = Astro.props;
+const brand = site.brand ?? "Pratinjau internal";
+const fullTitle = title + " · " + brand;
+const url =
+  Astro.site && index ? canonical(Astro.url.pathname, Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -13,11 +20,20 @@ interface Props {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
-    {Astro.props.description && (
-      <meta name="description" content={Astro.props.description} />
+    {!url && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    {url && (
+      <>
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="id_ID" />
+        <meta property="og:site_name" content={brand} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+      </>
     )}
-    <title>{Astro.props.title} · Pratinjau internal</title>
   </head>
   <body class="mx-auto w-[90%] max-w-content">
     <a
@@ -31,7 +47,11 @@ interface Props {
       class="relative flex items-center justify-between py-3 md:py-5"
     >
       <p class="flex items-center gap-2 text-sm font-bold text-muted">
-        <span class="size-2 rounded-full bg-primary"></span>Pratinjau internal
+        <span class="size-2 rounded-full bg-primary"></span>
+        {brand}
+        {!Astro.site && site.brand && (
+          <span class="font-normal">Pratinjau internal</span>
+        )}
       </p>
       <Navigation />
     </header>
@@ -39,7 +59,9 @@ interface Props {
       <slot />
     </main>
     <footer class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm font-bold">
-      <p>Strategi, kreativitas, dan teknologi</p>
+      <p>
+        {site.brand && site.brand + " · "}Strategi, kreativitas, dan teknologi
+      </p>
       <a class="py-3 underline" href="/privasi">
         Privasi (draf)
       </a>

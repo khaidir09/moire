@@ -36,6 +36,9 @@ test("FR05 FR11 FR13 pemeriksaan lokal dan pemulihan isian", async ({
   await expect(page.getByRole("status")).toContainText(
     "Tidak ada data yang dikirim",
   );
+  const chat = await page.locator('a[href^="https://wa.me/"]').all();
+  expect(chat).toHaveLength(1);
+  expect(await chat[0].getAttribute("href")).not.toMatch(/Contoh|812/);
   await page.locator("#telepon").fill("");
   await expect(page.getByRole("status")).toBeEmpty();
   await page.locator("#email").fill("contoh@example.com");
@@ -52,6 +55,7 @@ test("Tanpa JavaScript, kontak tidak dapat dikirim", async ({
   await page.goto("/kontak");
   await expect(page.getByRole("button")).toBeDisabled();
   await expect(page.getByText(/Aktifkan JavaScript/)).toBeVisible();
+  await expect(page.locator('a[href^="https://wa.me/"]')).toBeVisible();
   await page.locator('footer a[href="/privasi"]').click();
   await expect(page.locator("h1")).toHaveText("Draf pemberitahuan privasi");
   await page.close();

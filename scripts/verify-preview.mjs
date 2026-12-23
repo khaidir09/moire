@@ -20,6 +20,16 @@ if (integrated) {
   assert.match(contact, /Pratinjau formulir/);
   assert.doesNotMatch(contact, /data-sitekey=/);
 }
+assert.match(contact, /<meta name="robots" content="noindex,nofollow"/);
+assert.doesNotMatch(contact, /rel="canonical"/);
+assert.equal(
+  readFileSync(base + "/assets/robots.txt", "utf8"),
+  "User-agent: *\nDisallow: /\n",
+);
+assert.doesNotMatch(
+  readFileSync(base + "/assets/sitemap.xml", "utf8"),
+  /<loc>/,
+);
 for (const path of ["__probe", "sistem-visual"]) {
   assert.ok(!existsSync(base + "/assets/" + path));
 }
