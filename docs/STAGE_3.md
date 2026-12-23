@@ -48,7 +48,7 @@ Semua baris berstatus **belum diuji di staging**. Jalur bukti relatif terhadap `
 
 1. **Kandidat lokal — lihat pembaruan 3G.** Engineering menyelesaikan audit dependensi, memastikan sumber, migrasi, lockfile dan workflow masuk revisi yang ditinjau tanpa rahasia. Jalankan CI termasuk instalasi terkunci dan pemindaian pada revisi tersebut.
 2. **Staging tertutup — menunggu D06.** Engineering konfirmasi akun, region, biaya, kuota, domain uji, pembatasan akses, proyek dan rahasia terpisah, operator ber-MFA serta inbox uji. Setelah izin staging, uji penolakan akses luar dan Worker tanpa binding. Pastikan fixture dev tidak tersedia, HTTPS, CSP report-only untuk widget, kebijakan frame, referrer, permissions, nosniff dan log tanpa detail sensitif. HSTS setelah verifikasi domain.
-3. **Database — menunggu tinjauan migrasi terpisah.** Verifikasi target, backup dan rencana pemulihan sebelum perubahan. Setelah persetujuan terapkan 000100 → 000200 → 000300 sesuai [DATABASE](DATABASE.md), periksa grants, RLS dan T09 sebelum membuka jalur tulis Worker.
+3. **Database staging — tiga migrasi dan T09 lulus.** Lihat [hasil staging](STAGING.md). Backup dan uji pemulihan masih perlu diverifikasi sebelum menerima data nyata.
 4. **Integrasi sintetis — menunggu izin aktivasi penyedia.** Siapkan pengirim terverifikasi, inbox uji, versi pemberitahuan uji, pasangan kunci widget dan origin yang konsisten. Aktifkan binding lengkap hanya di staging tertutup. Jalankan seluruh matriks, periksa monitoring dan dokumentasikan persetujuan hasil. Jika gagal, hentikan aktivasi, tutup akses, nonaktifkan binding server, rekonsiliasi baris dan pulihkan Worker kompatibel bila perlu. Jangan membalik migrasi secara destruktif.
 5. **Pengunjung nyata — tetap ditahan.** D04 memerlukan PM menetapkan WhatsApp resmi (FR06), inbox, penanggung jawab dan SLA. D05 memerlukan pendiri menyetujui pemberitahuan, retensi, vendor dan persetujuan analitik. Tetapkan kontak eskalasi serta uji pemulihan. Bukti Stage 3 tetap terpisah dari D01–D03, tahap lanjutan dan persetujuan produksi pendiri.
 
@@ -67,3 +67,15 @@ Semua baris berstatus **belum diuji di staging**. Jalur bukti relatif terhadap `
 | `pnpm exec playwright install chromium`, `pnpm smoke`, `pnpm test:contact`          | PASS, 23/23 smoke dan 4/4 kontak                           |
 
 **NOT VERIFIED** untuk runner GitHub, instalasi paket OS dengan --with-deps, unggah artefak dan staging. Chromium memakai dependensi OS yang sudah tersedia. Setelah pengujian, hanya README dan laporan ini diperbarui lalu format dan pemindaian diulang. Tinjau kandidat sebelum commit dan jalankan CI jarak jauh pada revisi yang disetujui. D04–D06 dan seluruh bukti staging tetap terbuka.
+
+## Batch 3I · Bagian pertama
+
+23 Desember 2026 · [Bukti CI dan audit kesiapan](STAGING.md). Main lokal disinkronkan ke commit merge `666272b`. CI GitHub terverifikasi pada revisi tersebut. Pengujian lokal 3I lulus 46/46, termasuk pemeriksaan templat dan penolakan masukan tidak valid. T03–T10 dan T14 tetap menunggu verifikasi staging.
+
+## Batch 3I · Bagian kedua
+
+23 Desember 2026 · PASS lokal untuk pemeriksaan format, lint, Astro, TypeScript, 48/48 unit, build biasa dan staging terpisah, 23/23 smoke dan 4/4 kontak. Workerd, Chromium dan PostgreSQL sementara berjalan lokal. Pengujian pengalihan Access menggunakan simulasi. [Aktivasi Cloudflare](STAGING.md#batch-3i-bagian-kedua--cloudflare-access) sudah mencapai tahap verifikasi konfigurasi Access melalui API. Worker dan DNS sudah aktif. [Pengujian anonim](STAGING.md#bukti-deployment-dan-pengujian-23-desember-2026) lulus 6/6. Uji identitas dan integrasi belum terverifikasi. CI revisi ini belum dijalankan di GitHub.
+
+## Batch 3I · Bagian ketiga dan keempat
+
+23 Desember 2026 · [Catatan staging](STAGING.md) mencakup ketiga migrasi Supabase, hasil T09 dan aktivasi integrasi sintetis. Penguji mengonfirmasi penerimaan email dari uji backend. Setelah perbaikan interaksi Turnstile, 5/5 tes formulir lokal lulus dengan penyedia simulasi. Pengiriman dari browser berizin dengan widget asli masih perlu diuji ulang.

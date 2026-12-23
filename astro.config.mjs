@@ -4,7 +4,8 @@ import mdx from "@astrojs/mdx";
 import tailwind from "@tailwindcss/vite";
 
 export default defineConfig({
-  adapter: cloudflare(),
+  adapter: cloudflare({ imageService: "compile" }),
+  session: false,
   integrations: [
     mdx(),
     {
