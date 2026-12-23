@@ -1,0 +1,17 @@
+{
+  "order": 2,
+  "title": "Kreatif & sosial",
+  "description": "Terjemahkan pesan utama menjadi cerita, visual, dan konten media sosial yang menjawab pertanyaan calon pelanggan.",
+  "problem": "Konten terbit rutin, tetapi calon pembeli masih menanyakan hal yang sama sebelum memutuskan.",
+  "deliverables": [
+    "Kalender editorial",
+    "Contoh naskah dan arahan visual untuk media sosial"
+  ],
+  "exclusions": ["Pemotretan di lokasi dan moderasi komentar"],
+  "steps": [
+    "Kelompokkan pertanyaan yang sering muncul.",
+    "Susun tema dan contoh konten.",
+    "Tinjau naskah bersama tim penjualan."
+  ],
+  "draft": false
+}

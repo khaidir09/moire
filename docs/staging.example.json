@@ -1,0 +1,18 @@
+{
+  "build": {
+    "PUBLIC_TURNSTILE_SITE_KEY": ""
+  },
+  "worker": {
+    "PUBLIC_SITE_URL": "",
+    "SUPABASE_URL": "",
+    "LEAD_PRIVACY_VERSION": "",
+    "LEAD_FROM_EMAIL": "",
+    "LEAD_NOTIFICATION_EMAIL": ""
+  },
+  "secrets": {
+    "SUPABASE_SERVICE_ROLE_KEY": "",
+    "TURNSTILE_SECRET_KEY": "",
+    "LEAD_RATE_SECRET": "",
+    "RESEND_API_KEY": ""
+  }
+}

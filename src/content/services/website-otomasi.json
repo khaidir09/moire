@@ -1,0 +1,17 @@
+{
+  "order": 3,
+  "title": "Website & otomasi",
+  "description": "Hubungkan konten dengan halaman tujuan dan alur tindak lanjut agar tim penjualan bisa merespons setiap pertanyaan.",
+  "problem": "Pengunjung tertarik pada produk, tetapi permintaan mereka tersebar di beberapa kanal dan sering luput dari tindak lanjut.",
+  "deliverables": [
+    "Halaman tujuan dengan formulir permintaan",
+    "Alur notifikasi dan panduan pengujian"
+  ],
+  "exclusions": ["Langganan perangkat lunak dan pembangunan CRM khusus"],
+  "steps": [
+    "Petakan data yang dibutuhkan tim.",
+    "Bangun halaman dan hubungkan formulir ke penerima.",
+    "Uji pengiriman dan penanganan kegagalan."
+  ],
+  "draft": false
+}

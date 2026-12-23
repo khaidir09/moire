@@ -1,0 +1,17 @@
+{
+  "order": 1,
+  "title": "Strategi",
+  "description": "Tentukan siapa yang ingin dijangkau, apa yang mereka butuhkan, dan tindakan apa yang ingin Anda ukur.",
+  "problem": "Tim Anda ingin menjangkau banyak orang sekaligus. Pesan iklan jadi terlalu umum dan sulit dinilai keberhasilannya.",
+  "deliverables": [
+    "Profil calon pembeli prioritas",
+    "Peta pesan dan indikator keberhasilan"
+  ],
+  "exclusions": ["Produksi konten dan pengelolaan iklan"],
+  "steps": [
+    "Tinjau pertanyaan pelanggan terakhir.",
+    "Pilih satu kelompok pembeli dan rumuskan pesan utama.",
+    "Tentukan tindakan yang akan diukur."
+  ],
+  "draft": false
+}
