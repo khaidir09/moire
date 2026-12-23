@@ -10,14 +10,14 @@ const links = [
 ];
 ---
 
-<nav aria-label="Utama" class="font-bold">
+<nav aria-label="Utama" class="text-[0.95rem] font-medium">
   {["desktop", "mobile"].map((mode) => {
     const list = (
-      <ul class="md:flex md:flex-wrap md:gap-4 lg:gap-6">
+      <ul class="md:flex md:flex-wrap md:items-center md:gap-7 lg:gap-9">
         {links.map(([label, href]) => (
           <li>
             <a
-              class="flex min-h-11 items-center hover:underline aria-[current]:text-primary"
+              class="flex min-h-11 items-center text-muted transition-colors hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink aria-[current]:underline aria-[current]:decoration-[1.5px] aria-[current]:underline-offset-[6px]"
               aria-current={
                 current === href
                   ? "page"
@@ -37,14 +37,21 @@ const links = [
       <div class="hidden md:block">{list}</div>
     ) : (
       <details class="md:hidden">
-        <summary class="cursor-pointer py-3">Menu</summary>
-        <div class="absolute inset-x-0 z-10 rounded-md bg-surface p-6 shadow-lg">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink">
+          Menu
+        </summary>
+        <div class="absolute inset-x-0 top-full z-20 border-b border-line bg-paper px-[5%] py-6">
           {list}
         </div>
       </details>
     );
   })}
 </nav>
+<style>
+  nav summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
 <script>
   const menu = document.querySelector("nav details");
   if (menu instanceof HTMLDetailsElement) {

@@ -20,39 +20,56 @@ const roles = [
   title="Tentang kami"
   description="Kenali cara kerja strategi, kreatif, dan teknologi dalam merancang satu kampanye pemasaran."
 >
-  <header class="rounded-lg bg-primary p-6 text-surface lg:p-12">
-    <p class="mb-6 font-bold">Tentang kami</p>
-    <h1 class="max-w-4xl text-display font-extrabold leading-tight tracking-tight">
-      Satu kampanye, tiga peran.
-    </h1>
-    <p class="mt-6 max-w-2xl text-lg">
-      Kami merancang pemasaran dari sudut pandang calon pembeli. Apa yang mereka
-      lihat pertama kali, apa yang membuat mereka ragu, dan seberapa mudah
-      mereka bisa bertanya?
-    </p>
-  </header>
-  <section class="grid gap-8 py-12 md:grid-cols-[2fr_3fr] lg:py-24">
-    <h2 class="text-3xl font-extrabold tracking-tight">Pembagian kerja</h2>
-    <dl class="grid gap-8">
-      {roles.map(([role, description]) => (
-        <div class="border-t-2 border-primary pt-4">
-          <dt class="text-2xl font-bold">{role}</dt>
-          <dd class="mt-3 leading-relaxed text-muted">{description}</dd>
-        </div>
-      ))}
-    </dl>
+  <section class="bg-paper pt-12 pb-14 md:pt-20 md:pb-20">
+    <header class="shell border-b border-line pb-12 md:pb-16">
+      <p class="mb-5 text-sm font-medium text-muted">Tentang kami</p>
+      <h1 class="max-w-[14ch] text-display font-medium leading-[1.05] tracking-[-0.04em] text-ink">
+        Satu kampanye, tiga peran.
+      </h1>
+      <p class="mt-7 max-w-[54ch] text-base leading-relaxed text-muted md:text-xl">
+        Kami merancang pemasaran dari sudut pandang calon pembeli. Apa yang
+        mereka lihat pertama kali, apa yang membuat mereka ragu, dan seberapa
+        mudah mereka bisa bertanya?
+      </p>
+    </header>
   </section>
-  <section class="rounded-lg bg-dark p-6 text-surface lg:p-12">
-    <h2 class="text-3xl font-extrabold tracking-tight">
-      Cara kami mengambil keputusan
-    </h2>
-    <p class="my-5 max-w-2xl leading-relaxed">
-      Kami mulai dengan pertanyaan yang sering diterima tim penjualan. Jika
-      banyak orang menanyakan hal yang sama setelah membaca iklan, kami meninjau
-      kejelasan pesannya bersama Anda sebelum menyarankan tambahan anggaran.
-    </p>
-    <a class="inline-flex py-3 font-bold text-accent underline" href="/layanan">
-      Jelajahi layanan
-    </a>
+
+  <section class="bg-paper pb-16 md:pb-28">
+    <div class="shell grid gap-10 md:grid-cols-[5fr_7fr] md:gap-16">
+      <h2 class="text-[clamp(1.75rem,3vw,2.65rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
+        Pembagian kerja
+      </h2>
+      <dl class="border-t border-line">
+        {roles.map(([role, description]) => (
+          <div class="border-b border-line py-7">
+            <dt class="text-[1.4rem] font-medium tracking-[-0.025em] text-ink">
+              {role}
+            </dt>
+            <dd class="mt-3 max-w-[54ch] text-base leading-relaxed text-muted">
+              {description}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-dark py-16 text-paper md:py-28">
+    <div class="shell grid gap-8 md:grid-cols-[5fr_7fr] md:gap-16">
+      <h2 class="text-[clamp(1.75rem,3vw,2.65rem)] font-medium leading-[1.1] tracking-[-0.03em] text-paper">
+        Cara kami mengambil keputusan
+      </h2>
+      <div>
+        <p class="max-w-[54ch] text-base leading-relaxed text-dark-muted md:text-lg">
+          Kami mulai dengan pertanyaan yang sering diterima tim penjualan. Jika
+          banyak orang menanyakan hal yang sama setelah membaca iklan, kami
+          meninjau kejelasan pesannya bersama Anda sebelum menyarankan tambahan
+          anggaran.
+        </p>
+        <a class="btn-pill-light mt-9" href="/layanan">
+          Jelajahi layanan
+        </a>
+      </div>
+    </div>
   </section>
 </Marketing>

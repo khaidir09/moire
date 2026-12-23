@@ -2,13 +2,13 @@
 import "../styles/global.css";
 import { site } from "../config/site";
 const palette = [
-  ["Utama", "bg-primary"],
-  ["Aksen", "bg-accent"],
-  ["Gelap", "bg-dark"],
+  ["Kanvas", "bg-paper"],
+  ["Permukaan", "bg-surface"],
+  ["Garis", "bg-line"],
   ["Teks", "bg-ink"],
   ["Sekunder", "bg-muted"],
-  ["Latar", "bg-paper"],
-  ["Permukaan", "bg-surface"],
+  ["Obsidian", "bg-dark"],
+  ["Aksen optik", "bg-accent"],
 ];
 ---
 
@@ -20,32 +20,32 @@ const palette = [
     <meta name="robots" content="noindex,nofollow" />
     <title>Pratinjau internal · Sistem visual</title>
   </head>
-  <body>
-    <main class="mx-auto w-[90%] max-w-content py-8 md:py-12">
-      <header class="flex flex-wrap items-center justify-between gap-4 font-bold">
-        <h1 class="text-xl">Sistem visual</h1>
+  <body class="bg-paper text-ink">
+    <main class="shell py-10 md:py-16">
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
+        <h1 class="text-xl font-medium tracking-[-0.02em]">Sistem visual</h1>
         <p class="flex items-center gap-2 text-sm text-muted">
-          <span class="size-2 rounded-full bg-primary"></span>Pratinjau internal
+          <span class="size-2 rounded-full bg-ink"></span>Pratinjau internal
         </p>
       </header>
       <section
         aria-label="Contoh tipografi"
-        class="my-8 grid overflow-hidden rounded-lg bg-primary text-surface md:grid-cols-[55%_45%]"
+        class="my-10 grid overflow-hidden rounded-2xl bg-dark text-paper md:grid-cols-[55%_45%]"
       >
-        <div class="flex flex-col justify-between gap-12 p-6 md:p-12">
-          <p>Manrope Variable</p>
-          <p class="text-display font-extrabold leading-[1.09] tracking-[-0.055em]">
+        <div class="flex flex-col justify-between gap-12 p-7 md:p-12">
+          <p class="text-sm text-dark-muted">Manrope Variable</p>
+          <p class="text-display font-medium leading-[1.06] tracking-[-0.04em]">
             Strategi,
             <br />
             kreativitas, dan
             <br />
             teknologi.
           </p>
-          <p class="text-sm">Aa Bb Cc &nbsp; 0123456789</p>
+          <p class="text-sm text-dark-muted">Aa Bb Cc &nbsp; 0123456789</p>
         </div>
         <svg
           viewBox="0 0 480 480"
-          class="w-full self-center text-accent max-md:h-52"
+          class="w-full self-center text-paper max-md:h-52"
           aria-hidden="true"
         >
           {Array.from({ length: 36 }, (_, i) => (
@@ -57,17 +57,18 @@ const palette = [
               transform={`rotate(${i * 5} 240 240)`}
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-opacity="0.72"
+              stroke-width="1.5"
             />
           ))}
         </svg>
       </section>
-      <h2 class="text-2xl font-bold tracking-tight">Palet warna</h2>
-      <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+      <h2 class="text-2xl font-medium tracking-[-0.025em]">Palet warna</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
         {palette.map(([label, color]) => (
-          <li class="text-sm font-semibold">
+          <li class="text-sm font-medium text-ink">
             <div
-              class:list={[color, "mb-2 h-16 rounded-sm border border-ink/15"]}
+              class:list={[color, "mb-2 h-16 rounded-lg border border-line"]}
             ></div>
             {label}
           </li>
