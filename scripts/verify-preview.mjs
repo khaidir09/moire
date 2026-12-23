@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, globSync } from "node:fs";
+import { headersFile } from "../src/config/headers.ts";
 
 const base = ".cloudflare/output/v1/workers/default";
 const worker = JSON.parse(readFileSync(base + "/worker.config.json", "utf8"));
@@ -30,6 +31,15 @@ assert.doesNotMatch(
   readFileSync(base + "/assets/sitemap.xml", "utf8"),
   /<loc>/,
 );
+assert.ok(
+  readFileSync(base + "/assets/_headers", "utf8").endsWith(headersFile),
+);
+for (const file of globSync(base + "/assets/**/*.html"))
+  assert.doesNotMatch(
+    readFileSync(file, "utf8"),
+    /<style|<script(?![^>]*\ssrc=)|\sstyle=|\son[a-z]+=/i,
+    file,
+  );
 for (const path of ["__probe", "sistem-visual"]) {
   assert.ok(!existsSync(base + "/assets/" + path));
 }

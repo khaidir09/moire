@@ -76,7 +76,8 @@ for (const path of [...routes, "/layanan/tidak-ada", "/404", "/salah"]) {
     }
     for (const width of [320, 375, 768, 1024, 1440, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      if (width === 1280) await page.addStyleTag({ content: "body {zoom:2}" });
+      if (width === 1280)
+        await page.evaluate(() => (document.body.style.zoom = "2"));
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);

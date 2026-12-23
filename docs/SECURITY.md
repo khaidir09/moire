@@ -13,3 +13,7 @@ Formulir tanpa kunci publik tetap dalam pratinjau. Kunci publik mengaktifkan pen
 Pastikan domain widget sesuai PUBLIC_SITE_URL dan kunci publik pada build sesuai rahasia di Worker lingkungan yang sama. Verifikasi izin skrip dan frame challenges.cloudflare.com saat menguji CSP. Tanpa JavaScript atau jika widget terblokir, tidak ada pengiriman. D04 masih menahan kanal kontak alternatif. D05 menahan pemrosesan data pengunjung sesungguhnya.
 
 `pnpm test:contact` membuat klaster PostgreSQL privat dengan migrasi proyek. Chromium memakai skrip widget sintetis melalui intersepsi Playwright. Untuk menguji penyimpanan, Playwright meneruskan POST ke handleLead di Node dengan origin dan IP sintetis. Transport uji memanggil fungsi SQL nyata sebagai service_role serta menyimulasikan Siteverify dan Resend. Skenario kegagalan antarmuka menyimulasikan kode HTTP. Skenario tanpa binding memanggil Worker lokal secara langsung. Tidak ada sakelar HTTP untuk melewati proteksi server. Verifikasi staging melalui jaringan masih diperlukan.
+
+## Header keamanan
+
+Ubah CSP dan header lain hanya di `src/config/headers.ts`. Lihat [Stage 5](STAGE_5.md#batch-5a--header-keamanan-dan-csp).

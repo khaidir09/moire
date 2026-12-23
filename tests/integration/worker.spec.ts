@@ -75,7 +75,7 @@ test("T13 pembesaran CSS 200% dan CTA seluler", async ({ page }) => {
   const cta = page.getByRole("link", { name: "Siapkan konsultasi" });
   await expect(cta).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.addStyleTag({ content: "body {zoom: 2}" });
+  await page.evaluate(() => (document.body.style.zoom = "2"));
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(1280);

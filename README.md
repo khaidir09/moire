@@ -97,3 +97,7 @@ Integrasi sintetis aktif di balik Cloudflare Access. Enam uji anonim lulus. Peng
 ## Batch 4A · Metadata dan pengindeksan
 
 Situs tetap noindex sampai domain disetujui dan gerbang rilis terpenuhi. Lihat [aturan pengindeksan dan keputusan yang diperlukan](docs/STAGE_4.md). Sisa uji Stage 3 ditunda dan tetap menahan rilis.
+
+## Stage 5 · Hardening
+
+Header keamanan, CSP, perbaikan aksesibilitas serta batas ukuran halaman sudah diuji secara lokal. Belum di-deploy. Lihat [bukti dan sisa pekerjaan](docs/STAGE_5.md).
