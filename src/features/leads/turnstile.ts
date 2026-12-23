@@ -33,12 +33,22 @@ async function loadWidget(): Promise<Widget> {
 
 export class VerificationError extends Error {}
 
+// Keep Cloudflare's troubleshooting link available until the next attempt.
+const failedWidgets = new WeakMap<HTMLElement, string>();
+
 export async function challenge(
   container: HTMLElement,
   sitekey: string,
   guide: (message: string) => void,
 ) {
   const widget = await loadWidget();
+  const previous = failedWidgets.get(container);
+  if (previous !== undefined) {
+    widget.remove(previous);
+    failedWidgets.delete(container);
+    container.replaceChildren();
+  }
+  let keepFeedback = false;
   let id: string | undefined;
   let timeout: number | undefined;
   try {
@@ -57,7 +67,7 @@ export async function challenge(
       id = widget.render(container, {
         sitekey,
         action: "lead_submit",
-        size: container.clientWidth >= 300 ? "flexible" : "compact",
+        size: container.clientWidth >= 300 ? "normal" : "compact",
         theme: "light",
         language: "id",
         retry: "never",
@@ -72,6 +82,17 @@ export async function challenge(
         "expired-callback": expired,
         "timeout-callback": expired,
         "error-callback": (code: string) => {
+          if (/^(300|600)\d{3}$/.test(code)) {
+            keepFeedback = true;
+            reject(
+              new VerificationError(
+                "Verifikasi Cloudflare gagal (kode " +
+                  code +
+                  "). Isian belum dikirim. Matikan emulasi perangkat di DevTools atau coba di ponsel asli. Jika masih gagal, buka Pemecahan masalah pada widget di atas.",
+              ),
+            );
+            return true;
+          }
           const detail = /^\d{6}$/.test(code) ? " (kode " + code + ")" : "";
           reject(
             new VerificationError(
@@ -93,7 +114,11 @@ export async function challenge(
     });
   } finally {
     clearTimeout(timeout);
-    if (id !== undefined) widget.remove(id);
-    container.replaceChildren();
+    if (keepFeedback && id !== undefined) {
+      failedWidgets.set(container, id);
+    } else {
+      if (id !== undefined) widget.remove(id);
+      container.replaceChildren();
+    }
   }
 }
