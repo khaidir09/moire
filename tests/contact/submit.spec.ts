@@ -21,6 +21,7 @@ async function prepare(page: Page, first = "callback", target = url) {
  btn.onclick=()=>{
  if(count===1 && /^\\d{6}$/.test('${first}')) {
    if(options.retry!=='never') throw Error('Unexpected automatic retry');
+   btn.textContent='Pemecahan masalah';
    options['error-callback']('${first}');
  } else options[count===1?'${first}':'callback']('synthetic-'+count);
  };
@@ -204,7 +205,7 @@ test("Turnstile guides the user and recovers from an interactive timeout before 
   await expect(status).toContainText("Centang kotak");
   await expect(page.locator("#challenge")).toHaveAttribute(
     "data-size",
-    "flexible",
+    "normal",
   );
   await widget.click();
   await expect(status).toContainText("waktu habis");
@@ -236,6 +237,10 @@ for (const code of ["300030", "600010"]) {
       await button.click();
       await widget.click();
       await expect(status).toContainText(code);
+      await expect(status).toContainText("emulasi perangkat");
+      await expect(
+        page.getByText("Pemecahan masalah", { exact: true }),
+      ).toBeVisible();
       await expect(button).toBeEnabled();
       await expect(page.locator("#pesan")).toHaveValue(
         "Diskusi strategi pemasaran",
@@ -243,6 +248,9 @@ for (const code of ["300030", "600010"]) {
       await expect(page.locator("#privasi")).toBeChecked();
       expect(posts).toBe(0);
       await button.click();
+      await expect(
+        page.getByText("Pemecahan masalah", { exact: true }),
+      ).toHaveCount(0);
       await widget.click();
       await expect(status).toContainText("sudah diterima");
       expect(posts).toBe(1);

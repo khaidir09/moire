@@ -4,7 +4,11 @@ Astro.response.status = 404;
 import Marketing from "../layouts/Marketing.astro";
 ---
 
-<Marketing title="404 · Halaman tidak ditemukan">
+<Marketing
+  title="404 · Halaman tidak ditemukan"
+  description="Halaman yang Anda cari tidak tersedia. Lanjutkan ke layanan atau beranda."
+  index={false}
+>
   <section class="rounded-lg bg-dark p-6 text-surface lg:p-12">
     <p class="text-6xl font-extrabold text-accent">404</p>
     <h1 class="my-6 text-display font-extrabold leading-tight tracking-tight">

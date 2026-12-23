@@ -79,3 +79,19 @@ Semua baris berstatus **belum diuji di staging**. Jalur bukti relatif terhadap `
 ## Batch 3I · Bagian ketiga dan keempat
 
 23 Desember 2026 · [Catatan staging](STAGING.md) mencakup ketiga migrasi Supabase, hasil T09 dan aktivasi integrasi sintetis. Penguji mengonfirmasi penerimaan email dari uji backend. Setelah perbaikan interaksi Turnstile, 5/5 tes formulir lokal lulus dengan penyedia simulasi. Pengiriman dari browser berizin dengan widget asli masih perlu diuji ulang.
+
+## Status gerbang staging
+
+23 Desember 2026 · **4/9 lulus, T05 sebagian. Gerbang Stage 3 belum terpenuhi.** Status ini menggantikan hitungan 0/9 pada audit 3F.
+
+| ID           | Status staging                                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------- |
+| T03          | PASS, [uji browser dan satu baris baru](STAGING.md#uji-end-to-end-browser-23-desember-2026)                     |
+| T09          | PASS, [uji Data API](STAGING.md#batch-3i-bagian-ketiga--supabase-staging)                                       |
+| T04, T14     | PASS, [uji jaringan dan nol insert](STAGING.md#uji-penolakan-dan-batas-laju-23-desember-2026)                   |
+| T05          | SEBAGIAN, origin asing dan token salah lulus. Token kedaluwarsa, replay, hostname dan action salah NOT VERIFIED |
+| T06–T08, T10 | NOT VERIFIED                                                                                                    |
+
+**Ditunda atas permintaan pengguna, 23 Desember 2026.** Sisa T05 serta T06, T07, T08 dan T10 belum diuji di staging. Penundaan ini tidak meluluskan gerbang. Semuanya wajib lulus sebelum rilis atau menerima data nyata.
+
+T06 dan T05 untuk token kedaluwarsa, replay dan action salah dapat dijalankan dengan `scripts/staging-duplicates.js`. Tempel skrip di konsol halaman kontak staging, tutup DevTools, lalu klik Mulai. Skrip lulus uji lokal dengan SQL nyata dan penyedia simulasi. Uji ini menambah satu prospek sintetis dan mengirim satu email ke inbox uji.

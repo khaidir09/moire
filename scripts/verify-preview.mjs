@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, globSync } from "node:fs";
+import { headersFile } from "../src/config/headers.ts";
+import { inlineCode } from "./release.ts";
 
 const base = ".cloudflare/output/v1/workers/default";
 const worker = JSON.parse(readFileSync(base + "/worker.config.json", "utf8"));
@@ -20,6 +22,21 @@ if (integrated) {
   assert.match(contact, /Pratinjau formulir/);
   assert.doesNotMatch(contact, /data-sitekey=/);
 }
+assert.match(contact, /<meta name="robots" content="noindex,nofollow"/);
+assert.doesNotMatch(contact, /rel="canonical"/);
+assert.equal(
+  readFileSync(base + "/assets/robots.txt", "utf8"),
+  "User-agent: *\nDisallow: /\n",
+);
+assert.doesNotMatch(
+  readFileSync(base + "/assets/sitemap.xml", "utf8"),
+  /<loc>/,
+);
+assert.ok(
+  readFileSync(base + "/assets/_headers", "utf8").endsWith(headersFile),
+);
+for (const file of globSync(base + "/assets/**/*.html"))
+  assert.doesNotMatch(readFileSync(file, "utf8"), inlineCode, file);
 for (const path of ["__probe", "sistem-visual"]) {
   assert.ok(!existsSync(base + "/assets/" + path));
 }

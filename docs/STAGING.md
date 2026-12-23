@@ -134,3 +134,59 @@ Uji langsung melalui modul aplikasi ke Supabase staging dan Resend menghasilkan 
 Versi `244ee289-8f4d-46ab-8ef5-0988a5564467` menggantikan versi integrasi pertama pada 100% trafik staging. Nama dan tipe binding serta nilai variabel teks tetap sama. Enam pemeriksaan Access anonim lulus. Pada percobaan yang dilaporkan sebelum perbaikan, widget menunggu interaksi dan Network belum memperlihatkan POST /api/leads. Penyebab kegagalan awal setelah verifikasi belum diketahui.
 
 Widget memakai ukuran fleksibel mulai lebar kontainer 300 px dan mode ringkas di bawahnya. Uji lokal Playwright 5/5 dengan simulasi penyedia mencakup batas waktu interaktif pada viewport 921 × 642, isian tetap tersedia dan tepat satu POST setelah percobaan ulang berhasil. Tes unit 48/48 dan Astro check lulus. Uji ulang melalui sesi Access berizin dengan widget asli masih diperlukan.
+
+### Perbaikan fetch Worker 23 Desember 2026
+
+Pada 15.07 WITA, Turnstile mencatat dua verifikasi Android berhasil. Pada menit yang sama Worker menerima dua permintaan tanpa subrequest. Reproduksi lokal di workerd menunjukkan bahwa mode redirect error ditolak sebelum koneksi keluar pada konfigurasi ini. Versi `b222db1d-2101-424e-8d9d-d51013d55b7c` memakai mode manual untuk Supabase, Siteverify dan Resend sehingga kredensial tidak diteruskan ke lokasi pengalihan.
+
+Uji bundel dengan fetch asli ke server HTTP lokal menghasilkan 201 untuk enam panggilan sukses dan 503 tanpa mengikuti redirect 307 pada pembatas. Pemeriksaan Access anonim lulus 6/6 setelah deployment. Uji ulang browser berizin masih diperlukan. Kode 600010 di sisi browser merupakan kegagalan terpisah sebelum POST.
+
+### Uji end-to-end browser 23 Desember 2026
+
+**PASS T03** pada versi `b222db1d-2101-424e-8d9d-d51013d55b7c`, revisi `26cc3e9`. Penguji mengonfirmasi pengujian browser berhasil dan email notifikasi masuk. Pembacaan database baca saja menunjukkan satu baris baru pukul 15.37.25 WITA dengan status sent pada percobaan pertama. Total dua baris sintetis, termasuk satu dari uji langsung sebelumnya. Kode HTTP dan tampilan sukses tidak direkam terpisah.
+
+Hasil ini menggantikan catatan sebelumnya bahwa uji browser belum lulus. Penolakan identitas di luar daftar dan log Access tetap belum terverifikasi.
+
+### Uji penolakan dan batas laju 23 Desember 2026
+
+**PASS T04, T14 dan sebagian T05** pada Worker versi `b222db1d-2101-424e-8d9d-d51013d55b7c`. Penguji menjalankan perintah pukul 17.42 WITA dan selesai setelah pergantian jendela pukul 18.00. Skrip uji belum di-commit saat dijalankan.
+
+| Skenario                        | Hasil                  | requestId                                               |
+| ------------------------------- | ---------------------- | ------------------------------------------------------- |
+| T04 kontak kosong               | 422                    | `7394e567-252c-4817-87b7-30448fba0ae2`                  |
+| T04 body 8193 byte              | 413                    | `fae98b4f-86a9-475b-a175-e3d6d628eaf5`                  |
+| T05 origin asing                | 403                    | `83124bd6-3525-4c99-af3b-cdb2497b1395`                  |
+| T05 token salah, lima percobaan | 403 semuanya           | percobaan kelima `42b4c620-55f3-4a5c-85b2-978bae4ebfab` |
+| T14 percobaan keenam            | 429 dengan Retry-After | `d5be3aab-1ba3-44f4-a7aa-86e3796c0e61`                  |
+| T14 setelah pergantian jendela  | 403, kuota pulih       | `4b7b3ecf-6d61-46f5-9211-7c75d77c52ba`                  |
+
+Jumlah leads tetap dua sebelum dan sesudah pengujian. Penghitung tercatat 5 pada jendela 17.50 dan 1 pada jendela 18.00. Urutan 429 sebelum Siteverify dibuktikan oleh tes unit, tidak diamati langsung di staging.
+
+Satu percobaan sebelumnya gagal karena 429 sudah muncul pada token salah keempat. Dua kuota diduga terpakai permintaan lain dari jaringan yang sama. Pemicunya belum terkonfirmasi dan tidak terulang.
+
+#### Cara mengulang
+
+`pnpm staging:gate` menguji T04, sebagian T05 dan T14 melalui jaringan. Seluruh permintaan memakai data sintetis dan token tidak valid sehingga tidak boleh menambah baris. Lima percobaan pertama mengharapkan 403 dan percobaan keenam 429 dengan Retry-After. Perintah menunggu jendela kuota baru di awal dan pemulihan di akhir, total 10–20 menit. Jangan mengirim formulir dari jaringan yang sama selama pengujian.
+
+1. Login ke staging di browser, lalu salin nilai cookie `CF_Authorization` untuk hostname staging dari DevTools. Jangan membagikan nilainya atau menyimpannya di berkas. Sesi berlaku satu jam.
+2. Catat jumlah baris leads, lalu jalankan perintah berikut di bash. Masukan sesi tidak ditampilkan.
+
+```sh
+read -rsp 'Sesi Access: ' CF_ACCESS_SESSION && export CF_ACCESS_SESSION
+pnpm staging:gate https://staging.example.org
+unset CF_ACCESS_SESSION
+```
+
+3. Pastikan jumlah baris tidak berubah. Catat waktu dan requestId tanpa cookie.
+
+T05 untuk token kedaluwarsa, replay, hostname dan action salah memerlukan pengujian terpisah. T06, T07, T08 dan T10 masih terbuka.
+
+## Stage 5 · Deployment hardening 23 Desember 2026
+
+Versi `66c84298-c63a-4423-9f5e-4a27d39a8a9b` dari revisi `6aa6d62` menerima 100% trafik staging. Versi diunggah tanpa trafik lebih dahulu. Binding dan tanggal kompatibilitasnya sama dengan `b222db1d-2101-424e-8d9d-d51013d55b7c`, yang menjadi titik rollback. Enam pemeriksaan Access anonim lulus sebelum dan sesudah deployment.
+
+Penguji mengonfirmasi pemeriksaan header di konsol dan pengiriman formulir setelah login, serta pengujian di iPhone tanpa masalah. Kode HTTP, requestId, baris database dan versi iOS tidak direkam.
+
+Konsol mencatat satu blokir CSP, yaitu `static.cloudflareinsights.com/beacon.min.js`. Skrip Cloudflare Web Analytics ini tidak ada di kode atau hasil build. Penyisipan otomatis dari Cloudflare adalah penyebab yang paling mungkin, pengaturan zona belum diperiksa. Pertahankan blokir ini. Analitik belum disetujui (D05) dan FR10 melarang pelacak opsional tanpa persetujuan. Agar konsol bersih, pemilik zona dapat mengecualikan hostname staging di dasbor Web Analytics. Periksa hal yang sama pada domain produksi.
+
+**NOT VERIFIED** untuk pemeriksaan ulang workers.dev dan URL versi.

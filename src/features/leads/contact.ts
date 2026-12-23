@@ -36,7 +36,9 @@ export function initContact(form: HTMLFormElement) {
     list.replaceChildren();
     for (const field of form.querySelectorAll("[aria-invalid]")) {
       field.removeAttribute("aria-invalid");
-      field.removeAttribute("aria-errormessage");
+      const hints = field.getAttribute("aria-describedby")!.split(" ").slice(1);
+      if (hints.length) field.setAttribute("aria-describedby", hints.join(" "));
+      else field.removeAttribute("aria-describedby");
     }
   }
   function showErrors(issues: Record<string, unknown>) {
@@ -51,7 +53,11 @@ export function initContact(form: HTMLFormElement) {
           : message;
       const field = input(id);
       field.setAttribute("aria-invalid", "true");
-      field.setAttribute("aria-errormessage", link.id);
+      const hint = field.getAttribute("aria-describedby");
+      field.setAttribute(
+        "aria-describedby",
+        hint ? link.id + " " + hint : link.id,
+      );
       const item = document.createElement("li");
       item.append(link);
       list.append(item);
