@@ -60,7 +60,7 @@ export async function challenge(
         size: container.clientWidth >= 300 ? "flexible" : "compact",
         theme: "light",
         language: "id",
-        retry: "auto",
+        retry: "never",
         "before-interactive-callback": () => {
           guide(
             "Centang kotak verifikasi Cloudflare di atas. Setelah berhasil, formulir akan dikirim otomatis.",
@@ -72,18 +72,12 @@ export async function challenge(
         "expired-callback": expired,
         "timeout-callback": expired,
         "error-callback": (code: string) => {
-          if (/^(300|600)/.test(code)) {
-            guide(
-              "Cloudflare sedang mencoba lagi. Centang kotak verifikasi jika muncul.",
-            );
-            return true;
-          }
           const detail = /^\d{6}$/.test(code) ? " (kode " + code + ")" : "";
           reject(
             new VerificationError(
               "Verifikasi Cloudflare gagal" +
                 detail +
-                ". Klik Coba lagi atau gunakan browser lain.",
+                ". Isian belum dikirim. Tutup alat pengembang dan klik Coba lagi. Jika tetap gagal, gunakan browser atau jaringan lain.",
             ),
           );
           return true;
