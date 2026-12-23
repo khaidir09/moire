@@ -18,7 +18,12 @@ async function prepare(page: Page, first = "callback", target = url) {
  const btn=document.createElement('button');
  btn.type='button';
  btn.textContent='Verifikasi uji';
- btn.onclick=()=>options[count===1?'${first}':'callback']('synthetic-'+count);
+ btn.onclick=()=>{
+ if(count===1 && /^\\d{6}$/.test('${first}')) {
+   if(options.retry!=='never') throw Error('Unexpected automatic retry');
+   options['error-callback']('${first}');
+ } else options[count===1?'${first}':'callback']('synthetic-'+count);
+ };
  el.append(btn);
  return String(count);
  },
@@ -212,3 +217,35 @@ test("Turnstile guides the user and recovers from an interactive timeout before 
   await expect(status).toContainText("sudah diterima");
   expect(posts).toBe(1);
 });
+
+for (const code of ["300030", "600010"]) {
+  test(
+    "Turnstile " +
+      code +
+      " unlocks the form immediately and allows a fresh challenge",
+    async ({ page }) => {
+      const { button, widget, status } = await prepare(page, code);
+      let posts = 0;
+      await page.route("**/api/leads", (route) => {
+        posts++;
+        return route.fulfill({
+          status: 201,
+          json: { ok: true, requestId: "test" },
+        });
+      });
+      await button.click();
+      await widget.click();
+      await expect(status).toContainText(code);
+      await expect(button).toBeEnabled();
+      await expect(page.locator("#pesan")).toHaveValue(
+        "Diskusi strategi pemasaran",
+      );
+      await expect(page.locator("#privasi")).toBeChecked();
+      expect(posts).toBe(0);
+      await button.click();
+      await widget.click();
+      await expect(status).toContainText("sudah diterima");
+      expect(posts).toBe(1);
+    },
+  );
+}
