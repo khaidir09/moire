@@ -3,176 +3,376 @@ import Marketing from "../layouts/Marketing.astro";
 import { getServices } from "../content/services-data";
 import { whatsapp } from "../config/whatsapp";
 const services = await getServices();
+const examples = [
+  [
+    "Balasan pelanggan",
+    "Pelanggan menanyakan status pesanan.",
+    "Asisten menyiapkan draf dari catatan pesanan. Tim memeriksa isinya sebelum membalas.",
+  ],
+  [
+    "Pencatatan faktur",
+    "Faktur pemasok masuk lewat email.",
+    "Asisten menyalin nomor, tanggal, dan total ke daftar tagihan untuk diperiksa.",
+  ],
+  [
+    "Tindak lanjut",
+    "Penawaran sudah dikirim tiga hari lalu.",
+    "Asisten menandai penawaran yang belum dijawab dan menyiapkan pesan tindak lanjut.",
+  ],
+  [
+    "Ringkasan penjualan",
+    "Tim merekap transaksi setiap Jumat.",
+    "Asisten menyusun ringkasan mingguan dan menandai perubahan yang perlu dibahas.",
+  ],
+  [
+    "Pertanyaan WhatsApp",
+    "Pesan pelanggan tersebar di banyak percakapan.",
+    "Asisten mengelompokkan pertanyaan agar tim bisa melihat topik yang sering muncul.",
+  ],
+  [
+    "Panduan SOP",
+    "Anggota tim perlu menemukan prosedur retur.",
+    "Asisten menunjukkan langkah yang relevan beserta rujukan dokumen untuk diperiksa.",
+  ],
+];
 const steps = [
   [
-    "Petakan perjalanan pelanggan",
-    "Dari mana orang mengenal bisnis Anda? Telusuri langkah mereka sampai menghubungi tim penjualan.",
+    "Amati cara kerja",
+    "Pilih satu tugas bersama tim. Catat waktu, sumber data, dan keputusan yang perlu diperiksa manusia.",
   ],
   [
-    "Bangun satu kampanye",
-    "Satukan pesan iklan, konten sosial, dan halaman tujuan dengan satu ajakan yang jelas.",
+    "Bangun asistennya",
+    "Gunakan contoh pekerjaan untuk merancang alur dan menguji hasilnya.",
   ],
   [
-    "Ukur dan perbaiki",
-    "Bandingkan jumlah kunjungan dengan pertanyaan yang relevan. Uji perubahan di titik yang paling banyak ditinggalkan.",
+    "Jalankan bersama tim",
+    "Coba alur baru pada pekerjaan sehari-hari dan perbaiki bagian yang menyulitkan.",
+  ],
+  [
+    "Bandingkan hasil",
+    "Lihat waktu yang terpakai dan koreksi yang dibutuhkan. Putuskan bersama apakah alurnya layak diperluas.",
   ],
 ];
 ---
 
 <Marketing
-  title="Agensi kreatif dan pemasaran digital"
-  description="Padukan strategi pemasaran, konten kreatif, dan website untuk mengukur kampanye mana yang mendatangkan calon pelanggan."
+  title="Polaru — Otomasi untuk bisnis"
+  description="Mulai dari satu tugas berulang. Pelajari cara Polaru membantu tim menguji otomasi dalam pekerjaan sehari-hari."
 >
-  <section class="grid items-center rounded-lg bg-primary text-surface md:grid-cols-[56%_44%]">
-    <div class="p-6 md:pr-0 lg:p-12 lg:pr-0">
-      <p class="mb-6 text-sm font-bold">Agensi kreatif dan pemasaran digital</p>
-      <h1 class="text-display font-extrabold leading-[1.07] tracking-[-0.055em]">
-        Ubah perhatian audiens menjadi peluang penjualan.
-      </h1>
-      <p class="my-6 max-w-lg leading-relaxed lg:text-lg">
-        Kami memadukan strategi pemasaran, konten kreatif, dan website agar Anda
-        bisa mengukur kampanye mana yang mendatangkan calon pelanggan.
-      </p>
-      <a
-        class="inline-flex items-center gap-5 rounded-sm bg-accent px-5 py-4 font-extrabold text-dark hover:bg-surface focus-visible:outline-white"
-        href="#konsultasi"
-      >
-        Siapkan konsultasi <span aria-hidden="true">↓</span>
-      </a>
-    </div>
-    <svg
-      viewBox="0 0 480 480"
-      class="w-full text-accent max-md:h-52 max-md:mb-4"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 48 }, (_, i) => (
-        <ellipse
-          cx="240"
-          cy="204"
-          rx="204"
-          ry="102"
-          transform={`rotate(${i * 7.5} 240 240)`}
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        />
-      ))}
-    </svg>
-  </section>
-  {services.length > 0 && (
-    <section id="layanan" tabindex="-1" class="py-12 lg:py-24">
-      <h2>Layanan yang saling terhubung</h2>
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
-        {services.slice(0, 3).map(({ id, data }) => (
-          <article class="border-t-2 border-primary pt-5">
-            <h3>
-              <a
-                class="inline-flex min-h-11 items-center hover:underline"
-                href={`/layanan/${id}`}
-              >
-                {data.title}
-              </a>
-            </h3>
-            <p>{data.description}</p>
-          </article>
-        ))}
-      </div>
-      <a
-        class="mt-6 inline-flex py-3 font-bold text-primary underline"
-        href="/layanan"
-      >
-        Jelajahi semua layanan
-      </a>
-    </section>
-  )}
-  <section
-    id="proses"
-    tabindex="-1"
-    class="grid gap-8 rounded-lg bg-dark p-6 text-surface md:grid-cols-[2fr_3fr] lg:p-12"
-  >
-    <h2>Proses kerja</h2>
-    <ol class="grid gap-8">
-      {steps.map(([name, description], i) => (
-        <li class="flex gap-4">
-          <span class="text-2xl font-bold text-accent">0{i + 1}</span>
-          <div>
-            <h3>{name}</h3>
-            <p class="text-paper">{description}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-  <section
-    id="faq"
-    tabindex="-1"
-    class="grid gap-8 py-12 md:grid-cols-[2fr_3fr] lg:py-24"
-  >
-    <h2>Pertanyaan umum</h2>
+  <section class="hero">
     <div>
-      {[
-        [
-          "Apakah perlu membuat website baru?",
-          "Belum tentu. Periksa dulu apakah pengunjung bisa memahami penawaran dan menemukan cara menghubungi Anda dari ponsel.",
-        ],
-        [
-          "Bagaimana mengukur hasil kampanye?",
-          "Catat sumber setiap pertanyaan dan berapa yang berlanjut ke percakapan penjualan. Klik tombol kontak saja belum menunjukkan adanya permintaan.",
-        ],
-      ].map(([q, a]) => (
-        <details class="border-b border-muted/40 py-3">
-          <summary class="cursor-pointer py-3 text-lg font-bold">{q}</summary>
-          <p>{a}</p>
+      <h1>
+        Kerja repetitif <br />
+        berkurang, bisnis <br />
+        makin jalan.
+      </h1>
+      <p>
+        Polaru membantu tim Anda mengotomatiskan tugas berulang, dari mencatat
+        faktur hingga menyiapkan balasan pelanggan.
+      </p>
+      <div class="actions">
+        <a class="button" href="/kontak">
+          Ceritakan tugas Anda
+        </a>
+        <a href="#demo">
+          Lihat contoh <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 500 410" aria-hidden="true">
+        <defs>
+          <pattern
+            id="dots"
+            width="16"
+            height="16"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="1" cy="1" r=".9" fill="#7c98fd" />
+          </pattern>
+        </defs>
+        <rect width="500" height="410" fill="url(#dots)" />
+        <g
+          transform="rotate(-22 250 205)"
+          fill="none"
+          stroke="#f7f9ff"
+          stroke-width="1.7"
+        >
+          {Array.from({ length: 65 }, (_, i) => (
+            <ellipse
+              cx={185 + i * 2}
+              cy={185 + Math.sin((i / 64) * Math.PI * 2) * 43}
+              rx={109 - i * 0.4}
+              ry={112 + Math.cos((i / 64) * Math.PI * 2) * 26}
+            />
+          ))}
+        </g>
+      </svg>
+    </figure>
+  </section>
+  <section class="demo" id="demo">
+    <h2>Tugas apa yang terus berulang?</h2>
+    <p>Pilih contoh untuk melihat cara kerja asistennya.</p>
+    <div class="examples">
+      {examples.map(([name, input, output], i) => (
+        <details name="contoh" open={i === 0}>
+          <summary>{name}</summary>
+          <div>
+            <b>Situasi</b>
+            <p>{input}</p>
+            <b>Bantuan asisten</b>
+            <p>{output}</p>
+          </div>
         </details>
       ))}
     </div>
   </section>
-  <section
-    id="konsultasi"
-    tabindex="-1"
-    class="rounded-lg bg-accent p-6 lg:p-12"
-  >
-    <h2>Siapkan konsultasi</h2>
-    <p class="mt-4 max-w-2xl text-lg">
-      Catat produk yang ingin Anda pasarkan, siapa calon pembelinya, dan satu
-      kendala utama. Bawa contoh kampanye terakhir agar kita bisa membahas apa
-      yang perlu diperbaiki.
+  <section id="proses">
+    <h2>Mulai dari satu proses.</h2>
+    <p>
+      Uji coba biasanya berlangsung empat minggu. Biaya mengikuti ruang lingkup
+      pekerjaan.
     </p>
-    <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-bold">
-      {whatsapp && (
-        <a
-          class="inline-flex min-h-11 items-center rounded-sm bg-dark px-5 py-3 text-surface hover:underline focus-visible:outline-dark"
-          href={whatsapp.href}
-          rel="noreferrer"
-        >
-          Chat WhatsApp
-        </a>
-      )}
-      <a class="inline-flex py-3 underline" href="/kontak">
-        Buka pratinjau formulir
-      </a>
+    <ol>
+      {steps.map(([name, desc], i) => (
+        <li>
+          <small>Langkah {i + 1}</small>
+          <h3>{name}</h3>
+          <p>{desc}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section id="layanan">
+    <h2>Layanan Polaru</h2>
+    <div class="services">
+      {[
+        [
+          "Arah",
+          "Strategi untuk memilih persoalan bisnis yang perlu diselesaikan lebih dulu.",
+          "strategi",
+        ],
+        [
+          "Sistem",
+          "Otomasi, aplikasi, dan web yang mengikuti cara tim Anda bekerja.",
+          "website-otomasi",
+        ],
+        [
+          "Ekspresi",
+          "Desain dan pemasaran untuk memperjelas pesan bisnis Anda.",
+          "kreatif-sosial",
+        ],
+      ].flatMap(([name, desc, slug]) => {
+        const service = services.find((entry) => entry.id === slug);
+        return service ? (
+          <article>
+            <h3>{name}</h3>
+            <p>{desc}</p>
+            <a class="service-link" href={"/layanan/" + slug}>
+              {service.data.title}
+            </a>
+          </article>
+        ) : (
+          []
+        );
+      })}
     </div>
+    <a class="service-link" href="/layanan">
+      Lihat semua layanan
+    </a>
+  </section>
+  <section id="faq">
+    <h2>Tanya jawab</h2>
+    {[
+      [
+        "Berapa biayanya?",
+        "Biaya bergantung pada jumlah langkah, sistem yang terlibat, dan kebutuhan pengujian.",
+      ],
+      [
+        "Bagaimana dengan data kami?",
+        "Mulai diskusi dengan contoh rekaan. Kebutuhan akses dan penggunaan data perlu disepakati sebelum uji coba.",
+      ],
+      [
+        "Bagaimana jika AI kurang cocok?",
+        "Alur yang lebih sederhana atau otomasi berbasis aturan bisa cukup. Kita mulai dengan memahami tugasnya.",
+      ],
+    ].map(([q, a]) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </section>
+  <section id="konsultasi">
+    <h2>Tugas mana yang ingin Anda ringankan?</h2>
+    {whatsapp && (
+      <a class="service-link mr-6" href={whatsapp.href} rel="noreferrer">
+        Chat WhatsApp
+      </a>
+    )}
+    <a class="button" href="/kontak">
+      Buka pratinjau formulir
+    </a>
   </section>
 </Marketing>
 <style>
+  section {
+    padding: clamp(3rem, 6vw, 6rem) 0;
+    border-top: 1px solid #ccd1db;
+    scroll-margin-top: 1rem;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 750;
+    letter-spacing: -0.06em;
+    line-height: 1.04;
+  }
+  h1 {
+    font-size: clamp(3rem, 5.5vw, 5.4rem);
+  }
   h2 {
-    font-size: clamp(1.75rem, 3.5vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 1.12;
+    font-size: clamp(2rem, 4vw, 3.7rem);
   }
   h3 {
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: 1.65rem;
   }
-  h3 + p,
-  details p {
-    margin-top: 0.75rem;
-    line-height: 1.7;
+  p {
+    line-height: 1.65;
+    color: #455062;
+    max-width: 62ch;
+    margin-top: 1rem;
   }
-  article p,
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+    align-items: center;
+  }
+  .hero p {
+    max-width: 44ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-weight: 700;
+  }
+  .button {
+    background: #244cdb;
+    color: white;
+    padding: 0.9rem 1.25rem;
+    display: inline-block;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  figure {
+    background: #244cdb;
+    border-radius: 12px;
+    overflow: hidden;
+    color: white;
+  }
+  svg {
+    width: 100%;
+    display: block;
+  }
+  .demo {
+    background: #eaf0ff;
+    box-shadow: 0 0 0 100vmax #eaf0ff;
+    clip-path: inset(0 -100vmax);
+    border: 0;
+  }
+  .examples {
+    margin-top: 2rem;
+  }
+  details {
+    border-bottom: 1px solid #b2bfd7;
+    padding: 0.75rem 0;
+  }
+  summary {
+    cursor: pointer;
+    font-size: 1.12rem;
+    font-weight: 700;
+    padding: 0.5rem 0;
+  }
+  details div {
+    padding: 0.5rem 1.25rem;
+  }
   details p {
-    color: var(--color-muted);
+    margin: 0.25rem 0 1rem;
+  }
+  details b,
+  small {
+    color: #2446a5;
+  }
+  ol,
+  .services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  li,
+  article {
+    border-top: 2px solid #3156ca;
+    padding-top: 1rem;
+  }
+  small {
+    display: block;
+    margin-bottom: 1.2rem;
+  }
+  .services {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  article a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  #konsultasi .button {
+    margin-top: 1.5rem;
+  }
+  #faq h2 {
+    margin-bottom: 1.5rem;
+  }
+  .button:focus-visible {
+    outline-color: #16357c;
+  }
+  .service-link {
+    display: inline-block;
+    padding: 0.8rem 0;
+    text-decoration: underline;
+    font-weight: 700;
+  }
+  @media (min-width: 761px) and (max-width: 1000px) {
+    ol {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 450px) {
+    section {
+      overflow-wrap: anywhere;
+    }
+    h1 br {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero,
+    ol,
+    .services {
+      grid-template-columns: 1fr;
+    }
+    .hero {
+      gap: 2rem;
+    }
+    figure {
+      max-width: 32rem;
+    }
+    ol,
+    .services {
+      gap: 1.4rem;
+    }
   }
 </style>
