@@ -36,46 +36,37 @@ const url =
       </>
     )}
   </head>
-  <body class="flex min-h-screen flex-col bg-paper text-ink">
+  <body class="mx-auto w-[90%] max-w-content">
     <a
       href="#utama"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-paper focus-visible:outline-ink"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-surface focus:p-4"
     >
       Lewati ke konten utama
     </a>
-    <header id="atas" class="relative border-b border-line/80 bg-paper">
-      <div class="shell flex items-center justify-between py-3 md:py-5">
-        <a
-          href="/"
-          aria-label="Polaru, beranda"
-          class="inline-flex min-h-11 items-center text-[1.7rem] font-semibold tracking-[-0.05em] text-ink"
-        >
-          polaru
-        </a>
-        <Navigation />
-      </div>
+    <header
+      id="atas"
+      class="relative flex items-center justify-between py-3 md:py-5"
+    >
+      <a
+        href="/"
+        aria-label="Polaru, beranda"
+        class="text-3xl font-extrabold tracking-tighter text-primary"
+      >
+        polaru
+      </a>
+      <Navigation />
     </header>
-    <main id="utama" tabindex="-1" class="flex flex-1 flex-col bg-paper">
+    <main id="utama" tabindex="-1">
       <slot />
     </main>
-    <footer class="border-t border-dark-line bg-dark text-paper">
-      <div class="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-10 text-sm">
-        <p class="font-medium text-dark-muted">Polaru · Pratinjau internal</p>
-        <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
-          <a
-            class="inline-flex min-h-11 items-center font-medium text-paper underline decoration-dark-line underline-offset-4 hover:decoration-paper focus-visible:outline-paper"
-            href="/privasi"
-          >
-            Privasi (draf)
-          </a>
-          <a
-            class="inline-flex min-h-11 items-center font-medium text-paper underline decoration-dark-line underline-offset-4 hover:decoration-paper focus-visible:outline-paper"
-            href="#atas"
-          >
-            Kembali ke atas ↑
-          </a>
-        </div>
-      </div>
+    <footer class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm font-bold">
+      <p>Polaru · Pratinjau internal</p>
+      <a class="py-3 underline" href="/privasi">
+        Privasi (draf)
+      </a>
+      <a class="py-3 underline" href="#atas">
+        Kembali ke atas ↑
+      </a>
     </footer>
   </body>
 </html>

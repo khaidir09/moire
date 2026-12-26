@@ -10,189 +10,169 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
   title="Kontak"
   description="Siapkan kebutuhan konsultasi dan periksa contoh isian kontak di perangkat Anda."
 >
-  <section class="bg-paper py-12 md:py-20">
-    <div class="shell grid items-start gap-10 lg:grid-cols-[5fr_7fr] lg:gap-14">
-      <header class="rounded-2xl bg-dark p-7 text-paper md:p-10">
-        <h1 class="text-display font-medium leading-[1.05] tracking-[-0.04em] text-paper">
-          Kontak
-        </h1>
-        <p class="mt-5 text-base leading-relaxed text-dark-muted md:text-lg">
-          Ceritakan tugas yang sering berulang, siapa yang mengerjakannya, dan
-          bagian yang paling menyita waktu.
-        </p>
-        <div class="mt-9 border-t border-dark-line pt-7">
-          <h2 class="text-lg font-medium tracking-[-0.015em] text-paper">
-            {sitekey ? "Uji pengiriman" : "Pratinjau formulir"}
-          </h2>
-          <p class="mt-3 text-[0.95rem] leading-relaxed text-dark-muted">
-            Gunakan data contoh.{" "}
-            {sitekey
-              ? "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi."
-              : "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman formulir belum tersedia, sehingga Anda tidak akan menerima balasan dari isian ini."}
-          </p>
-        </div>
-        {whatsapp && (
-          <div class="mt-9 border-t border-dark-line pt-7">
-            <h2 class="text-lg font-medium tracking-[-0.015em] text-paper">
-              WhatsApp
-            </h2>
-            <p class="mt-3 text-[0.95rem] leading-relaxed text-dark-muted">
-              Tanyakan kebutuhan pemasaran Anda lewat percakapan. Hindari
-              mengirim informasi sensitif.
-            </p>
-            <a
-              class="btn-pill-light mt-6"
-              href={whatsapp.href}
-              rel="noreferrer"
-            >
-              Chat {whatsapp.label}
-            </a>
-          </div>
-        )}
-      </header>
-
-      <form
-        method="dialog"
-        data-sitekey={sitekey}
-        id="konsultasi"
-        autocomplete="off"
-        novalidate
-        class="rounded-2xl border border-line bg-paper p-6 md:p-10"
-      >
-        <h2 class="mb-7 text-[1.65rem] font-medium tracking-[-0.03em] text-ink">
-          Siapkan konsultasi
+  <div class="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
+    <header class="rounded-lg bg-primary p-6 text-surface lg:p-10">
+      <h1 class="text-display font-extrabold leading-tight tracking-tight">
+        Kontak
+      </h1>
+      <p class="mt-4 text-lg">
+        Ceritakan tugas yang sering berulang, siapa yang mengerjakannya, dan
+        bagian yang paling menyita waktu.
+      </p>
+      <div class="mt-8 border-t border-white/50 pt-6">
+        <h2 class="text-xl font-bold">
+          {sitekey ? "Uji pengiriman" : "Pratinjau formulir"}
         </h2>
-        <noscript>
-          <p class="mb-6 rounded-xl bg-surface p-4 text-sm leading-relaxed text-ink">
-            Aktifkan JavaScript untuk memeriksa isian dan menjalankan verifikasi
-            jika pengiriman tersedia.{" "}
-            {whatsapp &&
-              "Anda juga bisa menghubungi kami lewat tautan WhatsApp di halaman ini."}{" "}
-            Anda tetap bisa membaca{" "}
-            <a href="/privasi" class="underline">
-              draf privasi
-            </a>
-            .
-          </p>
-        </noscript>
-        <div
-          id="errors"
-          tabindex="-1"
-          hidden
-          class="mb-6 rounded-xl border-2 border-red-800 bg-red-50 p-5 text-red-900"
-        >
-          <h3 class="font-semibold">Periksa kembali isian berikut</h3>
-          <ul class="mt-2 list-disc space-y-1 pl-5 underline"></ul>
-        </div>
-        <fieldset disabled class="grid min-w-0 gap-6">
-          <legend class="sr-only">Data konsultasi</legend>
-          <label>
-            Nama (wajib)
-            <input id="nama" required minlength="2" maxlength="100" />
-          </label>
-          <label>
-            Nama bisnis (opsional)
-            <input id="bisnis" maxlength="150" />
-          </label>
-          <fieldset class="grid min-w-0 gap-4 border-y border-line py-6">
-            <legend class="contact-legend text-sm font-medium text-muted">
-              Isi minimal satu alamat email atau nomor telepon.
-            </legend>
-            <label>
-              Email
-              <input id="email" type="email" maxlength="254" />
-            </label>
-            <label>
-              Telepon
-              <input
-                id="telepon"
-                type="tel"
-                maxlength="24"
-                aria-describedby="format"
-              />
-            </label>
-            <p id="format" class="text-sm leading-relaxed text-muted">
-              Awali dengan 0 atau 62 untuk Indonesia, atau + dan kode negara.
-              Contoh 0812 0000 0000.
-            </p>
-          </fieldset>
-          <label>
-            Layanan (opsional)
-            <select id="layanan">
-              <option value="">Belum menentukan</option>
-              {services.map(({ id, data }) => (
-                <option value={id}>{data.title}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Pesan (wajib)
-            <textarea
-              id="pesan"
-              required
-              minlength="10"
-              maxlength="1500"
-              rows="5"
-              aria-describedby="petunjuk"
-            ></textarea>
-          </label>
-          <p id="petunjuk" class="text-sm leading-relaxed text-muted">
-            Tulis 10–1.500 karakter. Hindari informasi sensitif seperti data
-            medis atau kata sandi.
+        <p class="mt-3 leading-relaxed">
+          Gunakan data contoh.{" "}
+          {sitekey
+            ? "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi."
+            : "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman formulir belum tersedia, sehingga Anda tidak akan menerima balasan dari isian ini."}
+        </p>
+      </div>
+      {whatsapp && (
+        <div class="mt-8 border-t border-white/50 pt-6">
+          <h2 class="text-xl font-bold">WhatsApp</h2>
+          <p class="mt-3 leading-relaxed">
+            Tanyakan kebutuhan pemasaran Anda lewat percakapan. Hindari mengirim
+            informasi sensitif.
           </p>
           <a
-            class="editorial-link w-fit text-sm text-ink"
-            href="/privasi"
-            target="_blank"
-            rel="noopener"
+            class="mt-4 inline-flex min-h-11 items-center rounded-sm bg-accent px-5 py-3 font-extrabold text-dark hover:underline focus-visible:outline-white"
+            href={whatsapp.href}
+            rel="noreferrer"
           >
-            Baca draf privasi (tab baru)
+            Chat {whatsapp.label}
           </a>
-          <label class="flex items-start gap-3 font-medium">
-            <input
-              id="privasi"
-              type="checkbox"
-              required
-              class="mt-1 size-5 shrink-0 accent-ink"
-            />
-            <span>Saya sudah membaca draf privasi (wajib).</span>
+        </div>
+      )}
+    </header>
+    <form
+      method="dialog"
+      data-sitekey={sitekey}
+      id="konsultasi"
+      autocomplete="off"
+      novalidate
+      class="rounded-lg bg-surface p-5 md:p-8"
+    >
+      <h2 class="mb-6 text-2xl font-extrabold">Siapkan konsultasi</h2>
+      <noscript>
+        <p>
+          Aktifkan JavaScript untuk memeriksa isian dan menjalankan verifikasi
+          jika pengiriman tersedia.{" "}
+          {whatsapp &&
+            "Anda juga bisa menghubungi kami lewat tautan WhatsApp di halaman ini."}{" "}
+          Anda tetap bisa membaca{" "}
+          <a href="/privasi" class="underline">
+            draf privasi
+          </a>
+          .
+        </p>
+      </noscript>
+      <div
+        id="errors"
+        tabindex="-1"
+        hidden
+        class="mb-6 rounded-sm border-2 border-red-800 p-4 text-red-900"
+      >
+        <h3 class="font-bold">Periksa kembali isian berikut</h3>
+        <ul class="list-disc pl-5 underline"></ul>
+      </div>
+      <fieldset disabled class="grid min-w-0 gap-6">
+        <legend class="sr-only">Data konsultasi</legend>
+        <label>
+          Nama (wajib)
+          <input id="nama" required minlength="2" maxlength="100" />
+        </label>
+        <label>
+          Nama bisnis (opsional)
+          <input id="bisnis" maxlength="150" />
+        </label>
+        <fieldset class="grid min-w-0 gap-4">
+          <legend class="mb-3">
+            Isi minimal satu alamat email atau nomor telepon.
+          </legend>
+          <label>
+            Email
+            <input id="email" type="email" maxlength="254" />
           </label>
+          <label>
+            Telepon
+            <input
+              id="telepon"
+              type="tel"
+              maxlength="24"
+              aria-describedby="format"
+            />
+          </label>
+          <p id="format" class="text-sm text-muted">
+            Awali dengan 0 atau 62 untuk Indonesia, atau + dan kode negara.
+            Contoh 0812 0000 0000.
+          </p>
         </fieldset>
-        <div
-          id="challenge"
-          tabindex="-1"
-          role="group"
-          aria-label="Verifikasi keamanan"
-          class="mt-6"
-        ></div>
-        <p
-          role="status"
-          aria-atomic="true"
-          tabindex="-1"
-          class="mt-4 font-semibold text-ink"
-        ></p>
-        <button
-          disabled
-          class="btn-pill mt-4 w-full cursor-pointer disabled:cursor-wait"
-          type="submit"
+        <label>
+          Layanan (opsional)
+          <select id="layanan">
+            <option value="">Belum menentukan</option>
+            {services.map(({ id, data }) => (
+              <option value={id}>{data.title}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Pesan (wajib)
+          <textarea
+            id="pesan"
+            required
+            minlength="10"
+            maxlength="1500"
+            rows="5"
+            aria-describedby="petunjuk"
+          ></textarea>
+        </label>
+        <p id="petunjuk" class="text-sm text-muted">
+          Tulis 10–1.500 karakter. Hindari informasi sensitif seperti data medis
+          atau kata sandi.
+        </p>
+        <a
+          class="w-fit py-2 font-bold text-primary underline"
+          href="/privasi"
+          target="_blank"
+          rel="noopener"
         >
-          {sitekey ? "Kirim isian uji" : "Periksa isian"}
-        </button>
-      </form>
-    </div>
-  </section>
+          Baca draf privasi (tab baru)
+        </a>
+        <label class="flex items-start gap-3">
+          <input
+            id="privasi"
+            type="checkbox"
+            required
+            class="mt-1 size-5 shrink-0"
+          />
+          Saya sudah membaca draf privasi (wajib).
+        </label>
+      </fieldset>
+      <div
+        id="challenge"
+        tabindex="-1"
+        role="group"
+        aria-label="Verifikasi keamanan"
+        class="mt-6"
+      ></div>
+      <p role="status" aria-atomic="true" tabindex="-1" class="font-bold"></p>
+      <button
+        disabled
+        class="mt-4 w-full cursor-pointer rounded-sm disabled:cursor-wait bg-accent px-4 py-4 font-extrabold text-dark hover:underline"
+        type="submit"
+      >
+        {sitekey ? "Kirim isian uji" : "Periksa isian"}
+      </button>
+    </form>
+  </div>
 </Marketing>
-
 <style>
-  .contact-legend {
-    float: left;
-    width: 100%;
-    margin-bottom: 0.5rem;
-  }
   label {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--color-ink);
+    font-weight: 700;
   }
   input:not([type="checkbox"]),
   textarea,
@@ -200,28 +180,18 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
     display: block;
     width: 100%;
     min-width: 0;
-    margin-top: 0.45rem;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    border: 1px solid #c9c9d2;
-    border-radius: 10px;
-    padding: 0.8rem 0.95rem;
-    font-size: 1rem;
+    margin-top: 0.5rem;
+    border: 1px solid var(--color-muted);
+    border-radius: 8px;
+    padding: 0.75rem;
     font-weight: 400;
-    transition: border-color 150ms ease;
-  }
-  input:not([type="checkbox"]):hover,
-  textarea:hover,
-  select:hover {
-    border-color: var(--color-ink);
   }
   [aria-invalid="true"] {
-    border-color: #991b1b;
-    outline: 2px solid #991b1b;
+    outline: 2px solid var(--color-red-800);
     outline-offset: 1px;
   }
   [aria-invalid="true"]:focus-visible {
-    outline: 3px solid var(--color-ink);
+    outline: 3px solid var(--color-primary);
     outline-offset: 4px;
   }
 </style>

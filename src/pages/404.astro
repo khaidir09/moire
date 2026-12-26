@@ -9,29 +9,25 @@ import Marketing from "../layouts/Marketing.astro";
   description="Halaman yang Anda cari tidak tersedia. Lanjutkan ke layanan atau beranda."
   index={false}
 >
-  <section class="flex flex-1 items-center bg-dark py-20 text-paper md:py-32">
-    <div class="shell">
-      <p class="text-6xl font-medium tracking-[-0.04em] text-dark-muted md:text-7xl">
-        404
-      </p>
-      <h1 class="mt-6 max-w-[16ch] text-display font-medium leading-[1.06] tracking-[-0.04em] text-paper">
-        Halaman tidak ditemukan
-      </h1>
-      <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-dark-muted md:text-lg">
-        Periksa kembali alamat halaman atau lanjutkan dari salah satu tautan
-        berikut.
-      </p>
-      <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a class="btn-pill-light" href="/layanan">
-          Jelajahi layanan
-        </a>
-        <a
-          class="editorial-link text-paper focus-visible:outline-paper"
-          href="/"
-        >
-          Kembali ke beranda
-        </a>
-      </div>
+  <section class="rounded-lg bg-dark p-6 text-surface lg:p-12">
+    <p class="text-6xl font-extrabold text-accent">404</p>
+    <h1 class="my-6 text-display font-extrabold leading-tight tracking-tight">
+      Halaman tidak ditemukan
+    </h1>
+    <p>
+      Periksa kembali alamat halaman atau lanjutkan dari salah satu tautan
+      berikut.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-6 font-bold">
+      <a
+        class="rounded-sm bg-accent px-5 py-4 text-dark hover:underline focus-visible:outline-white"
+        href="/layanan"
+      >
+        Jelajahi layanan
+      </a>
+      <a class="py-3 underline" href="/">
+        Kembali ke beranda
+      </a>
     </div>
   </section>
 </Marketing>

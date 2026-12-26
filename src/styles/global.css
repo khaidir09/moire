@@ -1,185 +1,29 @@
 @import "tailwindcss";
 @import "@fontsource-variable/manrope/index.css";
-
 @theme {
   --font-sans: "Manrope Variable", system-ui, sans-serif;
-  --color-paper: #ffffff;
-  --color-surface: #f5f5f7;
-  --color-ink: #0a0a0c;
-  --color-muted: #595962;
-  --color-line: #e4e4e8;
-  --color-dark: #0a0a0c;
-  --color-dark-surface: #151519;
-  --color-dark-muted: #a6a6b2;
-  --color-dark-line: #26262e;
-  --color-primary: #0a0a0c;
-  --color-accent: #2548e8;
-  --container-content: 80rem;
+  --color-paper: #f7f8f5;
+  --color-surface: #ffffff;
+  --color-ink: #111827;
+  --color-muted: #475569;
+  --color-primary: #2454d1;
+  --color-dark: #101827;
+  --color-accent: #c7f36b;
+  --container-content: 75rem;
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
-  --text-display: clamp(2.15rem, 5.4vw, 4.75rem);
+  --text-display: clamp(2rem, 5.4vw, 4rem);
 }
-
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+/* Layered so utilities such as focus-visible:outline-white can override it. */
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    overflow-wrap: break-word;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
   :focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 4px;
-  }
-}
-
-@layer components {
-  .shell {
-    margin-inline: auto;
-    width: 90%;
-    max-width: var(--container-content);
-  }
-
-  .btn-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    padding: 0.8rem 1.75rem;
-    border-radius: 9999px;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    transition:
-      background-color 180ms ease,
-      transform 180ms ease;
-  }
-
-  .btn-pill:hover {
-    background: #232329;
-  }
-
-  .btn-pill:focus-visible {
-    outline-color: var(--color-ink);
-  }
-
-  .btn-pill-light {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    padding: 0.8rem 1.75rem;
-    border-radius: 9999px;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    transition:
-      background-color 180ms ease,
-      transform 180ms ease;
-  }
-
-  .btn-pill-light:hover {
-    background: #e9e9ee;
-  }
-
-  .btn-pill-light:focus-visible {
-    outline-color: var(--color-paper);
-  }
-
-  .editorial-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 2.75rem;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.35em;
-    transition: opacity 160ms ease;
-  }
-
-  .editorial-link:hover {
-    opacity: 0.72;
-  }
-
-  .clay-accordion {
-    border-top: 1px solid var(--color-line);
-  }
-
-  .clay-accordion details {
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .clay-accordion summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    cursor: pointer;
-    list-style: none;
-    padding: 1.4rem 0;
-    font-size: clamp(1.08rem, 1.5vw, 1.35rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.3;
-    color: var(--color-ink);
-  }
-
-  .clay-accordion summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .clay-accordion summary::after {
-    content: "+";
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 9999px;
-    border: 1px solid var(--color-line);
-    font-size: 1.15rem;
-    font-weight: 400;
-    line-height: 1;
-    color: var(--color-ink);
-    transition:
-      background-color 160ms ease,
-      color 160ms ease,
-      border-color 160ms ease;
-  }
-
-  .clay-accordion summary:hover::after {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-paper);
-  }
-
-  .clay-accordion details[open] summary::after {
-    content: "−";
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-paper);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
 }

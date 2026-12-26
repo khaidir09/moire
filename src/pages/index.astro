@@ -59,291 +59,320 @@ const steps = [
   title="Polaru — Otomasi untuk bisnis"
   description="Mulai dari satu tugas berulang. Pelajari cara Polaru membantu tim menguji otomasi dalam pekerjaan sehari-hari."
 >
-  <section class="hero-band bg-paper pt-7 pb-14 md:pt-18 md:pb-24">
-    <div class="shell">
-      <h1 class="hero-title max-w-[14ch] text-ink">
+  <section class="hero">
+    <div>
+      <h1>
         Kerja repetitif <br />
         berkurang, bisnis <br />
         makin jalan.
       </h1>
-      <div class="mt-6 grid gap-6 md:mt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
-        <p class="max-w-[46ch] text-base leading-relaxed text-muted md:text-lg">
-          Polaru membantu tim Anda mengotomatiskan tugas berulang, dari mencatat
-          faktur hingga menyiapkan balasan pelanggan.
-        </p>
-        <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
-          <a class="btn-pill" href="/kontak">
-            Ceritakan tugas Anda
-          </a>
-          <a class="editorial-link text-ink" href="#demo">
-            Lihat contoh <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-      </div>
-      <figure class="mt-10 overflow-hidden rounded-2xl bg-dark md:mt-16 md:rounded-[28px]">
-        <svg viewBox="0 0 1200 520" class="block w-full" aria-hidden="true">
-          <defs>
-            <radialGradient id="moire-glow" cx="52%" cy="48%" r="54%">
-              <stop offset="0%" stop-color="#2548e8" stop-opacity="0.42" />
-              <stop offset="55%" stop-color="#17245c" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#0a0a0c" stop-opacity="0" />
-            </radialGradient>
-            <pattern
-              id="studio-grid"
-              width="48"
-              height="48"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle
-                cx="1.5"
-                cy="1.5"
-                r="1"
-                fill="#ffffff"
-                fill-opacity="0.14"
-              />
-            </pattern>
-          </defs>
-          <rect width="1200" height="520" fill="#0a0a0c" />
-          <rect width="1200" height="520" fill="url(#studio-grid)" />
-          <rect width="1200" height="520" fill="url(#moire-glow)" />
-          <g
-            transform="rotate(-14 600 260)"
-            fill="none"
-            stroke="#5c7dff"
-            stroke-opacity="0.52"
-            stroke-width="1.2"
-          >
-            {Array.from({ length: 42 }, (_, i) => (
-              <ellipse
-                cx={410 + i * 9}
-                cy={260 + Math.sin((i / 41) * Math.PI * 2) * 58}
-                rx={245 - i * 1.4}
-                ry={125 + Math.cos((i / 41) * Math.PI * 2) * 34}
-              />
-            ))}
-          </g>
-          <g
-            transform="rotate(10 600 260)"
-            fill="none"
-            stroke="#f5f5f7"
-            stroke-opacity="0.72"
-            stroke-width="1.25"
-          >
-            {Array.from({ length: 52 }, (_, i) => (
-              <ellipse
-                cx={360 + i * 9.5}
-                cy={260 + Math.cos((i / 51) * Math.PI * 2) * 52}
-                rx={210 - i * 0.9}
-                ry={148 + Math.sin((i / 51) * Math.PI * 2) * 38}
-              />
-            ))}
-          </g>
-        </svg>
-      </figure>
-    </div>
-  </section>
-
-  <section
-    id="demo"
-    class="scroll-mt-4 border-t border-line bg-surface py-16 md:py-28"
-  >
-    <div class="shell grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-      <div class="lg:sticky lg:top-10 lg:self-start">
-        <h2 class="section-title text-ink">Tugas apa yang terus berulang?</h2>
-        <p class="mt-5 max-w-[38ch] text-base leading-relaxed text-muted md:text-lg">
-          Pilih contoh untuk melihat cara kerja asistennya.
-        </p>
-      </div>
-      <div class="clay-accordion">
-        {examples.map(([name, input, output], i) => (
-          <details name="contoh" open={i === 0}>
-            <summary>{name}</summary>
-            <div class="mb-6 grid gap-5 rounded-xl border border-line bg-paper p-5 sm:grid-cols-2 md:p-6">
-              <div>
-                <b class="block text-sm font-semibold text-ink">Situasi</b>
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
-                  {input}
-                </p>
-              </div>
-              <div class="border-t border-line pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-                <b class="block text-sm font-semibold text-ink">
-                  Bantuan asisten
-                </b>
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">
-                  {output}
-                </p>
-              </div>
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="proses" class="scroll-mt-4 bg-dark py-16 text-paper md:py-28">
-    <div class="shell">
-      <div class="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-12">
-        <h2 class="section-title text-paper">Mulai dari satu proses.</h2>
-        <p class="max-w-[44ch] text-base leading-relaxed text-dark-muted md:text-lg">
-          Uji coba biasanya berlangsung empat minggu. Biaya mengikuti ruang
-          lingkup pekerjaan.
-        </p>
-      </div>
-      <ol class="mt-14 grid gap-10 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-8">
-        {steps.map(([name, desc], i) => (
-          <li class="border-t border-dark-line pt-6">
-            <small class="block text-sm font-medium text-dark-muted">
-              Langkah {i + 1}
-            </small>
-            <h3 class="mt-6 text-[1.4rem] font-medium tracking-[-0.025em] leading-[1.2] text-paper">
-              {name}
-            </h3>
-            <p class="mt-3 text-[0.95rem] leading-relaxed text-dark-muted">
-              {desc}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section id="layanan" class="scroll-mt-4 bg-paper py-16 md:py-28">
-    <div class="shell">
-      <div class="flex flex-wrap items-end justify-between gap-6 pb-10 md:pb-14">
-        <h2 class="section-title text-ink">Layanan Polaru</h2>
-        <a class="editorial-link text-ink" href="/layanan">
-          Lihat semua layanan
+      <p>
+        Polaru membantu tim Anda mengotomatiskan tugas berulang, dari mencatat
+        faktur hingga menyiapkan balasan pelanggan.
+      </p>
+      <div class="actions">
+        <a class="button" href="/kontak">
+          Ceritakan tugas Anda
         </a>
-      </div>
-      <div class="border-b border-line">
-        {[
-          [
-            "Arah",
-            "Strategi untuk memilih persoalan bisnis yang perlu diselesaikan lebih dulu.",
-            "strategi",
-          ],
-          [
-            "Sistem",
-            "Otomasi, aplikasi, dan web yang mengikuti cara tim Anda bekerja.",
-            "website-otomasi",
-          ],
-          [
-            "Ekspresi",
-            "Desain dan pemasaran untuk memperjelas pesan bisnis Anda.",
-            "kreatif-sosial",
-          ],
-        ].flatMap(([name, desc, slug]) => {
-          const service = services.find((entry) => entry.id === slug);
-          return service ? (
-            <article class="grid gap-4 border-t border-line py-8 md:grid-cols-[3fr_5fr_4fr] md:items-baseline md:gap-8 md:py-11">
-              <h3 class="text-[clamp(1.65rem,2.6vw,2.35rem)] font-medium tracking-[-0.03em] leading-[1.1] text-ink">
-                {name}
-              </h3>
-              <p class="max-w-[44ch] text-base leading-relaxed text-muted">
-                {desc}
-              </p>
-              <div class="md:justify-self-end">
-                <a class="editorial-link text-ink" href={"/layanan/" + slug}>
-                  {service.data.title}
-                </a>
-              </div>
-            </article>
-          ) : (
-            []
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <section
-    id="faq"
-    class="scroll-mt-4 border-t border-line bg-paper py-16 md:py-28"
-  >
-    <div class="shell grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-      <div>
-        <h2 class="section-title text-ink">Tanya jawab</h2>
-      </div>
-      <div class="clay-accordion">
-        {[
-          [
-            "Berapa biayanya?",
-            "Biaya bergantung pada jumlah langkah, sistem yang terlibat, dan kebutuhan pengujian.",
-          ],
-          [
-            "Bagaimana dengan data kami?",
-            "Mulai diskusi dengan contoh rekaan. Kebutuhan akses dan penggunaan data perlu disepakati sebelum uji coba.",
-          ],
-          [
-            "Bagaimana jika AI kurang cocok?",
-            "Alur yang lebih sederhana atau otomasi berbasis aturan bisa cukup. Kita mulai dengan memahami tugasnya.",
-          ],
-        ].map(([q, a]) => (
-          <details>
-            <summary>{q}</summary>
-            <p class="max-w-[58ch] pb-6 text-base leading-relaxed text-muted">
-              {a}
-            </p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section
-    id="konsultasi"
-    class="scroll-mt-4 bg-dark py-20 text-paper md:py-32"
-  >
-    <div class="shell grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-12">
-      <h2 class="cta-title max-w-[14ch] text-paper">
-        Tugas mana yang ingin Anda ringankan?
-      </h2>
-      <div class="flex flex-wrap items-center gap-x-7 gap-y-4 lg:justify-end">
-        {whatsapp && (
-          <a
-            class="editorial-link text-paper focus-visible:outline-paper"
-            href={whatsapp.href}
-            rel="noreferrer"
-          >
-            Chat WhatsApp
-          </a>
-        )}
-        <a class="btn-pill-light" href="/kontak">
-          Buka pratinjau formulir
+        <a href="#demo">
+          Lihat contoh <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
+    <figure>
+      <svg viewBox="0 0 500 410" aria-hidden="true">
+        <defs>
+          <pattern
+            id="dots"
+            width="16"
+            height="16"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="1" cy="1" r=".9" fill="#7c98fd" />
+          </pattern>
+        </defs>
+        <rect width="500" height="410" fill="url(#dots)" />
+        <g
+          transform="rotate(-22 250 205)"
+          fill="none"
+          stroke="#f7f9ff"
+          stroke-width="1.7"
+        >
+          {Array.from({ length: 65 }, (_, i) => (
+            <ellipse
+              cx={185 + i * 2}
+              cy={185 + Math.sin((i / 64) * Math.PI * 2) * 43}
+              rx={109 - i * 0.4}
+              ry={112 + Math.cos((i / 64) * Math.PI * 2) * 26}
+            />
+          ))}
+        </g>
+      </svg>
+    </figure>
+  </section>
+  <section class="demo" id="demo">
+    <h2>Tugas apa yang terus berulang?</h2>
+    <p>Pilih contoh untuk melihat cara kerja asistennya.</p>
+    <div class="examples">
+      {examples.map(([name, input, output], i) => (
+        <details name="contoh" open={i === 0}>
+          <summary>{name}</summary>
+          <div>
+            <b>Situasi</b>
+            <p>{input}</p>
+            <b>Bantuan asisten</b>
+            <p>{output}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section id="proses">
+    <h2>Mulai dari satu proses.</h2>
+    <p>
+      Uji coba biasanya berlangsung empat minggu. Biaya mengikuti ruang lingkup
+      pekerjaan.
+    </p>
+    <ol>
+      {steps.map(([name, desc], i) => (
+        <li>
+          <small>Langkah {i + 1}</small>
+          <h3>{name}</h3>
+          <p>{desc}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section id="layanan">
+    <h2>Layanan Polaru</h2>
+    <div class="services">
+      {[
+        [
+          "Arah",
+          "Strategi untuk memilih persoalan bisnis yang perlu diselesaikan lebih dulu.",
+          "strategi",
+        ],
+        [
+          "Sistem",
+          "Otomasi, aplikasi, dan web yang mengikuti cara tim Anda bekerja.",
+          "website-otomasi",
+        ],
+        [
+          "Ekspresi",
+          "Desain dan pemasaran untuk memperjelas pesan bisnis Anda.",
+          "kreatif-sosial",
+        ],
+      ].flatMap(([name, desc, slug]) => {
+        const service = services.find((entry) => entry.id === slug);
+        return service ? (
+          <article>
+            <h3>{name}</h3>
+            <p>{desc}</p>
+            <a class="service-link" href={"/layanan/" + slug}>
+              {service.data.title}
+            </a>
+          </article>
+        ) : (
+          []
+        );
+      })}
+    </div>
+    <a class="service-link" href="/layanan">
+      Lihat semua layanan
+    </a>
+  </section>
+  <section id="faq">
+    <h2>Tanya jawab</h2>
+    {[
+      [
+        "Berapa biayanya?",
+        "Biaya bergantung pada jumlah langkah, sistem yang terlibat, dan kebutuhan pengujian.",
+      ],
+      [
+        "Bagaimana dengan data kami?",
+        "Mulai diskusi dengan contoh rekaan. Kebutuhan akses dan penggunaan data perlu disepakati sebelum uji coba.",
+      ],
+      [
+        "Bagaimana jika AI kurang cocok?",
+        "Alur yang lebih sederhana atau otomasi berbasis aturan bisa cukup. Kita mulai dengan memahami tugasnya.",
+      ],
+    ].map(([q, a]) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </section>
+  <section id="konsultasi">
+    <h2>Tugas mana yang ingin Anda ringankan?</h2>
+    {whatsapp && (
+      <a class="service-link mr-6" href={whatsapp.href} rel="noreferrer">
+        Chat WhatsApp
+      </a>
+    )}
+    <a class="button" href="/kontak">
+      Buka pratinjau formulir
+    </a>
   </section>
 </Marketing>
-
 <style>
-  .hero-title {
-    font-size: clamp(2.15rem, 6.1vw, 5.5rem);
-    font-weight: 500;
-    letter-spacing: -0.042em;
+  section {
+    padding: clamp(3rem, 6vw, 6rem) 0;
+    border-top: 1px solid #ccd1db;
+    scroll-margin-top: 1rem;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 750;
+    letter-spacing: -0.06em;
     line-height: 1.04;
   }
-
-  .section-title {
-    font-size: clamp(1.9rem, 3.8vw, 3.35rem);
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    line-height: 1.08;
+  h1 {
+    font-size: clamp(3rem, 5.5vw, 5.4rem);
   }
-
-  .cta-title {
-    font-size: clamp(2rem, 4.8vw, 4.25rem);
-    font-weight: 500;
-    letter-spacing: -0.038em;
-    line-height: 1.06;
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.7rem);
   }
-
-  @media (max-width: 480px) {
+  h3 {
+    font-size: 1.65rem;
+  }
+  p {
+    line-height: 1.65;
+    color: #455062;
+    max-width: 62ch;
+    margin-top: 1rem;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+    align-items: center;
+  }
+  .hero p {
+    max-width: 44ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-weight: 700;
+  }
+  .button {
+    background: #244cdb;
+    color: white;
+    padding: 0.9rem 1.25rem;
+    display: inline-block;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  figure {
+    background: #244cdb;
+    border-radius: 12px;
+    overflow: hidden;
+    color: white;
+  }
+  svg {
+    width: 100%;
+    display: block;
+  }
+  .demo {
+    background: #eaf0ff;
+    box-shadow: 0 0 0 100vmax #eaf0ff;
+    clip-path: inset(0 -100vmax);
+    border: 0;
+  }
+  .examples {
+    margin-top: 2rem;
+  }
+  details {
+    border-bottom: 1px solid #b2bfd7;
+    padding: 0.75rem 0;
+  }
+  summary {
+    cursor: pointer;
+    font-size: 1.12rem;
+    font-weight: 700;
+    padding: 0.5rem 0;
+  }
+  details div {
+    padding: 0.5rem 1.25rem;
+  }
+  details p {
+    margin: 0.25rem 0 1rem;
+  }
+  details b,
+  small {
+    color: #2446a5;
+  }
+  ol,
+  .services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  li,
+  article {
+    border-top: 2px solid #3156ca;
+    padding-top: 1rem;
+  }
+  small {
+    display: block;
+    margin-bottom: 1.2rem;
+  }
+  .services {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  article a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  #konsultasi .button {
+    margin-top: 1.5rem;
+  }
+  #faq h2 {
+    margin-bottom: 1.5rem;
+  }
+  .button:focus-visible {
+    outline-color: #16357c;
+  }
+  .service-link {
+    display: inline-block;
+    padding: 0.8rem 0;
+    text-decoration: underline;
+    font-weight: 700;
+  }
+  @media (min-width: 761px) and (max-width: 1000px) {
+    ol {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 450px) {
     section {
       overflow-wrap: anywhere;
     }
-    .hero-title br {
+    h1 br {
       display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero,
+    ol,
+    .services {
+      grid-template-columns: 1fr;
+    }
+    .hero {
+      gap: 2rem;
+    }
+    figure {
+      max-width: 32rem;
+    }
+    ol,
+    .services {
+      gap: 1.4rem;
     }
   }
 </style>

@@ -8,48 +8,42 @@ const services = await getServices();
   title="Layanan pemasaran digital"
   description="Bandingkan layanan strategi, konten kreatif, website, dan kampanye terpadu beserta hasil kerja dan batasannya."
 >
-  <section class="bg-paper pt-12 pb-12 md:pt-20 md:pb-16">
-    <header class="shell">
-      <h1 class="max-w-[14ch] text-display font-medium leading-[1.05] tracking-[-0.04em] text-ink">
-        Layanan pemasaran digital
-      </h1>
-      <p class="mt-6 max-w-[48ch] text-base leading-relaxed text-muted md:text-lg">
-        Pilih kendala yang paling dekat dengan kondisi bisnis Anda untuk melihat
-        usulan pekerjaan dan batasannya.
-      </p>
-    </header>
-  </section>
-
-  <section class="bg-paper pb-20 md:pb-28">
-    <div class="shell">
-      <ul class="border-t border-line">
-        {services.map(({ id, data }) => (
-          <li class="border-b border-line">
-            <a
-              href={`/layanan/${id}`}
-              class="group grid items-baseline gap-4 py-8 transition-colors hover:bg-surface/70 md:grid-cols-[4fr_6fr_auto] md:gap-10 md:px-4 md:py-11"
-            >
-              <h2 class="text-[clamp(1.5rem,2.4vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.03em] text-ink group-hover:underline group-hover:decoration-[1.5px] group-hover:underline-offset-[6px]">
-                {data.title}
-              </h2>
-              <p class="max-w-[52ch] text-base leading-relaxed text-muted">
-                {data.problem}
-              </p>
-              <span
-                class="text-2xl font-normal text-ink transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              >
-                →
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      {!services.length && (
-        <a href="/#konsultasi" class="editorial-link mt-8 text-ink">
-          Belum ada layanan yang tersedia. Lihat panduan konsultasi.
+  <header class="rounded-lg bg-primary p-6 text-surface lg:p-12">
+    <h1 class="text-display font-extrabold leading-tight tracking-tight">
+      Layanan pemasaran digital
+    </h1>
+    <p class="mt-4 max-w-xl text-lg">
+      Pilih kendala yang paling dekat dengan kondisi bisnis Anda untuk melihat
+      usulan pekerjaan dan batasannya.
+    </p>
+  </header>
+  <ul class="my-8">
+    {services.map(({ id, data }) => (
+      <li class="border-b border-muted/40">
+        <a
+          href={`/layanan/${id}`}
+          class="group grid items-center gap-3 py-8 md:grid-cols-[2fr_3fr_auto] md:gap-8"
+        >
+          <h2 class="flex justify-between text-2xl font-extrabold tracking-tight text-primary group-hover:underline lg:text-3xl">
+            {data.title}
+            <span aria-hidden="true" class="md:hidden">
+              →
+            </span>
+          </h2>
+          <p class="leading-relaxed text-muted">{data.problem}</p>
+          <span
+            class="hidden text-3xl text-primary md:block"
+            aria-hidden="true"
+          >
+            →
+          </span>
         </a>
-      )}
-    </div>
-  </section>
+      </li>
+    ))}
+  </ul>
+  {!services.length && (
+    <a href="/#konsultasi" class="underline">
+      Belum ada layanan yang tersedia. Lihat panduan konsultasi.
+    </a>
+  )}
 </Marketing>
