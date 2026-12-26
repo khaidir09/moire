@@ -1,6 +1,6 @@
 # Stage 6 · Persiapan rilis
 
-23 Desember 2026 · **Rilis ditahan.** Pengguna meminta persiapan dimulai dan melewati sementara sisa uji Stage 3. Penundaan ini tidak meluluskan gerbang. Belum ada sumber daya produksi yang dibuat.
+23 Desember 2026 · **Rilis dengan formulir ditahan. Tahap 1 tanpa formulir tayang pada 26 Desember 2026.** Pengguna meminta persiapan dimulai dan melewati sementara sisa uji Stage 3. Penundaan ini tidak meluluskan gerbang. Sumber daya produksi yang ada hanya Worker `agency-web` tanpa rahasia.
 
 ## Daftar periksa rilis
 
@@ -22,7 +22,7 @@
 | Peringatan dan pemantauan              | BELUM DISIAPKAN | [Empat kategori Worker](RUNBOOK.md), ketersediaan situs, kuota         | Engineering      |
 | Persetujuan rilis                      | TERBUKA         | Catat tanggal, revisi dan nama pemberi persetujuan                     | Pendiri          |
 
-Alternatif merilis tanpa formulir memerlukan persetujuan perubahan cakupan PRD (FR05). `pnpm release:build` saat ini mewajibkan formulir aktif.
+Pada 26 Desember 2026 pengguna menyetujui [rilis Tahap 1 tanpa formulir](DEPLOYMENT.md#rilis-tahap-1--tanpa-formulir) sebagai perubahan cakupan FR05. Tanpa site key, `pnpm release:build` menolak halaman kontak yang memuat formulir. Syarat formulir di atas tetap berlaku untuk Tahap 2.
 
 ## Hasil persiapan
 

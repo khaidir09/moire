@@ -17,7 +17,7 @@
     "build": "astro build",
     "staging:integration": "STAGING_INTEGRATION=1 astro build && node --experimental-strip-types scripts/verify-preview.mjs --integration",
     "staging:build": "STAGING_PREVIEW=1 astro build && node --experimental-strip-types scripts/verify-preview.mjs",
-    "release:build": "astro build && node --experimental-strip-types scripts/check-release.ts",
+    "release:build": "RELEASE_BUILD=1 astro build && node --experimental-strip-types scripts/check-release.ts",
     "release:smoke": "node --experimental-strip-types scripts/check-live.ts",
     "staging:gate": "node --experimental-strip-types scripts/check-gate.ts",
     "staging:access": "node --experimental-strip-types scripts/check-access.ts",

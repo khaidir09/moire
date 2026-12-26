@@ -1,4 +1,5 @@
 import { existsSync, globSync, readFileSync } from "node:fs";
+import { basename } from "node:path";
 import { headersFile } from "../src/config/headers.ts";
 
 export const inlineCode = /<style|<script(?![^>]*\ssrc=)|\sstyle=|\son[a-z]+=/i;
@@ -40,10 +41,13 @@ export function findReleaseProblems(
 
   const contact = read("/assets/kontak/index.html");
   // Cloudflare's public test keys start with 1x, 2x or 3x.
-  expect(
-    sitekey?.startsWith("0x") && contact.includes(`data-sitekey="${sitekey}"`),
-    "Kontak tidak memakai site key Turnstile produksi.",
-  );
+  if (sitekey)
+    expect(
+      sitekey.startsWith("0x") && contact.includes(`data-sitekey="${sitekey}"`),
+      "Kontak tidak memakai site key Turnstile produksi.",
+    );
+  // Without a key the site launches with WhatsApp as the only contact channel.
+  else expect(!/<form|data-sitekey/.test(contact), "Formulir tanpa site key.");
   expect(
     contact.includes('href="https://wa.me/628'),
     "Kontak tidak memuat tautan WhatsApp.",
@@ -79,10 +83,17 @@ export function findReleaseProblems(
     );
   });
 
-  for (const file of [
-    ...pages,
-    ...globSync("_astro/*.js", { cwd: base + "/assets" }).map((f) => "/" + f),
-  ]) {
+  // Astro also emits scripts of components that no page renders. Skip those.
+  const scripts = globSync("_astro/*.js", { cwd: base + "/assets" }).map(
+    (file) => "/" + file,
+  );
+  const loaded = scripts.filter((script) =>
+    [...pages, ...scripts].some(
+      (file) =>
+        file !== script && read("/assets" + file).includes(basename(script)),
+    ),
+  );
+  for (const file of [...pages, ...loaded]) {
     const found = previewCopy
       .map((pattern) => read("/assets" + file).match(pattern)?.[0])
       .filter(Boolean);

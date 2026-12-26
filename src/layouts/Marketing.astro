@@ -64,7 +64,7 @@ const url =
         {site.brand && site.brand + " · "}Strategi, kreativitas, dan teknologi
       </p>
       <a class="py-3 underline" href="/privasi">
-        Privasi (draf)
+        {Astro.site ? "Privasi" : "Privasi (draf)"}
       </a>
       <a class="py-3 underline" href="#atas">
         Kembali ke atas ↑

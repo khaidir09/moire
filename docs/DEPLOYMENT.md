@@ -1,6 +1,6 @@
 # Deployment dan pemulihan
 
-Rilis produksi hanya setelah semua baris [daftar periksa](STAGE_6.md) terpenuhi. Bagian produksi di bawah belum pernah dijalankan.
+Rilis produksi hanya setelah semua baris [daftar periksa](STAGE_6.md) terpenuhi. Tahap 1 tanpa formulir sudah tayang. Rilis dengan formulir belum pernah dijalankan.
 
 | Lingkungan | Worker               | Akses                      | Build                      |
 | ---------- | -------------------- | -------------------------- | -------------------------- |
@@ -48,6 +48,22 @@ pnpm exec wrangler versions deploy <versi-baru>@100% --name "$WORKER"
 ```
 
 Tanpa `--keep-vars`, variabel teks terhapus dan formulir berhenti menerima prospek. Di staging jalankan `pnpm staging:access` sebelum dan sesudahnya.
+
+## Rilis Tahap 1 · Tanpa formulir
+
+Disetujui pengguna pada 26 Desember 2026. `https://polaru.id` tayang dengan WhatsApp dan email sebagai kontak, tanpa formulir. Worker tidak diberi variabel atau rahasia, sehingga POST /api/leads yang valid mendapat 503 dan tidak menyimpan data.
+
+1. Jalankan `pnpm release:build` tanpa `PUBLIC_TURNSTILE_SITE_KEY`. Hanya perintah ini yang membuka pengindeksan. `pnpm build` dan build staging tetap noindex.
+2. Unggah `agency-web` tanpa domain dan rute.
+3. Ekspor record DNS. Hapus hanya A, AAAA atau CNAME untuk apex dan www. Pertahankan MX dan TXT milik Zoho.
+4. Hubungkan `polaru.id`, alihkan www ke apex dan aktifkan Always Use HTTPS.
+5. Jalankan `pnpm release:smoke https://polaru.id`.
+
+Untuk produksi, tambahkan `"routes": [{ "pattern": "polaru.id", "custom_domain": true }]` pada konfigurasi Wrangler.
+
+**PASS 26 Desember 2026** pada Worker versi `1f3ba8f5-6beb-49aa-8025-278130655632`. Pemeriksaan situs lulus, HTTP dan www dialihkan dengan 301, serta MX dan SPF Zoho tetap ada. **NOT VERIFIED** untuk penerimaan email, percakapan WhatsApp dan DKIM.
+
+Bagian berikut berlaku saat formulir diaktifkan pada Tahap 2.
 
 ## Rilis produksi pertama
 

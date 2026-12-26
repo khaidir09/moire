@@ -12,8 +12,10 @@ const staging =
   process.env.STAGING_PREVIEW === "1" ||
   process.env.STAGING_INTEGRATION === "1";
 
+const release = process.env.RELEASE_BUILD === "1";
+
 export default defineConfig({
-  site: indexableSite(site, staging),
+  site: indexableSite(site, staging || !release),
   adapter: cloudflare({ imageService: "compile" }),
   session: false,
   // External files only, so the CSP needs no unsafe-inline or hashes.
