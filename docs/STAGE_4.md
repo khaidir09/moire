@@ -4,11 +4,11 @@
 
 ## Batch 4A · Metadata dan pengindeksan
 
-Status pengindeksan ditentukan oleh `brand` dan `publicUrl` di `src/config/site.ts`. Nama POLARU sudah diisi. Domain masih kosong menunggu D01.
+Status pengindeksan ditentukan oleh `brand` dan `publicUrl` di `src/config/site.ts`. Nama POLARU sudah diisi. Domain `https://polaru.id` diisi pada 26 Desember 2026.
 
 | Kondisi                                                      | Hasil                                                                                                             |
 | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| publicUrl kosong atau build staging                          | Semua halaman noindex, robots.txt menutup seluruh situs, sitemap tanpa URL                                        |
+| Selain `pnpm release:build`, atau publicUrl kosong           | Semua halaman noindex, robots.txt menutup seluruh situs, sitemap tanpa URL                                        |
 | publicUrl dan brand terisi                                   | Canonical dan Open Graph aktif, robots.txt menutup /api/ saja, sitemap memuat halaman dan layanan yang tidak draf |
 | publicUrl tanpa brand atau whatsapp, atau bukan origin HTTPS | Build gagal                                                                                                       |
 

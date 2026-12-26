@@ -59,7 +59,21 @@ it.each([
   expect(findReleaseProblems(base, key)).not.toEqual([]);
 });
 
-it("rejects a missing or public test site key", () => {
+it("ignores preview copy in a script that no page loads", () => {
+  put("assets/_astro/unused.js", '"Isian uji sudah diterima"');
+  expect(findReleaseProblems(base, key)).toEqual([]);
+});
+
+it("rejects a form without a production site key", () => {
   for (const value of [undefined, "", "1x00000000000000000000AA"])
     expect(findReleaseProblems(base, value).join()).toContain("site key");
+});
+
+it("accepts a WhatsApp-only release without a site key", () => {
+  put(
+    "assets/kontak/index.html",
+    page("/kontak/", '<a href="https://wa.me/6281200000000">Chat</a>'),
+  );
+  expect(findReleaseProblems(base, undefined)).toEqual([]);
+  expect(findReleaseProblems(base, key).join()).toContain("site key");
 });

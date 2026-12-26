@@ -4,7 +4,8 @@ test("FR05 FR11 FR13 pemeriksaan lokal dan pemulihan isian", async ({
 }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
-  await page.getByRole("link", { name: "Ceritakan tugas Anda" }).click();
+  await page.getByRole("link", { name: "Siapkan konsultasi" }).click();
+  await page.getByText("Buka pratinjau formulir").click();
   const check = page.getByRole("button", { name: "Periksa isian" });
   await expect(check).toBeEnabled();
   const requests: string[] = [];

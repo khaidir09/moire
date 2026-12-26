@@ -47,22 +47,24 @@ const url =
       id="atas"
       class="relative flex items-center justify-between py-3 md:py-5"
     >
-      <a
-        href="/"
-        aria-label="Polaru, beranda"
-        class="text-3xl font-extrabold tracking-tighter text-primary"
-      >
-        polaru
-      </a>
+      <p class="flex items-center gap-2 text-sm font-bold text-muted">
+        <span class="size-2 rounded-full bg-primary"></span>
+        {brand}
+        {!Astro.site && site.brand && (
+          <span class="font-normal">Pratinjau internal</span>
+        )}
+      </p>
       <Navigation />
     </header>
     <main id="utama" tabindex="-1">
       <slot />
     </main>
     <footer class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm font-bold">
-      <p>Polaru · Pratinjau internal</p>
+      <p>
+        {site.brand && site.brand + " · "}Strategi, kreativitas, dan teknologi
+      </p>
       <a class="py-3 underline" href="/privasi">
-        Privasi (draf)
+        {Astro.site ? "Privasi" : "Privasi (draf)"}
       </a>
       <a class="py-3 underline" href="#atas">
         Kembali ke atas ↑

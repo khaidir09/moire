@@ -1,0 +1,66 @@
+---
+import Marketing from "../layouts/Marketing.astro";
+import EmailLink from "./EmailLink.astro";
+import { whatsapp } from "../config/whatsapp";
+---
+
+<Marketing
+  title="Pemberitahuan privasi"
+  description="Pelajari data apa yang diproses saat Anda membuka situs POLARU atau menghubungi kami lewat email atau WhatsApp."
+>
+  <header class="rounded-lg bg-dark p-6 text-surface lg:p-12">
+    <h1 class="max-w-3xl text-display font-extrabold leading-tight tracking-tight">
+      Pemberitahuan privasi
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-accent">
+      Berlaku untuk situs polaru.id. Diperbarui 26 Desember 2026.
+    </p>
+  </header>
+  <article class="mx-auto max-w-2xl py-12 leading-relaxed">
+    <h2>Saat Anda membuka situs</h2>
+    <p>
+      Situs ini tidak menyediakan formulir dan tidak memasang pelacak analitik
+      atau pemasaran. Situs disajikan melalui Cloudflare, yang memproses data
+      teknis seperti alamat IP dan jenis peramban untuk mengirim halaman dan
+      menjaga keamanan.
+    </p>
+    <h2>Saat Anda menghubungi kami</h2>
+    <p>
+      Jika Anda mengirim email, kami menerima alamat email, nama, dan isi pesan
+      Anda melalui Zoho, penyedia layanan email kami. Kami menggunakannya untuk
+      menanggapi pertanyaan Anda.
+    </p>
+    <p>
+      Tautan WhatsApp membuka layanan milik WhatsApp. Kami menerima nomor, nama
+      profil, dan pesan yang Anda kirim, lalu menggunakannya untuk menanggapi
+      pertanyaan Anda. WhatsApp juga memproses data tersebut menurut
+      kebijakannya sendiri. Hindari mengirim informasi sensitif seperti data
+      medis atau kata sandi.
+    </p>
+    <h2>Permintaan terkait data Anda</h2>
+    <p>
+      Untuk meminta akses, koreksi, atau penghapusan data Anda, kirim email ke{" "}
+      <EmailLink class="underline" /> atau hubungi POLARU melalui WhatsApp{" "}
+      {whatsapp && (
+        <a class="underline" href={whatsapp.href} rel="noreferrer">
+          {whatsapp.label}
+        </a>
+      )}
+      .
+    </p>
+  </article>
+</Marketing>
+<style>
+  h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  p + h2 {
+    margin-top: 3rem;
+  }
+  p {
+    margin-top: 1rem;
+  }
+</style>

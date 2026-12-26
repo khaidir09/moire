@@ -15,7 +15,7 @@ test("FR03 perjalanan dari katalog ke konsultasi", async ({ page }) => {
     await page.keyboard.press("Enter");
     await expect(page.locator("h1")).toHaveText(title);
     await expect(page.locator("main h2")).toHaveText([
-      "Usulan hasil kerja",
+      "Hasil kerja",
       "Di luar cakupan",
       "Proses kerja",
     ]);

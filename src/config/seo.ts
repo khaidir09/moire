@@ -8,9 +8,9 @@ export function indexableSite(
     publicUrl: string | null;
     whatsapp: string | null;
   },
-  staging: boolean,
+  closed: boolean,
 ) {
-  if (staging || publicUrl === null) return undefined;
+  if (closed || publicUrl === null) return undefined;
   if (
     !URL.canParse(publicUrl) ||
     !publicUrl.startsWith("https://") ||
