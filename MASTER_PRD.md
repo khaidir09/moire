@@ -10,7 +10,7 @@
 - Purpose: generate qualified inquiries by demonstrating the agency's integrated strategy, creative and engineering capabilities.
 - Positioning: Creative & Digital Growth Agency — mengubah perhatian audiens menjadi peluang penjualan yang terukur.
 - Audience: Indonesian business owners, marketing managers and decision makers, initially Kalimantan Selatan; national remote market later. Initial verticals: property/automotive, clinics, F&B multi-branch, education/B2B. Confirm one priority vertical before publishing dedicated industry pages.
-- Platform: responsive public web, static-first with one server-side lead endpoint. Indonesian primary language (`id-ID`); English localization deferred.
+- Platform: responsive public web, static-first with one server-side lead endpoint. Indonesian primary language (`id-ID`); English localization under `/en`, switched from the navbar.
 - References: BASIC/DEPT (editorial), Clay (case studies), Linear (system consistency), Locomotive (motion). Inspiration only; no copied assets or layout.
 - Stack: Astro, strict TypeScript, Tailwind CSS, Astro Content Collections/MDX, React islands only where justified, GSAP optional, Cloudflare Workers static assets + Astro Cloudflare adapter, GitHub Actions, Supabase Postgres for leads, Resend for notification, Cloudflare Turnstile for abuse protection. GA4/Clarity conditional on consent and approval.
 - No public authentication, client portal, billing, custom CRM or n8n in MVP.

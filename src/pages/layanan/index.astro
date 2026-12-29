@@ -1,24 +1,28 @@
 ---
 import Marketing from "../../layouts/Marketing.astro";
 import { getServices } from "../../content/services-data";
-const services = await getServices();
+import { localize } from "../../i18n";
+const { lang, t, href } = localize(Astro.url);
+const services = await getServices(lang);
 ---
 
-<Marketing title="Layanan pemasaran digital">
+<Marketing title={t("Layanan pemasaran digital", "Digital marketing services")}>
   <header class="rounded-lg bg-primary p-6 text-surface lg:p-12">
     <h1 class="text-display font-extrabold leading-tight tracking-tight">
-      Layanan pemasaran digital
+      {t("Layanan pemasaran digital", "Digital marketing services")}
     </h1>
     <p class="mt-4 max-w-xl text-lg">
-      Pilih kendala yang paling dekat dengan kondisi bisnis Anda untuk melihat
-      usulan pekerjaan dan batasannya.
+      {t(
+        "Pilih kendala yang paling dekat dengan kondisi bisnis Anda untuk melihat usulan pekerjaan dan batasannya.",
+        "Choose the obstacle closest to your business situation to see the proposed work and its limits.",
+      )}
     </p>
   </header>
   <ul class="my-8">
     {services.map(({ id, data }) => (
       <li class="border-b border-muted/40">
         <a
-          href={`/layanan/${id}`}
+          href={href(`/layanan/${id}`)}
           class="group grid items-center gap-3 py-8 md:grid-cols-[2fr_3fr_auto] md:gap-8"
         >
           <h2 class="flex justify-between text-2xl font-extrabold tracking-tight text-primary group-hover:underline lg:text-3xl">
@@ -39,8 +43,11 @@ const services = await getServices();
     ))}
   </ul>
   {!services.length && (
-    <a href="/#konsultasi" class="underline">
-      Belum ada layanan yang tersedia. Lihat panduan konsultasi.
+    <a href={href("/#konsultasi")} class="underline">
+      {t(
+        "Belum ada layanan yang tersedia. Lihat panduan konsultasi.",
+        "No services are available yet. See the consultation guide.",
+      )}
     </a>
   )}
 </Marketing>

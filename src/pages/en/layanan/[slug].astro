@@ -1,0 +1,14 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { getServices } from "../../../content/services-data";
+import Page from "../../layanan/[slug].astro";
+export async function getStaticPaths() {
+  return (await getServices("en")).map(({ id, data }) => ({
+    params: { slug: id },
+    props: { service: data },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<Page {...Astro.props} />

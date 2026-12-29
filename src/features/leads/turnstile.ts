@@ -46,6 +46,7 @@ export async function challenge(container: HTMLElement, sitekey: string) {
         sitekey,
         action: "lead_submit",
         size: "compact",
+        language: document.documentElement.lang.slice(0, 2),
         retry: "never",
         "response-field": false,
         callback: (token: string) => (token ? resolve(token) : fail()),

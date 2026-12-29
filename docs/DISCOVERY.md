@@ -14,7 +14,7 @@ setelah peluncuran. Klik WhatsApp hanya sinyal minat. Target konversi masih usul
 MVP mencakup beranda, tentang, daftar dan detail layanan, kontak, privasi, 404,
 robots, sitemap dan POST /api/leads. Sembunyikan portofolio dan insight sampai
 konten disetujui. Tunda industri, paket, CMS, portal, autentikasi publik, CRM,
-billing, n8n dan bahasa Inggris. Pelacak opsional tetap mati.
+billing dan n8n. Bahasa Inggris kini tersedia di /en. Pelacak opsional tetap mati.
 
 ## Keputusan terbuka
 

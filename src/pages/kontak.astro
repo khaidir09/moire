@@ -1,31 +1,47 @@
 ---
 import Marketing from "../layouts/Marketing.astro";
 import { getServices } from "../content/services-data";
-const services = await getServices();
+import { localize } from "../i18n";
+const { lang, t, href } = localize(Astro.url);
+const services = await getServices(lang);
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
 ---
 
 <Marketing
-  title="Kontak"
-  description="Siapkan kebutuhan konsultasi dan periksa contoh isian kontak di perangkat Anda."
+  title={t("Kontak", "Contact")}
+  description={t(
+    "Siapkan kebutuhan konsultasi dan periksa contoh isian kontak di perangkat Anda.",
+    "Prepare for a consultation and check a sample contact form on your device.",
+  )}
 >
   <div class="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
     <header class="rounded-lg bg-primary p-6 text-surface lg:p-10">
       <h1 class="text-display font-extrabold leading-tight tracking-tight">
-        Kontak
+        {t("Kontak", "Contact")}
       </h1>
       <p class="mt-4 text-lg">
-        Ceritakan apa yang ingin Anda pasarkan dan kendala yang sedang dihadapi.
+        {t(
+          "Ceritakan apa yang ingin Anda pasarkan dan kendala yang sedang dihadapi.",
+          "Tell us what you want to market and the obstacles you are facing.",
+        )}
       </p>
       <div class="mt-8 border-t border-white/50 pt-6">
         <h2 class="text-xl font-bold">
-          {sitekey ? "Uji pengiriman" : "Pratinjau formulir"}
+          {sitekey
+            ? t("Uji pengiriman", "Test submission")
+            : t("Pratinjau formulir", "Form preview")}
         </h2>
         <p class="mt-3 leading-relaxed">
-          Gunakan data contoh.{" "}
+          {t("Gunakan data contoh.", "Use sample data.")}{" "}
           {sitekey
-            ? "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi."
-            : "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman dan WhatsApp belum tersedia, sehingga Anda tidak akan menerima balasan."}
+            ? t(
+                "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi.",
+                "After Cloudflare verification, your entry will be sent and may be stored in the test system. You will not receive a consultation reply.",
+              )
+            : t(
+                "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman dan WhatsApp belum tersedia, sehingga Anda tidak akan menerima balasan.",
+                "Checks run only on your device. Submission and WhatsApp are not available yet, so you will not receive a reply.",
+              )}
         </p>
       </div>
     </header>
@@ -37,14 +53,17 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
       novalidate
       class="rounded-lg bg-surface p-5 md:p-8"
     >
-      <h2 class="mb-6 text-2xl font-extrabold">Siapkan konsultasi</h2>
+      <h2 class="mb-6 text-2xl font-extrabold">
+        {t("Siapkan konsultasi", "Prepare a consultation")}
+      </h2>
       <noscript>
         <p>
-          Aktifkan JavaScript untuk memeriksa isian dan menjalankan verifikasi
-          jika pengiriman tersedia. Kontak alternatif belum tersedia. Anda tetap
-          bisa membaca{" "}
-          <a href="/privasi" class="underline">
-            draf privasi
+          {t(
+            "Aktifkan JavaScript untuk memeriksa isian dan menjalankan verifikasi jika pengiriman tersedia. Kontak alternatif belum tersedia. Anda tetap bisa membaca",
+            "Enable JavaScript to check your entry and run verification when submission is available. No alternative contact is available yet. You can still read the",
+          )}{" "}
+          <a href={href("/privasi")} class="underline">
+            {t("draf privasi", "privacy draft")}
           </a>
           .
         </p>
@@ -55,29 +74,36 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
         hidden
         class="mb-6 rounded-sm border-2 border-red-800 p-4 text-red-900"
       >
-        <h3 class="font-bold">Periksa kembali isian berikut</h3>
+        <h3 class="font-bold">
+          {t("Periksa kembali isian berikut", "Check the following fields")}
+        </h3>
         <ul class="list-disc pl-5 underline"></ul>
       </div>
       <fieldset disabled class="grid min-w-0 gap-6">
-        <legend class="sr-only">Data konsultasi</legend>
+        <legend class="sr-only">
+          {t("Data konsultasi", "Consultation details")}
+        </legend>
         <label>
-          Nama (wajib)
+          {t("Nama (wajib)", "Name (required)")}
           <input id="nama" required minlength="2" maxlength="100" />
         </label>
         <label>
-          Nama bisnis (opsional)
+          {t("Nama bisnis (opsional)", "Business name (optional)")}
           <input id="bisnis" maxlength="150" />
         </label>
         <fieldset class="grid min-w-0 gap-4">
           <legend class="mb-3">
-            Isi minimal satu alamat email atau nomor telepon.
+            {t(
+              "Isi minimal satu alamat email atau nomor telepon.",
+              "Enter at least an email address or a phone number.",
+            )}
           </legend>
           <label>
             Email
             <input id="email" type="email" maxlength="254" />
           </label>
           <label>
-            Telepon
+            {t("Telepon", "Phone")}
             <input
               id="telepon"
               type="tel"
@@ -86,21 +112,23 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
             />
           </label>
           <p id="format" class="text-sm text-muted">
-            Awali dengan 0 atau 62 untuk Indonesia, atau + dan kode negara.
-            Contoh 0812 0000 0000.
+            {t(
+              "Awali dengan 0 atau 62 untuk Indonesia, atau + dan kode negara. Contoh 0812 0000 0000.",
+              "Start with 0 or 62 for Indonesia, or + and your country code. Example: 0812 0000 0000.",
+            )}
           </p>
         </fieldset>
         <label>
-          Layanan (opsional)
+          {t("Layanan (opsional)", "Service (optional)")}
           <select id="layanan">
-            <option value="">Belum menentukan</option>
+            <option value="">{t("Belum menentukan", "Not decided yet")}</option>
             {services.map(({ id, data }) => (
               <option value={id}>{data.title}</option>
             ))}
           </select>
         </label>
         <label>
-          Pesan (wajib)
+          {t("Pesan (wajib)", "Message (required)")}
           <textarea
             id="pesan"
             required
@@ -111,16 +139,21 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
           ></textarea>
         </label>
         <p id="petunjuk" class="text-sm text-muted">
-          Tulis 10–1.500 karakter. Hindari informasi sensitif seperti data medis
-          atau kata sandi.
+          {t(
+            "Tulis 10–1.500 karakter. Hindari informasi sensitif seperti data medis atau kata sandi.",
+            "Write 10–1,500 characters. Avoid sensitive information such as medical data or passwords.",
+          )}
         </p>
         <a
           class="w-fit py-2 font-bold text-primary underline"
-          href="/privasi"
+          href={href("/privasi")}
           target="_blank"
           rel="noopener"
         >
-          Baca draf privasi (tab baru)
+          {t(
+            "Baca draf privasi (tab baru)",
+            "Read the privacy draft (new tab)",
+          )}
         </a>
         <label class="flex items-start gap-3">
           <input
@@ -129,14 +162,17 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
             required
             class="mt-1 size-5 shrink-0"
           />
-          Saya sudah membaca draf privasi (wajib).
+          {t(
+            "Saya sudah membaca draf privasi (wajib).",
+            "I have read the privacy draft (required).",
+          )}
         </label>
       </fieldset>
       <div
         id="challenge"
         tabindex="-1"
         role="group"
-        aria-label="Verifikasi keamanan"
+        aria-label={t("Verifikasi keamanan", "Security verification")}
         class="mt-6"
       ></div>
       <p role="status" aria-atomic="true" tabindex="-1" class="font-bold"></p>
@@ -145,7 +181,9 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
         class="mt-4 w-full cursor-pointer rounded-sm disabled:cursor-wait bg-accent px-4 py-4 font-extrabold text-dark hover:underline"
         type="submit"
       >
-        {sitekey ? "Kirim isian uji" : "Periksa isian"}
+        {sitekey
+          ? t("Kirim isian uji", "Send test entry")
+          : t("Periksa isian", "Check entry")}
       </button>
     </form>
   </div>

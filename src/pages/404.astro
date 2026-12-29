@@ -2,27 +2,31 @@
 export const prerender = false;
 Astro.response.status = 404;
 import Marketing from "../layouts/Marketing.astro";
+import { localize } from "../i18n";
+const { t, href } = localize(Astro.url);
 ---
 
-<Marketing title="404 · Halaman tidak ditemukan">
+<Marketing title={t("404 · Halaman tidak ditemukan", "404 · Page not found")}>
   <section class="rounded-lg bg-dark p-6 text-surface lg:p-12">
     <p class="text-6xl font-extrabold text-accent">404</p>
     <h1 class="my-6 text-display font-extrabold leading-tight tracking-tight">
-      Halaman tidak ditemukan
+      {t("Halaman tidak ditemukan", "Page not found")}
     </h1>
     <p>
-      Periksa kembali alamat halaman atau lanjutkan dari salah satu tautan
-      berikut.
+      {t(
+        "Periksa kembali alamat halaman atau lanjutkan dari salah satu tautan berikut.",
+        "Check the page address or continue from one of the links below.",
+      )}
     </p>
     <div class="mt-8 flex flex-wrap items-center gap-6 font-bold">
       <a
         class="rounded-sm bg-accent px-5 py-4 text-dark hover:underline focus-visible:outline-white"
-        href="/layanan"
+        href={href("/layanan")}
       >
-        Jelajahi layanan
+        {t("Jelajahi layanan", "Explore services")}
       </a>
-      <a class="py-3 underline" href="/">
-        Kembali ke beranda
+      <a class="py-3 underline" href={href("/")}>
+        {t("Kembali ke beranda", "Back to home")}
       </a>
     </div>
   </section>

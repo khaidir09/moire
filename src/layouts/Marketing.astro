@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import { site } from "../config/site";
 import Navigation from "../components/Navigation.astro";
+import { localize } from "../i18n";
+const { lang, t, href } = localize(Astro.url);
 interface Props {
   title: string;
   description?: string;
@@ -9,7 +11,7 @@ interface Props {
 ---
 
 <!doctype html>
-<html lang={site.locale}>
+<html lang={lang === "en" ? "en" : site.locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,21 +19,22 @@ interface Props {
     {Astro.props.description && (
       <meta name="description" content={Astro.props.description} />
     )}
-    <title>{Astro.props.title} · Pratinjau internal</title>
+    <title>{Astro.props.title} · {t("Pratinjau internal", "Internal preview")}</title>
   </head>
   <body class="mx-auto w-[90%] max-w-content">
     <a
       href="#utama"
       class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-surface focus:p-4"
     >
-      Lewati ke konten utama
+      {t("Lewati ke konten utama", "Skip to main content")}
     </a>
     <header
       id="atas"
       class="relative flex items-center justify-between py-3 md:py-5"
     >
       <p class="flex items-center gap-2 text-sm font-bold text-muted">
-        <span class="size-2 rounded-full bg-primary"></span>Pratinjau internal
+        <span class="size-2 rounded-full bg-primary"></span>
+        {t("Pratinjau internal", "Internal preview")}
       </p>
       <Navigation />
     </header>
@@ -39,12 +42,17 @@ interface Props {
       <slot />
     </main>
     <footer class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm font-bold">
-      <p>Strategi, kreativitas, dan teknologi</p>
-      <a class="py-3 underline" href="/privasi">
-        Privasi (draf)
+      <p>
+        {t(
+          "Strategi, kreativitas, dan teknologi",
+          "Strategy, creativity, and technology",
+        )}
+      </p>
+      <a class="py-3 underline" href={href("/privasi")}>
+        {t("Privasi (draf)", "Privacy (draft)")}
       </a>
       <a class="py-3 underline" href="#atas">
-        Kembali ke atas ↑
+        {t("Kembali ke atas ↑", "Back to top ↑")}
       </a>
     </footer>
   </body>
