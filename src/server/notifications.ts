@@ -29,7 +29,7 @@ export function mailConfig(
 async function send(mail: MailConfig, id: string, transport: typeof fetch) {
   const response = await transport("https://api.resend.com/emails", {
     method: "POST",
-    redirect: "error",
+    redirect: "manual",
     signal: AbortSignal.timeout(3000),
     headers: {
       Authorization: "Bearer " + mail.key,

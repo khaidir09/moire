@@ -46,7 +46,7 @@ const links = [
         {languages.map(([code, name]) => (
           <li>
             <a
-              class="flex min-h-9 min-w-10 items-center justify-center rounded-full px-2 hover:underline aria-[current]:bg-primary aria-[current]:text-surface"
+              class="flex min-h-9 min-w-9 items-center justify-center rounded-full px-1.5 outline-primary hover:underline aria-[current]:bg-primary aria-[current]:text-surface"
               aria-current={code === lang ? "true" : undefined}
               aria-label={`${code.toUpperCase()} – ${name}`}
               data-language
@@ -66,7 +66,7 @@ const links = [
         {toggle}
       </div>
     ) : (
-      <div class="flex items-center gap-4 md:hidden">
+      <div class="flex items-center gap-2 md:hidden">
         {toggle}
         <details>
           <summary class="cursor-pointer whitespace-nowrap py-3">Menu</summary>

@@ -69,7 +69,7 @@ it("T03 T06 verifies every attempt and sends only normalized fields to RPC", asy
   expect(String(url)).toBe(storage.SUPABASE_URL + "/rest/v1/rpc/capture_lead");
   expect(options).toMatchObject({
     method: "POST",
-    redirect: "error",
+    redirect: "manual",
     headers: { apikey: "synthetic", Authorization: "Bearer synthetic" },
   });
   expect(options?.signal).toBeDefined();
@@ -209,7 +209,7 @@ it("T08 operator retry uses the same key and omits prospect fields", async () =>
     expect(url).toBe("https://api.resend.com/emails");
     expect(email).toMatchObject({
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       headers: {
         Authorization: "Bearer " + mail.key,
         "Idempotency-Key": "lead-notification/" + id,

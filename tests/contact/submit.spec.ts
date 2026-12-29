@@ -13,10 +13,18 @@ async function prepare(page: Page, first = "callback", target = url) {
  render(el,options){
  if(options.action!=='lead_submit'||options.sitekey!=='synthetic-local-widget') throw Error('Unexpected widget');
  const count=++n;
+ options['before-interactive-callback']();
+ el.dataset.size=options.size;
  const btn=document.createElement('button');
  btn.type='button';
  btn.textContent='Verifikasi uji';
- btn.onclick=()=>options[count===1?'${first}':'callback']('synthetic-'+count);
+ btn.onclick=()=>{
+ if(count===1 && /^\\d{6}$/.test('${first}')) {
+   if(options.retry!=='never') throw Error('Unexpected automatic retry');
+   btn.textContent='Pemecahan masalah';
+   options['error-callback']('${first}');
+ } else options[count===1?'${first}':'callback']('synthetic-'+count);
+ };
  el.append(btn);
  return String(count);
  },
@@ -179,3 +187,73 @@ test("T05 T07 script failure recovers and unconfigured Worker refuses capture", 
   await expect(page.locator("#privasi")).toBeChecked();
   await expect(button).toBeEnabled();
 });
+
+test("Turnstile guides the user and recovers from an interactive timeout before posting", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 921, height: 642 });
+  const { button, widget, status } = await prepare(page, "timeout-callback");
+  let posts = 0;
+  await page.route("**/api/leads", (route) => {
+    posts++;
+    return route.fulfill({
+      status: 201,
+      json: { ok: true, requestId: "test" },
+    });
+  });
+  await button.click();
+  await expect(status).toContainText("Centang kotak");
+  await expect(page.locator("#challenge")).toHaveAttribute(
+    "data-size",
+    "normal",
+  );
+  await widget.click();
+  await expect(status).toContainText("waktu habis");
+  expect(posts).toBe(0);
+  await expect(page.locator("#pesan")).toHaveValue(
+    "Diskusi strategi pemasaran",
+  );
+  await button.click();
+  await widget.click();
+  await expect(status).toContainText("sudah diterima");
+  expect(posts).toBe(1);
+});
+
+for (const code of ["300030", "600010"]) {
+  test(
+    "Turnstile " +
+      code +
+      " unlocks the form immediately and allows a fresh challenge",
+    async ({ page }) => {
+      const { button, widget, status } = await prepare(page, code);
+      let posts = 0;
+      await page.route("**/api/leads", (route) => {
+        posts++;
+        return route.fulfill({
+          status: 201,
+          json: { ok: true, requestId: "test" },
+        });
+      });
+      await button.click();
+      await widget.click();
+      await expect(status).toContainText(code);
+      await expect(status).toContainText("emulasi perangkat");
+      await expect(
+        page.getByText("Pemecahan masalah", { exact: true }),
+      ).toBeVisible();
+      await expect(button).toBeEnabled();
+      await expect(page.locator("#pesan")).toHaveValue(
+        "Diskusi strategi pemasaran",
+      );
+      await expect(page.locator("#privasi")).toBeChecked();
+      expect(posts).toBe(0);
+      await button.click();
+      await expect(
+        page.getByText("Pemecahan masalah", { exact: true }),
+      ).toHaveCount(0);
+      await widget.click();
+      await expect(status).toContainText("sudah diterima");
+      expect(posts).toBe(1);
+    },
+  );
+}

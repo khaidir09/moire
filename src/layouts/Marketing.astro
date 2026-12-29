@@ -1,13 +1,20 @@
 ---
 import "../styles/global.css";
 import { site } from "../config/site";
+import { canonical } from "../config/seo";
 import Navigation from "../components/Navigation.astro";
 import { localize } from "../i18n";
-const { lang, t, href } = localize(Astro.url);
+const { lang, t, href, pathFor, current } = localize(Astro.url);
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  index?: boolean;
 }
+const { title, description, index = true } = Astro.props;
+const brand = site.brand ?? t("Pratinjau internal", "Internal preview");
+const fullTitle = title + " · " + brand;
+const url =
+  Astro.site && index ? canonical(Astro.url.pathname, Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -15,11 +22,34 @@ interface Props {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
-    {Astro.props.description && (
-      <meta name="description" content={Astro.props.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {!url && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    {url && (
+      <>
+        <link rel="canonical" href={url} />
+        {(["id", "en", "x-default"] as const).map((code) => (
+          <link
+            rel="alternate"
+            hreflang={code}
+            href={canonical(
+              pathFor(code === "en" ? "en" : "id", current),
+              Astro.site!,
+            )}
+          />
+        ))}
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:locale"
+          content={lang === "en" ? "en_US" : "id_ID"}
+        />
+        <meta property="og:site_name" content={brand} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+      </>
     )}
-    <title>{Astro.props.title} · {t("Pratinjau internal", "Internal preview")}</title>
   </head>
   <body class="mx-auto w-[90%] max-w-content">
     <a
@@ -30,11 +60,16 @@ interface Props {
     </a>
     <header
       id="atas"
-      class="relative flex items-center justify-between py-3 md:py-5"
+      class="relative flex items-center justify-between gap-2 py-3 md:py-5"
     >
-      <p class="flex items-center gap-2 text-sm font-bold text-muted">
+      <p class="flex min-w-0 shrink-[99] flex-wrap items-center gap-x-2 text-sm font-bold text-muted">
         <span class="size-2 rounded-full bg-primary"></span>
-        {t("Pratinjau internal", "Internal preview")}
+        {brand}
+        {!Astro.site && site.brand && (
+          <span class="font-normal">
+            {t("Pratinjau internal", "Internal preview")}
+          </span>
+        )}
       </p>
       <Navigation />
     </header>
@@ -43,13 +78,16 @@ interface Props {
     </main>
     <footer class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm font-bold">
       <p>
+        {site.brand && site.brand + " · "}
         {t(
           "Strategi, kreativitas, dan teknologi",
           "Strategy, creativity, and technology",
         )}
       </p>
       <a class="py-3 underline" href={href("/privasi")}>
-        {t("Privasi (draf)", "Privacy (draft)")}
+        {Astro.site
+          ? t("Privasi", "Privacy")
+          : t("Privasi (draf)", "Privacy (draft)")}
       </a>
       <a class="py-3 underline" href="#atas">
         {t("Kembali ke atas ↑", "Back to top ↑")}

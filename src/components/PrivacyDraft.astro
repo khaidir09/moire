@@ -1,0 +1,102 @@
+---
+import Marketing from "../layouts/Marketing.astro";
+import { localize } from "../i18n";
+const { t, href } = localize(Astro.url);
+const plans = [
+  [
+    t("Data dan tujuan", "Data and purpose"),
+    t(
+      "Untuk menanggapi konsultasi, kami berencana meminta nama, email atau telepon, serta pesan. Nama bisnis dan pilihan layanan bersifat opsional. Waktu konfirmasi, versi pemberitahuan, dan sumber kunjungan dapat dicatat untuk menelusuri permintaan.",
+      "To respond to consultation requests, we plan to ask for your name, email or phone number, and a message. Business name and service choice are optional. The time of acknowledgement, notice version, and visit source may be recorded to trace requests.",
+    ),
+  ],
+  [
+    t("Akses dan penyedia layanan", "Access and service providers"),
+    t(
+      "Rencananya, petugas yang menangani konsultasi akan mengakses permintaan melalui sistem terbatas. Cloudflare dan Turnstile dipertimbangkan untuk mengelola lalu lintas dan mencegah spam, Supabase untuk menyimpan permintaan, serta Resend untuk memberi tahu petugas. Pemilihan penyedia dan lokasi pemrosesan masih ditinjau.",
+      "Staff who handle consultations are planned to access requests through a restricted system. Cloudflare and Turnstile are being considered to manage traffic and prevent spam, Supabase to store requests, and Resend to notify staff. The choice of providers and processing locations is still under review.",
+    ),
+  ],
+  [
+    t("Penyimpanan dan penghapusan", "Retention and deletion"),
+    t(
+      "Jangka penyimpanan, jadwal penghapusan, dan penanganan salinan cadangan belum ditetapkan. Rinciannya perlu disetujui sebelum formulir menerima data.",
+      "The retention period, deletion schedule, and handling of backups have not been set. These details must be approved before the form accepts data.",
+    ),
+  ],
+  [
+    t("Pilihan dan hak Anda", "Your choices and rights"),
+    t(
+      "Kami berencana menyediakan cara untuk meminta akses, koreksi, atau penghapusan data dan menarik persetujuan. Identitas pengelola dan alamat resmi untuk permintaan tersebut belum dikonfirmasi. Membaca pemberitahuan ini tidak mendaftarkan Anda untuk menerima promosi.",
+      "We plan to provide a way to request access to, correction of, or deletion of your data and to withdraw consent. The identity of the data controller and the official address for these requests have not been confirmed. Reading this notice does not sign you up for promotions.",
+    ),
+  ],
+];
+---
+
+<Marketing
+  title={t("Draf pemberitahuan privasi", "Draft privacy notice")}
+  description={t(
+    "Pelajari cara kerja pratinjau kontak dan rencana penggunaan data konsultasi yang masih ditinjau.",
+    "Learn how the contact preview works and how we plan to use consultation data, which is still under review.",
+  )}
+>
+  <header class="rounded-lg bg-dark p-6 text-surface lg:p-12">
+    <h1 class="max-w-3xl text-display font-extrabold leading-tight tracking-tight">
+      {t("Draf pemberitahuan privasi", "Draft privacy notice")}
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-accent">
+      {t(
+        "Dokumen ini masih dalam peninjauan. Gunakan data contoh saat mencoba formulir.",
+        "This document is still under review. Use sample data when trying the form.",
+      )}
+    </p>
+  </header>
+  <article class="mx-auto max-w-2xl py-12 leading-relaxed">
+    <h2>{t("Yang terjadi saat ini", "What happens now")}</h2>
+    <p>
+      {t(
+        "Tombol “Periksa isian” hanya memeriksa data di peramban. Jika tombol “Kirim isian uji” tersedia, situs memuat verifikasi Cloudflare setelah isian lengkap dan mengirim data contoh ke server setelah verifikasi. Sistem uji dapat menyimpan isian dan memberi tahu operator. Jangan gunakan data pribadi nyata.",
+        "The “Check entry” button only checks data in your browser. If the “Send test entry” button is available, the site loads Cloudflare verification once the form is complete and sends the sample data to the server after verification. The test system may store the entry and notify an operator. Do not use real personal data.",
+      )}
+    </p>
+    <p>
+      {t(
+        "Situs ini belum menggunakan pelacak analitik atau pemasaran. Saat Anda membuka halaman, peramban tetap meminta berkas situs dari server.",
+        "This site does not currently use analytics or marketing trackers. When you open a page, your browser still requests site files from the server.",
+      )}
+    </p>
+    <p>
+      {t(
+        "Tautan WhatsApp membuka layanan milik WhatsApp. Nomor dan pesan yang Anda kirim di sana diproses melalui layanan tersebut, terpisah dari formulir di situs ini. Situs tidak menyertakan isian formulir pada tautan.",
+        "The WhatsApp link opens a service owned by WhatsApp. The number and messages you send there are processed through that service, separately from the form on this site. The site does not include form entries in the link.",
+      )}
+    </p>
+    <h2 class="mt-12">
+      {t("Rencana saat pengiriman dibuka", "Plans for when submission opens")}
+    </h2>
+    {plans.map(([title, body]) => (
+      <section class="mt-8 border-t border-muted/40 pt-5">
+        <h3 class="text-xl font-bold">{title}</h3>
+        <p>{body}</p>
+      </section>
+    ))}
+    <a
+      class="mt-8 inline-flex py-3 font-bold text-primary underline"
+      href={href("/kontak")}
+    >
+      {t("Lihat formulir kontak", "View the contact form")}
+    </a>
+  </article>
+</Marketing>
+<style>
+  h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  p {
+    margin-top: 1rem;
+  }
+</style>

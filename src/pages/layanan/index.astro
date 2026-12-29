@@ -6,15 +6,21 @@ const { lang, t, href } = localize(Astro.url);
 const services = await getServices(lang);
 ---
 
-<Marketing title={t("Layanan pemasaran digital", "Digital marketing services")}>
+<Marketing
+  title={t("Layanan pemasaran digital", "Digital marketing services")}
+  description={t(
+    "Bandingkan layanan strategi, konten kreatif, website, dan kampanye terpadu beserta hasil kerja dan batasannya.",
+    "Compare strategy, creative content, website, and integrated campaign services, with their deliverables and limits.",
+  )}
+>
   <header class="rounded-lg bg-primary p-6 text-surface lg:p-12">
     <h1 class="text-display font-extrabold leading-tight tracking-tight">
       {t("Layanan pemasaran digital", "Digital marketing services")}
     </h1>
     <p class="mt-4 max-w-xl text-lg">
       {t(
-        "Pilih kendala yang paling dekat dengan kondisi bisnis Anda untuk melihat usulan pekerjaan dan batasannya.",
-        "Choose the obstacle closest to your business situation to see the proposed work and its limits.",
+        "Pilih kendala yang paling dekat dengan kondisi bisnis Anda untuk melihat hasil kerja dan batasannya.",
+        "Choose the obstacle closest to your business situation to see the deliverables and their limits.",
       )}
     </p>
   </header>

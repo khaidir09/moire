@@ -1,0 +1,82 @@
+---
+import Marketing from "../layouts/Marketing.astro";
+import EmailLink from "./EmailLink.astro";
+import { getWhatsapp } from "../config/whatsapp";
+import { localize } from "../i18n";
+const { lang, t } = localize(Astro.url);
+const whatsapp = getWhatsapp(lang);
+---
+
+<Marketing
+  title={t("Pemberitahuan privasi", "Privacy notice")}
+  description={t(
+    "Pelajari data apa yang diproses saat Anda membuka situs POLARU atau menghubungi kami lewat email atau WhatsApp.",
+    "Learn what data is processed when you open the POLARU site or contact us by email or WhatsApp.",
+  )}
+>
+  <header class="rounded-lg bg-dark p-6 text-surface lg:p-12">
+    <h1 class="max-w-3xl text-display font-extrabold leading-tight tracking-tight">
+      {t("Pemberitahuan privasi", "Privacy notice")}
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-accent">
+      {t(
+        "Berlaku untuk situs polaru.id. Diperbarui 26 Desember 2026.",
+        "Applies to the polaru.id site. Updated 26 December 2026.",
+      )}
+    </p>
+  </header>
+  <article class="mx-auto max-w-2xl py-12 leading-relaxed">
+    <h2>{t("Saat Anda membuka situs", "When you open the site")}</h2>
+    <p>
+      {t(
+        "Situs ini tidak menyediakan formulir dan tidak memasang pelacak analitik atau pemasaran. Situs disajikan melalui Cloudflare, yang memproses data teknis seperti alamat IP dan jenis peramban untuk mengirim halaman dan menjaga keamanan.",
+        "This site does not offer a form and does not use analytics or marketing trackers. It is served through Cloudflare, which processes technical data such as IP address and browser type to deliver pages and maintain security.",
+      )}
+    </p>
+    <h2>{t("Saat Anda menghubungi kami", "When you contact us")}</h2>
+    <p>
+      {t(
+        "Jika Anda mengirim email, kami menerima alamat email, nama, dan isi pesan Anda melalui Zoho, penyedia layanan email kami. Kami menggunakannya untuk menanggapi pertanyaan Anda.",
+        "If you send an email, we receive your email address, name, and message content through Zoho, our email service provider. We use them to respond to your enquiry.",
+      )}
+    </p>
+    <p>
+      {t(
+        "Tautan WhatsApp membuka layanan milik WhatsApp. Kami menerima nomor, nama profil, dan pesan yang Anda kirim, lalu menggunakannya untuk menanggapi pertanyaan Anda. WhatsApp juga memproses data tersebut menurut kebijakannya sendiri. Hindari mengirim informasi sensitif seperti data medis atau kata sandi.",
+        "The WhatsApp link opens a service owned by WhatsApp. We receive the number, profile name, and messages you send, and use them to respond to your enquiry. WhatsApp also processes this data under its own policies. Avoid sending sensitive information such as medical data or passwords.",
+      )}
+    </p>
+    <h2>{t("Permintaan terkait data Anda", "Requests about your data")}</h2>
+    <p>
+      {t(
+        "Untuk meminta akses, koreksi, atau penghapusan data Anda, kirim email ke",
+        "To request access to, correction of, or deletion of your data, send an email to",
+      )}{" "}
+      <EmailLink class="underline" />{" "}
+      {t(
+        "atau hubungi POLARU melalui WhatsApp",
+        "or contact POLARU on WhatsApp",
+      )}{" "}
+      {whatsapp && (
+        <a class="underline" href={whatsapp.href} rel="noreferrer">
+          {whatsapp.label}
+        </a>
+      )}
+      .
+    </p>
+  </article>
+</Marketing>
+<style>
+  h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  p + h2 {
+    margin-top: 3rem;
+  }
+  p {
+    margin-top: 1rem;
+  }
+</style>

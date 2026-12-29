@@ -15,7 +15,10 @@ export async function ALL({ request }) {
       0,
       async (url, options) => {
         calls.push(String(url).split("/").pop());
-        if (!options.signal || options.redirect !== "error")
+        if (
+          !options.signal ||
+          new globalThis.Request(url, options).redirect !== "manual"
+        )
           return Response.json(null);
         if (calls.length === 1) return Response.json(1);
         if (calls.length === 2) return new Response(null, { status: 422 });

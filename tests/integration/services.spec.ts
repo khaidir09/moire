@@ -15,7 +15,7 @@ test("FR03 perjalanan dari katalog ke konsultasi", async ({ page }) => {
     await page.keyboard.press("Enter");
     await expect(page.locator("h1")).toHaveText(title);
     await expect(page.locator("main h2")).toHaveText([
-      "Usulan hasil kerja",
+      "Hasil kerja",
       "Di luar cakupan",
       "Proses kerja",
     ]);
@@ -69,6 +69,12 @@ for (const path of [
       .evaluateAll((nodes) => nodes.map((a) => (a as HTMLAnchorElement).href));
     for (const href of new Set(links)) {
       const url = new URL(href);
+      if (url.origin === "https://wa.me") {
+        expect(url.pathname).toMatch(/^\/628\d{8,11}$/);
+        expect([...url.searchParams.keys()]).toEqual(["text"]);
+        continue;
+      }
+      expect(url.origin).toBe(new URL(page.url()).origin);
       if (url.pathname === new URL(page.url()).pathname && url.hash) {
         await expect(page.locator(url.hash)).toHaveCount(1);
       } else {
@@ -83,7 +89,8 @@ for (const path of [
     }
     for (const width of [320, 375, 768, 1024, 1440, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      if (width === 1280) await page.addStyleTag({ content: "body {zoom:2}" });
+      if (width === 1280)
+        await page.evaluate(() => (document.body.style.zoom = "2"));
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);

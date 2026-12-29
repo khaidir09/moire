@@ -6,7 +6,14 @@ import { localize } from "../i18n";
 const { t, href } = localize(Astro.url);
 ---
 
-<Marketing title={t("404 · Halaman tidak ditemukan", "404 · Page not found")}>
+<Marketing
+  title={t("404 · Halaman tidak ditemukan", "404 · Page not found")}
+  description={t(
+    "Halaman yang Anda cari tidak tersedia. Lanjutkan ke layanan atau beranda.",
+    "The page you are looking for is not available. Continue to our services or the home page.",
+  )}
+  index={false}
+>
   <section class="rounded-lg bg-dark p-6 text-surface lg:p-12">
     <p class="text-6xl font-extrabold text-accent">404</p>
     <h1 class="my-6 text-display font-extrabold leading-tight tracking-tight">

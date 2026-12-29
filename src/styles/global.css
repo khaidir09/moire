@@ -18,8 +18,12 @@
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+  overflow-wrap: break-word;
 }
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
+/* Layered so utilities such as focus-visible:outline-white can override it. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
 }

@@ -1,8 +1,10 @@
 ---
 import Marketing from "../layouts/Marketing.astro";
 import { getServices } from "../content/services-data";
+import { getWhatsapp } from "../config/whatsapp";
 import { localize } from "../i18n";
 const { lang, t, href } = localize(Astro.url);
+const whatsapp = getWhatsapp(lang);
 const services = await getServices(lang);
 const steps = [
   [
@@ -34,9 +36,13 @@ const steps = [
     "Agensi kreatif dan pemasaran digital",
     "Creative and digital marketing agency",
   )}
+  description={t(
+    "Padukan strategi pemasaran, konten kreatif, dan website untuk mengukur kampanye mana yang mendatangkan calon pelanggan.",
+    "Combine marketing strategy, creative content, and websites to measure which campaigns bring in potential customers.",
+  )}
 >
   <section class="grid items-center rounded-lg bg-primary text-surface md:grid-cols-[56%_44%]">
-    <div class="p-6 md:pr-0 lg:p-12 lg:pr-0">
+    <div class="min-w-0 p-6 md:pr-0 lg:p-12 lg:pr-0">
       <p class="mb-6 text-sm font-bold">
         {t(
           "Agensi kreatif dan pemasaran digital",
@@ -173,9 +179,22 @@ const steps = [
         "Note the product you want to market, who its potential buyers are, and one main obstacle. Bring an example of your latest campaign so we can discuss what to improve.",
       )}
     </p>
-    <a class="mt-4 inline-flex py-3 font-bold underline" href={href("/kontak")}>
-      {t("Buka pratinjau formulir", "Open the form preview")}
-    </a>
+    <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-bold">
+      {whatsapp && (
+        <a
+          class="inline-flex min-h-11 items-center rounded-sm bg-dark px-5 py-3 text-surface hover:underline focus-visible:outline-dark"
+          href={whatsapp.href}
+          rel="noreferrer"
+        >
+          Chat WhatsApp
+        </a>
+      )}
+      <a class="inline-flex py-3 underline" href={href("/kontak")}>
+        {Astro.site
+          ? t("Lihat halaman kontak", "View the contact page")
+          : t("Buka pratinjau formulir", "Open the form preview")}
+      </a>
+    </div>
   </section>
 </Marketing>
 <style>

@@ -30,10 +30,7 @@ const { service } = Astro.props;
   <div class="grid gap-8 py-12 md:grid-cols-2">
     {(
       [
-        [
-          t("Usulan hasil kerja", "Proposed deliverables"),
-          service.deliverables,
-        ],
+        [t("Hasil kerja", "Deliverables"), service.deliverables],
         [t("Di luar cakupan", "Out of scope"), service.exclusions],
       ] as const
     ).map(([title, items]) => (

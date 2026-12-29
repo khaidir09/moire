@@ -1,0 +1,12 @@
+---
+import { site } from "../config/site";
+interface Props {
+  class?: string;
+}
+---
+
+<!--email_off-->
+<a class={Astro.props.class} href={"mailto:" + site.email}>
+  {site.email}
+</a>
+<!--/email_off-->

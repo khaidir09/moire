@@ -20,3 +20,7 @@ export function localize(url: URL) {
       url.pathname.replace(/^\/en(?=\/|$)/, "").replace(/\/$/, "") || "/",
   };
 }
+
+/** Bahasa halaman untuk skrip yang berjalan di peramban. */
+export const documentLang = (): Lang =>
+  document.documentElement.lang === "en" ? "en" : "id";

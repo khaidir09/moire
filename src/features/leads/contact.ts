@@ -1,8 +1,8 @@
 import { checkFields } from "./validate";
-import { challenge } from "./turnstile";
-import { translator } from "../../i18n";
+import { challenge, VerificationError } from "./turnstile";
+import { documentLang, translator } from "../../i18n";
 
-const t = translator(document.documentElement.lang === "en" ? "en" : "id");
+const t = translator(documentLang());
 
 const controls = {
   name: [
@@ -75,7 +75,9 @@ export function initContact(form: HTMLFormElement) {
     list.replaceChildren();
     for (const field of form.querySelectorAll("[aria-invalid]")) {
       field.removeAttribute("aria-invalid");
-      field.removeAttribute("aria-errormessage");
+      const hints = field.getAttribute("aria-describedby")!.split(" ").slice(1);
+      if (hints.length) field.setAttribute("aria-describedby", hints.join(" "));
+      else field.removeAttribute("aria-describedby");
     }
   }
   function showErrors(issues: Record<string, unknown>) {
@@ -93,7 +95,11 @@ export function initContact(form: HTMLFormElement) {
           : message;
       const field = input(id);
       field.setAttribute("aria-invalid", "true");
-      field.setAttribute("aria-errormessage", link.id);
+      const hint = field.getAttribute("aria-describedby");
+      field.setAttribute(
+        "aria-describedby",
+        hint ? link.id + " " + hint : link.id,
+      );
       const item = document.createElement("li");
       item.append(link);
       list.append(item);
@@ -167,10 +173,12 @@ export function initContact(form: HTMLFormElement) {
       }
       button.textContent = t("Memverifikasi…", "Verifying…");
       status.textContent = t(
-        "Selesaikan verifikasi keamanan untuk mengirim isian.",
-        "Complete the security verification to send your entry.",
+        "Jika kotak verifikasi muncul, centang untuk mengirim isian.",
+        "If a verification box appears, tick it to send your entry.",
       );
-      const turnstileToken = await challenge(container, sitekey);
+      const turnstileToken = await challenge(container, sitekey, (message) => {
+        status.textContent = message;
+      });
       verifying = false;
       button.textContent = t("Mengirim…", "Sending…");
       status.textContent = t(
@@ -275,7 +283,9 @@ export function initContact(form: HTMLFormElement) {
             ),
           );
       }
-    } catch {
+    } catch (error) {
+      if (verifying && error instanceof VerificationError)
+        return feedback(error.message);
       feedback(
         verifying
           ? t(

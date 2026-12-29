@@ -1,20 +1,36 @@
 ---
 import Marketing from "../layouts/Marketing.astro";
-import { getServices } from "../content/services-data";
+import EmailLink from "../components/EmailLink.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { getWhatsapp } from "../config/whatsapp";
 import { localize } from "../i18n";
-const { lang, t, href } = localize(Astro.url);
-const services = await getServices(lang);
+const { lang, t } = localize(Astro.url);
+const whatsapp = getWhatsapp(lang);
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
+// A public build without a site key offers WhatsApp only.
+const form = !Astro.site || Boolean(sitekey);
 ---
 
 <Marketing
   title={t("Kontak", "Contact")}
-  description={t(
-    "Siapkan kebutuhan konsultasi dan periksa contoh isian kontak di perangkat Anda.",
-    "Prepare for a consultation and check a sample contact form on your device.",
-  )}
+  description={
+    form
+      ? t(
+          "Siapkan kebutuhan konsultasi dan periksa contoh isian kontak di perangkat Anda.",
+          "Prepare for a consultation and check a sample contact form on your device.",
+        )
+      : t(
+          "Hubungi POLARU lewat WhatsApp atau email untuk membahas kebutuhan pemasaran digital bisnis Anda.",
+          "Contact POLARU by WhatsApp or email to discuss your business’s digital marketing needs.",
+        )
+  }
 >
-  <div class="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
+  <div
+    class:list={[
+      "grid items-start gap-8",
+      form && "lg:grid-cols-[2fr_3fr] lg:gap-12",
+    ]}
+  >
     <header class="rounded-lg bg-primary p-6 text-surface lg:p-10">
       <h1 class="text-display font-extrabold leading-tight tracking-tight">
         {t("Kontak", "Contact")}
@@ -25,195 +41,52 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
           "Tell us what you want to market and the obstacles you are facing.",
         )}
       </p>
-      <div class="mt-8 border-t border-white/50 pt-6">
-        <h2 class="text-xl font-bold">
-          {sitekey
-            ? t("Uji pengiriman", "Test submission")
-            : t("Pratinjau formulir", "Form preview")}
-        </h2>
-        <p class="mt-3 leading-relaxed">
-          {t("Gunakan data contoh.", "Use sample data.")}{" "}
-          {sitekey
-            ? t(
-                "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi.",
-                "After Cloudflare verification, your entry will be sent and may be stored in the test system. You will not receive a consultation reply.",
-              )
-            : t(
-                "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman dan WhatsApp belum tersedia, sehingga Anda tidak akan menerima balasan.",
-                "Checks run only on your device. Submission and WhatsApp are not available yet, so you will not receive a reply.",
-              )}
-        </p>
-      </div>
-    </header>
-    <form
-      method="dialog"
-      data-sitekey={sitekey}
-      id="konsultasi"
-      autocomplete="off"
-      novalidate
-      class="rounded-lg bg-surface p-5 md:p-8"
-    >
-      <h2 class="mb-6 text-2xl font-extrabold">
-        {t("Siapkan konsultasi", "Prepare a consultation")}
-      </h2>
-      <noscript>
-        <p>
-          {t(
-            "Aktifkan JavaScript untuk memeriksa isian dan menjalankan verifikasi jika pengiriman tersedia. Kontak alternatif belum tersedia. Anda tetap bisa membaca",
-            "Enable JavaScript to check your entry and run verification when submission is available. No alternative contact is available yet. You can still read the",
-          )}{" "}
-          <a href={href("/privasi")} class="underline">
-            {t("draf privasi", "privacy draft")}
-          </a>
-          .
-        </p>
-      </noscript>
-      <div
-        id="errors"
-        tabindex="-1"
-        hidden
-        class="mb-6 rounded-sm border-2 border-red-800 p-4 text-red-900"
-      >
-        <h3 class="font-bold">
-          {t("Periksa kembali isian berikut", "Check the following fields")}
-        </h3>
-        <ul class="list-disc pl-5 underline"></ul>
-      </div>
-      <fieldset disabled class="grid min-w-0 gap-6">
-        <legend class="sr-only">
-          {t("Data konsultasi", "Consultation details")}
-        </legend>
-        <label>
-          {t("Nama (wajib)", "Name (required)")}
-          <input id="nama" required minlength="2" maxlength="100" />
-        </label>
-        <label>
-          {t("Nama bisnis (opsional)", "Business name (optional)")}
-          <input id="bisnis" maxlength="150" />
-        </label>
-        <fieldset class="grid min-w-0 gap-4">
-          <legend class="mb-3">
+      {form && (
+        <div class="mt-8 border-t border-white/50 pt-6">
+          <h2 class="text-xl font-bold">
+            {sitekey
+              ? t("Uji pengiriman", "Test submission")
+              : t("Pratinjau formulir", "Form preview")}
+          </h2>
+          <p class="mt-3 leading-relaxed">
+            {t("Gunakan data contoh.", "Use sample data.")}{" "}
+            {sitekey
+              ? t(
+                  "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi.",
+                  "After Cloudflare verification, your entry will be sent and may be stored in the test system. You will not receive a consultation reply.",
+                )
+              : t(
+                  "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman formulir belum tersedia, sehingga Anda tidak akan menerima balasan dari isian ini.",
+                  "Checks run only on your device. Form submission is not available yet, so you will not receive a reply to this entry.",
+                )}
+          </p>
+        </div>
+      )}
+      {whatsapp && (
+        <div class="mt-8 border-t border-white/50 pt-6">
+          <h2 class="text-xl font-bold">WhatsApp</h2>
+          <p class="mt-3 leading-relaxed">
             {t(
-              "Isi minimal satu alamat email atau nomor telepon.",
-              "Enter at least an email address or a phone number.",
-            )}
-          </legend>
-          <label>
-            Email
-            <input id="email" type="email" maxlength="254" />
-          </label>
-          <label>
-            {t("Telepon", "Phone")}
-            <input
-              id="telepon"
-              type="tel"
-              maxlength="24"
-              aria-describedby="format"
-            />
-          </label>
-          <p id="format" class="text-sm text-muted">
-            {t(
-              "Awali dengan 0 atau 62 untuk Indonesia, atau + dan kode negara. Contoh 0812 0000 0000.",
-              "Start with 0 or 62 for Indonesia, or + and your country code. Example: 0812 0000 0000.",
+              "Tanyakan kebutuhan pemasaran Anda lewat percakapan. Hindari mengirim informasi sensitif.",
+              "Ask about your marketing needs in a chat. Avoid sending sensitive information.",
             )}
           </p>
-        </fieldset>
-        <label>
-          {t("Layanan (opsional)", "Service (optional)")}
-          <select id="layanan">
-            <option value="">{t("Belum menentukan", "Not decided yet")}</option>
-            {services.map(({ id, data }) => (
-              <option value={id}>{data.title}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t("Pesan (wajib)", "Message (required)")}
-          <textarea
-            id="pesan"
-            required
-            minlength="10"
-            maxlength="1500"
-            rows="5"
-            aria-describedby="petunjuk"
-          ></textarea>
-        </label>
-        <p id="petunjuk" class="text-sm text-muted">
-          {t(
-            "Tulis 10–1.500 karakter. Hindari informasi sensitif seperti data medis atau kata sandi.",
-            "Write 10–1,500 characters. Avoid sensitive information such as medical data or passwords.",
-          )}
-        </p>
-        <a
-          class="w-fit py-2 font-bold text-primary underline"
-          href={href("/privasi")}
-          target="_blank"
-          rel="noopener"
-        >
-          {t(
-            "Baca draf privasi (tab baru)",
-            "Read the privacy draft (new tab)",
-          )}
-        </a>
-        <label class="flex items-start gap-3">
-          <input
-            id="privasi"
-            type="checkbox"
-            required
-            class="mt-1 size-5 shrink-0"
-          />
-          {t(
-            "Saya sudah membaca draf privasi (wajib).",
-            "I have read the privacy draft (required).",
-          )}
-        </label>
-      </fieldset>
-      <div
-        id="challenge"
-        tabindex="-1"
-        role="group"
-        aria-label={t("Verifikasi keamanan", "Security verification")}
-        class="mt-6"
-      ></div>
-      <p role="status" aria-atomic="true" tabindex="-1" class="font-bold"></p>
-      <button
-        disabled
-        class="mt-4 w-full cursor-pointer rounded-sm disabled:cursor-wait bg-accent px-4 py-4 font-extrabold text-dark hover:underline"
-        type="submit"
-      >
-        {sitekey
-          ? t("Kirim isian uji", "Send test entry")
-          : t("Periksa isian", "Check entry")}
-      </button>
-    </form>
+          <a
+            class="mt-4 inline-flex min-h-11 items-center rounded-sm bg-accent px-5 py-3 font-extrabold text-dark hover:underline focus-visible:outline-white"
+            href={whatsapp.href}
+            rel="noreferrer"
+          >
+            Chat {whatsapp.label}
+          </a>
+        </div>
+      )}
+      {!form && (
+        <div class="mt-8 border-t border-white/50 pt-6">
+          <h2 class="text-xl font-bold">Email</h2>
+          <EmailLink class="mt-3 inline-flex min-h-11 items-center underline focus-visible:outline-white" />
+        </div>
+      )}
+    </header>
+    {form && <ContactForm sitekey={sitekey} />}
   </div>
 </Marketing>
-<style>
-  label {
-    font-weight: 700;
-  }
-  input:not([type="checkbox"]),
-  textarea,
-  select {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    margin-top: 0.5rem;
-    border: 1px solid var(--color-muted);
-    border-radius: 8px;
-    padding: 0.75rem;
-    font-weight: 400;
-  }
-  [aria-invalid="true"] {
-    outline: 2px solid var(--color-red-800);
-    outline-offset: 1px;
-  }
-  [aria-invalid="true"]:focus-visible {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 4px;
-  }
-</style>
-<script>
-  import { initContact } from "../features/leads/contact";
-  initContact(document.querySelector<HTMLFormElement>("#konsultasi")!);
-</script>

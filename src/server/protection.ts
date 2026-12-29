@@ -48,7 +48,7 @@ async function verifyToken(
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(3000),
       body: new URLSearchParams({ secret, response: token }),
     },
