@@ -1,16 +1,21 @@
 ---
-const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+import { localize } from "../i18n";
+const { lang, t, href: localHref, pathFor, current } = localize(Astro.url);
+const languages = [
+  ["id", "Indonesia"],
+  ["en", "English"],
+] as const;
 const links = [
-  ["Beranda", "/"],
-  ["Layanan", "/layanan"],
-  ["Tentang", "/tentang"],
-  ["Proses", "/#proses"],
+  [t("Beranda", "Home"), "/"],
+  [t("Layanan", "Services"), "/layanan"],
+  [t("Tentang", "About"), "/tentang"],
+  [t("Proses", "Process"), "/#proses"],
   ["FAQ", "/#faq"],
-  ["Kontak", "/kontak"],
+  [t("Kontak", "Contact"), "/kontak"],
 ];
 ---
 
-<nav aria-label="Utama" class="font-bold">
+<nav aria-label={t("Utama", "Main")} class="font-bold">
   {["desktop", "mobile"].map((mode) => {
     const list = (
       <ul class="md:flex md:flex-wrap md:gap-4 lg:gap-6">
@@ -25,7 +30,7 @@ const links = [
                     ? "location"
                     : undefined
               }
-              href={href}
+              href={localHref(href)}
             >
               {label}
             </a>
@@ -33,19 +38,54 @@ const links = [
         ))}
       </ul>
     );
+    const toggle = (
+      <ul
+        aria-label={t("Bahasa", "Language")}
+        class="flex rounded-full border border-muted/40 bg-surface p-1 text-sm"
+      >
+        {languages.map(([code, name]) => (
+          <li>
+            <a
+              class="flex min-h-9 min-w-9 items-center justify-center rounded-full px-1.5 outline-primary hover:underline aria-[current]:bg-primary aria-[current]:text-surface"
+              aria-current={code === lang ? "true" : undefined}
+              aria-label={`${code.toUpperCase()} – ${name}`}
+              data-language
+              href={pathFor(code, current)}
+              hreflang={code}
+              lang={code}
+            >
+              {code.toUpperCase()}
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
     return mode === "desktop" ? (
-      <div class="hidden md:block">{list}</div>
+      <div class="hidden items-center gap-4 md:flex lg:gap-6">
+        {list}
+        {toggle}
+      </div>
     ) : (
-      <details class="md:hidden">
-        <summary class="cursor-pointer py-3">Menu</summary>
-        <div class="absolute inset-x-0 z-10 rounded-md bg-surface p-6 shadow-lg">
-          {list}
-        </div>
-      </details>
+      <div class="flex items-center gap-2 md:hidden">
+        {toggle}
+        <details>
+          <summary class="cursor-pointer whitespace-nowrap py-3">Menu</summary>
+          <div class="absolute inset-x-0 z-10 rounded-md bg-surface p-6 shadow-lg">
+            {list}
+          </div>
+        </details>
+      </div>
     );
   })}
 </nav>
 <script>
+  // Pertahankan bagian yang sedang dibaca saat bahasa diganti.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    "a[data-language]",
+  ))
+    link.addEventListener("click", () => {
+      link.hash = location.hash;
+    });
   const menu = document.querySelector("nav details");
   if (menu instanceof HTMLDetailsElement) {
     document.addEventListener("keydown", (event) => {

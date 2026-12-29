@@ -13,5 +13,20 @@
     "Pilih satu kelompok pembeli dan rumuskan pesan utama.",
     "Tentukan tindakan yang akan diukur."
   ],
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "Strategy",
+    "description": "Decide who you want to reach, what they need, and which actions you want to measure.",
+    "problem": "Your team wants to reach many people at once. Ad messages become too general and their success is hard to judge.",
+    "deliverables": [
+      "Priority buyer profile",
+      "Message map and success indicators"
+    ],
+    "exclusions": ["Content production and ad management"],
+    "steps": [
+      "Review recent customer questions.",
+      "Choose one buyer group and shape the main message.",
+      "Decide which actions to measure."
+    ]
+  }
 }

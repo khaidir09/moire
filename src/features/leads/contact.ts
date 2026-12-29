@@ -1,16 +1,55 @@
 import { checkFields } from "./validate";
 import { challenge, VerificationError } from "./turnstile";
+import { documentLang, translator } from "../../i18n";
+
+const t = translator(documentLang());
 
 const controls = {
-  name: ["nama", "Nama harus terdiri dari 2–100 karakter."],
-  businessName: ["bisnis", "Periksa nama bisnis, maksimal 150 karakter."],
-  email: ["email", "Periksa alamat email, misalnya nama@example.com."],
-  phone: ["telepon", "Periksa nomor telepon dan kode negara."],
-  serviceInterest: ["layanan", "Pilih layanan dari daftar."],
-  message: ["pesan", "Tulis pesan sepanjang 10–1.500 karakter."],
+  name: [
+    "nama",
+    t(
+      "Nama harus terdiri dari 2–100 karakter.",
+      "Name must be 2–100 characters long.",
+    ),
+  ],
+  businessName: [
+    "bisnis",
+    t(
+      "Periksa nama bisnis, maksimal 150 karakter.",
+      "Check the business name, 150 characters at most.",
+    ),
+  ],
+  email: [
+    "email",
+    t(
+      "Periksa alamat email, misalnya nama@example.com.",
+      "Check the email address, for example name@example.com.",
+    ),
+  ],
+  phone: [
+    "telepon",
+    t(
+      "Periksa nomor telepon dan kode negara.",
+      "Check the phone number and country code.",
+    ),
+  ],
+  serviceInterest: [
+    "layanan",
+    t("Pilih layanan dari daftar.", "Choose a service from the list."),
+  ],
+  message: [
+    "pesan",
+    t(
+      "Tulis pesan sepanjang 10–1.500 karakter.",
+      "Write a message of 10–1,500 characters.",
+    ),
+  ],
   privacyAcknowledged: [
     "privasi",
-    "Konfirmasikan bahwa Anda sudah membaca draf privasi.",
+    t(
+      "Konfirmasikan bahwa Anda sudah membaca draf privasi.",
+      "Confirm that you have read the privacy draft.",
+    ),
   ],
 } as const;
 
@@ -49,7 +88,10 @@ export function initContact(form: HTMLFormElement) {
       link.href = "#" + id;
       link.textContent =
         key === "email" && issues[key] === "contact_required"
-          ? "Isi email atau nomor telepon."
+          ? t(
+              "Isi email atau nomor telepon.",
+              "Enter an email address or phone number.",
+            )
           : message;
       const field = input(id);
       field.setAttribute("aria-invalid", "true");
@@ -80,12 +122,18 @@ export function initContact(form: HTMLFormElement) {
     const remaining = Math.ceil((retryAt - Date.now()) / 1000);
     if (remaining > 0) {
       button.disabled = true;
-      button.textContent = "Tunggu " + remaining + " detik";
+      button.textContent = t(
+        `Tunggu ${remaining} detik`,
+        `Wait ${remaining} seconds`,
+      );
       window.setTimeout(cooldown, 1000);
     } else {
       button.disabled = false;
-      button.textContent = "Coba lagi";
-      status.textContent = "Anda dapat mencoba lagi sekarang.";
+      button.textContent = t("Coba lagi", "Try again");
+      status.textContent = t(
+        "Anda dapat mencoba lagi sekarang.",
+        "You can try again now.",
+      );
     }
   }
   form.addEventListener("input", () => {
@@ -108,7 +156,10 @@ export function initContact(form: HTMLFormElement) {
     };
     if (showErrors(checkFields(data))) return;
     if (!sitekey) {
-      status.textContent = "Isian lengkap. Tidak ada data yang dikirim.";
+      status.textContent = t(
+        "Isian lengkap. Tidak ada data yang dikirim.",
+        "Entry complete. No data was sent.",
+      );
       return;
     }
     lock(true);
@@ -120,19 +171,28 @@ export function initContact(form: HTMLFormElement) {
         submissionId = crypto.randomUUID();
         previous = snapshot;
       }
-      button.textContent = "Memverifikasi…";
-      status.textContent =
-        "Jika kotak verifikasi muncul, centang untuk mengirim isian.";
+      button.textContent = t("Memverifikasi…", "Verifying…");
+      status.textContent = t(
+        "Jika kotak verifikasi muncul, centang untuk mengirim isian.",
+        "If a verification box appears, tick it to send your entry.",
+      );
       const turnstileToken = await challenge(container, sitekey, (message) => {
         status.textContent = message;
       });
       verifying = false;
-      button.textContent = "Mengirim…";
-      status.textContent =
-        "Sedang mengirim isian. Biarkan halaman ini terbuka.";
+      button.textContent = t("Mengirim…", "Sending…");
+      status.textContent = t(
+        "Sedang mengirim isian. Biarkan halaman ini terbuka.",
+        "Sending your entry. Keep this page open.",
+      );
       const body = JSON.stringify({ ...data, submissionId, turnstileToken });
       if (new TextEncoder().encode(body).length > 8192)
-        return feedback("Isian terlalu besar. Persingkat pesan dan coba lagi.");
+        return feedback(
+          t(
+            "Isian terlalu besar. Persingkat pesan dan coba lagi.",
+            "Your entry is too large. Shorten the message and try again.",
+          ),
+        );
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -153,9 +213,15 @@ export function initContact(form: HTMLFormElement) {
         button.hidden = true;
         fields.classList.remove("grid");
         fields.hidden = true;
-        form.querySelector("h2")!.textContent = "Pengiriman selesai";
+        form.querySelector("h2")!.textContent = t(
+          "Pengiriman selesai",
+          "Submission complete",
+        );
         feedback(
-          "Isian uji sudah diterima. Anda tidak perlu mengirimnya lagi.",
+          t(
+            "Isian uji sudah diterima. Anda tidak perlu mengirimnya lagi.",
+            "Your test entry has been received. You do not need to send it again.",
+          ),
         );
         return;
       }
@@ -163,21 +229,36 @@ export function initContact(form: HTMLFormElement) {
         case 422:
           if (result?.fieldErrors && showErrors(result.fieldErrors)) return;
           return feedback(
-            "Isian belum diterima. Periksa data dan ulangi verifikasi.",
+            t(
+              "Isian belum diterima. Periksa data dan ulangi verifikasi.",
+              "Your entry was not accepted. Check the details and verify again.",
+            ),
           );
         case 413:
           return feedback(
-            "Isian terlalu besar. Persingkat pesan dan coba lagi.",
+            t(
+              "Isian terlalu besar. Persingkat pesan dan coba lagi.",
+              "Your entry is too large. Shorten the message and try again.",
+            ),
           );
         case 403:
           return feedback(
-            "Verifikasi ditolak. Coba lagi untuk memulai verifikasi baru.",
+            t(
+              "Verifikasi ditolak. Coba lagi untuk memulai verifikasi baru.",
+              "Verification was rejected. Try again to start a new verification.",
+            ),
           );
         case 409:
           previous = "";
-          button.textContent = "Kirim sebagai permintaan baru";
+          button.textContent = t(
+            "Kirim sebagai permintaan baru",
+            "Send as a new request",
+          );
           return feedback(
-            "Nomor pengiriman sudah digunakan untuk isian lain. Periksa isian sebelum mengirim permintaan baru.",
+            t(
+              "Nomor pengiriman sudah digunakan untuk isian lain. Periksa isian sebelum mengirim permintaan baru.",
+              "This submission number was already used for another entry. Check your entry before sending a new request.",
+            ),
           );
         case 429: {
           const seconds = Number(response.headers.get("Retry-After"));
@@ -188,12 +269,18 @@ export function initContact(form: HTMLFormElement) {
               : 60) *
               1000;
           return feedback(
-            "Terlalu banyak percobaan. Tunggu hingga tombol aktif kembali.",
+            t(
+              "Terlalu banyak percobaan. Tunggu hingga tombol aktif kembali.",
+              "Too many attempts. Wait until the button is active again.",
+            ),
           );
         }
         default:
           feedback(
-            "Pengiriman belum terkonfirmasi. Coba lagi tanpa mengubah isian agar tidak terkirim dua kali.",
+            t(
+              "Pengiriman belum terkonfirmasi. Coba lagi tanpa mengubah isian agar tidak terkirim dua kali.",
+              "Submission is not confirmed. Try again without changing your entry so it is not sent twice.",
+            ),
           );
       }
     } catch (error) {
@@ -201,14 +288,20 @@ export function initContact(form: HTMLFormElement) {
         return feedback(error.message);
       feedback(
         verifying
-          ? "Verifikasi tidak selesai. Periksa koneksi dan coba lagi."
-          : "Pengiriman belum terkonfirmasi. Coba lagi tanpa mengubah isian agar tidak terkirim dua kali.",
+          ? t(
+              "Verifikasi tidak selesai. Periksa koneksi dan coba lagi.",
+              "Verification was not completed. Check your connection and try again.",
+            )
+          : t(
+              "Pengiriman belum terkonfirmasi. Coba lagi tanpa mengubah isian agar tidak terkirim dua kali.",
+              "Submission is not confirmed. Try again without changing your entry so it is not sent twice.",
+            ),
       );
     } finally {
       if (!accepted) {
         lock(false);
         if (retryAt > Date.now()) cooldown();
-        else if (previous) button.textContent = "Coba lagi";
+        else if (previous) button.textContent = t("Coba lagi", "Try again");
       }
     }
   });

@@ -12,7 +12,7 @@ Status pengindeksan ditentukan oleh `brand` dan `publicUrl` di `src/config/site.
 | publicUrl dan brand terisi                                   | Canonical dan Open Graph aktif, robots.txt menutup /api/ saja, sitemap memuat halaman dan layanan yang tidak draf |
 | publicUrl tanpa brand atau whatsapp, atau bukan origin HTTPS | Build gagal                                                                                                       |
 
-Mengisi kedua nilai membuka situs untuk mesin pencari pada build produksi berikutnya. Jangan isi sebelum gerbang rilis terpenuhi. Canonical memakai garis miring di akhir karena alamat tanpa garis miring dialihkan dengan 307. Halaman 404 selalu noindex. Deskripsi wajib diisi pada setiap halaman dan diperiksa oleh `pnpm check`. Halaman statis baru perlu ditambahkan ke `src/pages/sitemap.xml.ts`.
+Mengisi kedua nilai membuka situs untuk mesin pencari pada build produksi berikutnya. Jangan isi sebelum gerbang rilis terpenuhi. Canonical memakai garis miring di akhir karena alamat tanpa garis miring dialihkan dengan 307. Halaman 404 selalu noindex. Deskripsi wajib diisi pada setiap halaman dan diperiksa oleh `pnpm check`. Halaman statis baru perlu ditambahkan ke `src/pages/sitemap.xml.ts`. Versi `/en` ditambahkan otomatis di sana, dan setiap halaman menautkan kedua bahasa dengan hreflang.
 
 **PASS lokal** untuk format, lint, Astro check, TypeScript, 55/55 unit, build staging, build biasa dan 24/24 smoke. Mode rilis diperiksa manual pada salinan sementara dengan identitas contoh dan satu layanan draf. Layanan draf memberi 404 dan tidak muncul di sitemap.
 

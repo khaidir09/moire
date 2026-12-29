@@ -29,10 +29,18 @@ const routes = [
   "/tentang",
   "/kontak",
   "/privasi",
-];
-for (const path of [...routes, "/layanan/tidak-ada", "/404", "/salah"]) {
+].flatMap((path) => [path, "/en" + path]);
+for (const path of [
+  ...routes,
+  "/layanan/tidak-ada",
+  "/404",
+  "/salah",
+  "/en/salah",
+]) {
   test(`T01 T13 ${path}`, async ({ page }, info) => {
     const missing = !routes.includes(path);
+    const english = path.startsWith("/en/");
+    const prefix = english ? "/en" : "";
     await page.emulateMedia({ reducedMotion: "reduce" });
     const response = await page.goto(path);
     expect(response?.status()).toBe(missing ? 404 : 200);
@@ -41,18 +49,23 @@ for (const path of [...routes, "/layanan/tidak-ada", "/404", "/salah"]) {
       /noindex/,
     );
     if (missing) {
-      await expect(page.locator("h1")).toHaveText("Halaman tidak ditemukan");
+      await expect(page.locator("h1")).toHaveText(
+        english ? "Page not found" : "Halaman tidak ditemukan",
+      );
       await expect(page.locator("main a")).toHaveCount(2);
     }
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('footer a[href="/privasi"]')).toBeVisible();
-    if (["/layanan", "/tentang", "/kontak"].includes(path)) {
+    await expect(
+      page.locator(`footer a[href="${prefix}/privasi"]`),
+    ).toBeVisible();
+    if (/^(\/en)?\/(layanan|tentang|kontak)$/.test(path)) {
       await expect(
         page.locator('nav a[aria-current="page"]:visible'),
       ).toHaveAttribute("href", path);
     }
     const links = await page
-      .locator("a")
+      // Pengalih bahasa pada 404 tetap menunjuk alamat yang sama.
+      .locator(missing ? "a:not([data-language])" : "a")
       .evaluateAll((nodes) => nodes.map((a) => (a as HTMLAnchorElement).href));
     for (const href of new Set(links)) {
       const url = new URL(href);
@@ -65,7 +78,7 @@ for (const path of [...routes, "/layanan/tidak-ada", "/404", "/salah"]) {
       if (url.pathname === new URL(page.url()).pathname && url.hash) {
         await expect(page.locator(url.hash)).toHaveCount(1);
       } else {
-        expect(["/", ...routes]).toContain(url.pathname);
+        expect(["/", "/en", "/en/", ...routes]).toContain(url.pathname);
         if (url.hash) {
           const target = await page.request.get(url.href);
           expect(await target.text()).toContain(
@@ -89,7 +102,7 @@ for (const path of [...routes, "/layanan/tidak-ada", "/404", "/salah"]) {
     }
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     if (missing) {
-      await page.locator('main a[href="/layanan"]').click();
+      await page.locator(`main a[href="${prefix}/layanan"]`).click();
       await expect(page.locator("main h2")).toHaveCount(4);
     }
   });

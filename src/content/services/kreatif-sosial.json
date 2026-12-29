@@ -13,5 +13,20 @@
     "Susun tema dan contoh konten.",
     "Tinjau naskah bersama tim penjualan."
   ],
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "Creative & social",
+    "description": "Turn your main message into stories, visuals, and social media content that answer potential customers’ questions.",
+    "problem": "Content goes out regularly, but potential buyers still ask the same questions before deciding.",
+    "deliverables": [
+      "Editorial calendar",
+      "Sample copy and visual direction for social media"
+    ],
+    "exclusions": ["On-location shoots and comment moderation"],
+    "steps": [
+      "Group the questions that come up most often.",
+      "Develop themes and sample content.",
+      "Review the copy with the sales team."
+    ]
+  }
 }

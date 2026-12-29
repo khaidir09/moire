@@ -1,3 +1,8 @@
+import { documentLang, translator } from "../../i18n";
+
+const lang = documentLang();
+const t = translator(lang);
+
 type Widget = {
   render(container: HTMLElement, options: Record<string, unknown>): string;
   remove(id: string): void;
@@ -60,7 +65,10 @@ export async function challenge(
       const expired = () =>
         reject(
           new VerificationError(
-            "Verifikasi tidak selesai karena waktu habis. Klik Coba lagi dan centang kotak jika muncul.",
+            t(
+              "Verifikasi tidak selesai karena waktu habis. Klik Coba lagi dan centang kotak jika muncul.",
+              "Verification timed out. Click Try again and tick the box if it appears.",
+            ),
           ),
         );
       timeout = window.setTimeout(expired, 180000);
@@ -69,11 +77,14 @@ export async function challenge(
         action: "lead_submit",
         size: container.clientWidth >= 300 ? "normal" : "compact",
         theme: "light",
-        language: "id",
+        language: lang,
         retry: "never",
         "before-interactive-callback": () => {
           guide(
-            "Centang kotak verifikasi Cloudflare di atas. Setelah berhasil, formulir akan dikirim otomatis.",
+            t(
+              "Centang kotak verifikasi Cloudflare di atas. Setelah berhasil, formulir akan dikirim otomatis.",
+              "Tick the Cloudflare verification box above. Once it succeeds, the form is sent automatically.",
+            ),
           );
           container.scrollIntoView({ block: "nearest" });
         },
@@ -86,19 +97,23 @@ export async function challenge(
             keepFeedback = true;
             reject(
               new VerificationError(
-                "Verifikasi Cloudflare gagal (kode " +
-                  code +
-                  "). Isian belum dikirim. Matikan emulasi perangkat di DevTools atau coba di ponsel asli. Jika masih gagal, buka Pemecahan masalah pada widget di atas.",
+                t(
+                  `Verifikasi Cloudflare gagal (kode ${code}). Isian belum dikirim. Matikan emulasi perangkat di DevTools atau coba di ponsel asli. Jika masih gagal, buka Pemecahan masalah pada widget di atas.`,
+                  `Cloudflare verification failed (code ${code}). Your entry was not sent. Turn off device emulation in DevTools or try a real phone. If it still fails, open Troubleshoot in the widget above.`,
+                ),
               ),
             );
             return true;
           }
-          const detail = /^\d{6}$/.test(code) ? " (kode " + code + ")" : "";
+          const detail = /^\d{6}$/.test(code)
+            ? ` (${t("kode", "code")} ${code})`
+            : "";
           reject(
             new VerificationError(
-              "Verifikasi Cloudflare gagal" +
-                detail +
-                ". Isian belum dikirim. Tutup alat pengembang dan klik Coba lagi. Jika tetap gagal, gunakan browser atau jaringan lain.",
+              t(
+                `Verifikasi Cloudflare gagal${detail}. Isian belum dikirim. Tutup alat pengembang dan klik Coba lagi. Jika tetap gagal, gunakan browser atau jaringan lain.`,
+                `Cloudflare verification failed${detail}. Your entry was not sent. Close developer tools and click Try again. If it still fails, use another browser or network.`,
+              ),
             ),
           );
           return true;
@@ -106,7 +121,10 @@ export async function challenge(
         "unsupported-callback": () =>
           reject(
             new VerificationError(
-              "Browser tidak mendukung verifikasi. Gunakan browser terbaru.",
+              t(
+                "Browser tidak mendukung verifikasi. Gunakan browser terbaru.",
+                "Your browser does not support verification. Use an up-to-date browser.",
+              ),
             ),
           ),
       });

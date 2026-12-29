@@ -15,5 +15,22 @@
     "Luncurkan kampanye dan tinjau kualitas permintaan.",
     "Uji satu perbaikan berdasarkan hasil evaluasi."
   ],
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "Integrated growth",
+    "description": "Bring ads, content, website, and sales follow-up together in one campaign plan.",
+    "problem": "Ads bring in visits, but marketing and sales do not yet know which channels lead to relevant conversations.",
+    "deliverables": [
+      "Cross-channel campaign plan",
+      "Flow map from ads to sales",
+      "Evaluation report and experiment priorities"
+    ],
+    "exclusions": ["Media budget and sales team operations"],
+    "steps": [
+      "Agree on the criteria for a suitable prospect.",
+      "Align the ad message, content, and landing page.",
+      "Launch the campaign and review enquiry quality.",
+      "Test one improvement based on the evaluation."
+    ]
+  }
 }

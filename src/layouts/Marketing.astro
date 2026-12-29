@@ -3,20 +3,22 @@ import "../styles/global.css";
 import { site } from "../config/site";
 import { canonical } from "../config/seo";
 import Navigation from "../components/Navigation.astro";
+import { localize } from "../i18n";
+const { lang, t, href, pathFor, current } = localize(Astro.url);
 interface Props {
   title: string;
   description: string;
   index?: boolean;
 }
 const { title, description, index = true } = Astro.props;
-const brand = site.brand ?? "Pratinjau internal";
+const brand = site.brand ?? t("Pratinjau internal", "Internal preview");
 const fullTitle = title + " · " + brand;
 const url =
   Astro.site && index ? canonical(Astro.url.pathname, Astro.site) : undefined;
 ---
 
 <!doctype html>
-<html lang={site.locale}>
+<html lang={lang === "en" ? "en" : site.locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,8 +29,21 @@ const url =
     {url && (
       <>
         <link rel="canonical" href={url} />
+        {(["id", "en", "x-default"] as const).map((code) => (
+          <link
+            rel="alternate"
+            hreflang={code}
+            href={canonical(
+              pathFor(code === "en" ? "en" : "id", current),
+              Astro.site!,
+            )}
+          />
+        ))}
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content="id_ID" />
+        <meta
+          property="og:locale"
+          content={lang === "en" ? "en_US" : "id_ID"}
+        />
         <meta property="og:site_name" content={brand} />
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
@@ -41,17 +56,19 @@ const url =
       href="#utama"
       class="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-surface focus:p-4"
     >
-      Lewati ke konten utama
+      {t("Lewati ke konten utama", "Skip to main content")}
     </a>
     <header
       id="atas"
-      class="relative flex items-center justify-between py-3 md:py-5"
+      class="relative flex items-center justify-between gap-2 py-3 md:py-5"
     >
-      <p class="flex items-center gap-2 text-sm font-bold text-muted">
+      <p class="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 text-sm font-bold text-muted">
         <span class="size-2 rounded-full bg-primary"></span>
         {brand}
         {!Astro.site && site.brand && (
-          <span class="font-normal">Pratinjau internal</span>
+          <span class="font-normal">
+            {t("Pratinjau internal", "Internal preview")}
+          </span>
         )}
       </p>
       <Navigation />
@@ -61,13 +78,19 @@ const url =
     </main>
     <footer class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm font-bold">
       <p>
-        {site.brand && site.brand + " · "}Strategi, kreativitas, dan teknologi
+        {site.brand && site.brand + " · "}
+        {t(
+          "Strategi, kreativitas, dan teknologi",
+          "Strategy, creativity, and technology",
+        )}
       </p>
-      <a class="py-3 underline" href="/privasi">
-        {Astro.site ? "Privasi" : "Privasi (draf)"}
+      <a class="py-3 underline" href={href("/privasi")}>
+        {Astro.site
+          ? t("Privasi", "Privacy")
+          : t("Privasi (draf)", "Privacy (draft)")}
       </a>
       <a class="py-3 underline" href="#atas">
-        Kembali ke atas ↑
+        {t("Kembali ke atas ↑", "Back to top ↑")}
       </a>
     </footer>
   </body>

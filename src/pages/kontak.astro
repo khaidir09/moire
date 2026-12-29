@@ -2,18 +2,27 @@
 import Marketing from "../layouts/Marketing.astro";
 import EmailLink from "../components/EmailLink.astro";
 import ContactForm from "../components/ContactForm.astro";
-import { whatsapp } from "../config/whatsapp";
+import { getWhatsapp } from "../config/whatsapp";
+import { localize } from "../i18n";
+const { lang, t } = localize(Astro.url);
+const whatsapp = getWhatsapp(lang);
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
 // A public build without a site key offers WhatsApp only.
 const form = !Astro.site || Boolean(sitekey);
 ---
 
 <Marketing
-  title="Kontak"
+  title={t("Kontak", "Contact")}
   description={
     form
-      ? "Siapkan kebutuhan konsultasi dan periksa contoh isian kontak di perangkat Anda."
-      : "Hubungi POLARU lewat WhatsApp atau email untuk membahas kebutuhan pemasaran digital bisnis Anda."
+      ? t(
+          "Siapkan kebutuhan konsultasi dan periksa contoh isian kontak di perangkat Anda.",
+          "Prepare for a consultation and check a sample contact form on your device.",
+        )
+      : t(
+          "Hubungi POLARU lewat WhatsApp atau email untuk membahas kebutuhan pemasaran digital bisnis Anda.",
+          "Contact POLARU by WhatsApp or email to discuss your business’s digital marketing needs.",
+        )
   }
 >
   <div
@@ -24,21 +33,32 @@ const form = !Astro.site || Boolean(sitekey);
   >
     <header class="rounded-lg bg-primary p-6 text-surface lg:p-10">
       <h1 class="text-display font-extrabold leading-tight tracking-tight">
-        Kontak
+        {t("Kontak", "Contact")}
       </h1>
       <p class="mt-4 text-lg">
-        Ceritakan apa yang ingin Anda pasarkan dan kendala yang sedang dihadapi.
+        {t(
+          "Ceritakan apa yang ingin Anda pasarkan dan kendala yang sedang dihadapi.",
+          "Tell us what you want to market and the obstacles you are facing.",
+        )}
       </p>
       {form && (
         <div class="mt-8 border-t border-white/50 pt-6">
           <h2 class="text-xl font-bold">
-            {sitekey ? "Uji pengiriman" : "Pratinjau formulir"}
+            {sitekey
+              ? t("Uji pengiriman", "Test submission")
+              : t("Pratinjau formulir", "Form preview")}
           </h2>
           <p class="mt-3 leading-relaxed">
-            Gunakan data contoh.{" "}
+            {t("Gunakan data contoh.", "Use sample data.")}{" "}
             {sitekey
-              ? "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi."
-              : "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman formulir belum tersedia, sehingga Anda tidak akan menerima balasan dari isian ini."}
+              ? t(
+                  "Setelah verifikasi Cloudflare, isian akan dikirim dan dapat disimpan di sistem uji. Tidak ada balasan konsultasi.",
+                  "After Cloudflare verification, your entry will be sent and may be stored in the test system. You will not receive a consultation reply.",
+                )
+              : t(
+                  "Pemeriksaan hanya berlangsung di perangkat Anda. Pengiriman formulir belum tersedia, sehingga Anda tidak akan menerima balasan dari isian ini.",
+                  "Checks run only on your device. Form submission is not available yet, so you will not receive a reply to this entry.",
+                )}
           </p>
         </div>
       )}
@@ -46,8 +66,10 @@ const form = !Astro.site || Boolean(sitekey);
         <div class="mt-8 border-t border-white/50 pt-6">
           <h2 class="text-xl font-bold">WhatsApp</h2>
           <p class="mt-3 leading-relaxed">
-            Tanyakan kebutuhan pemasaran Anda lewat percakapan. Hindari mengirim
-            informasi sensitif.
+            {t(
+              "Tanyakan kebutuhan pemasaran Anda lewat percakapan. Hindari mengirim informasi sensitif.",
+              "Ask about your marketing needs in a chat. Avoid sending sensitive information.",
+            )}
           </p>
           <a
             class="mt-4 inline-flex min-h-11 items-center rounded-sm bg-accent px-5 py-3 font-extrabold text-dark hover:underline focus-visible:outline-white"

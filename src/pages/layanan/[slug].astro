@@ -2,8 +2,10 @@
 import type { InferGetStaticPropsType } from "astro";
 import { getServices } from "../../content/services-data";
 import Marketing from "../../layouts/Marketing.astro";
+import { localize } from "../../i18n";
+const { t, href } = localize(Astro.url);
 export async function getStaticPaths() {
-  return (await getServices()).map(({ id, data }) => ({
+  return (await getServices("id")).map(({ id, data }) => ({
     params: { slug: id },
     props: { service: data },
   }));
@@ -13,8 +15,11 @@ const { service } = Astro.props;
 ---
 
 <Marketing title={service.title} description={service.description}>
-  <a class="inline-flex py-4 font-bold text-primary underline" href="/layanan">
-    ← Semua layanan
+  <a
+    class="inline-flex py-4 font-bold text-primary underline"
+    href={href("/layanan")}
+  >
+    {t("← Semua layanan", "← All services")}
   </a>
   <header class="rounded-lg bg-primary p-6 text-surface lg:p-12">
     <h1 class="text-display font-extrabold leading-tight tracking-tight">
@@ -25,8 +30,8 @@ const { service } = Astro.props;
   <div class="grid gap-8 py-12 md:grid-cols-2">
     {(
       [
-        ["Hasil kerja", service.deliverables],
-        ["Di luar cakupan", service.exclusions],
+        [t("Hasil kerja", "Deliverables"), service.deliverables],
+        [t("Di luar cakupan", "Out of scope"), service.exclusions],
       ] as const
     ).map(([title, items]) => (
       <section class="border-t-2 border-primary pt-5">
@@ -40,7 +45,7 @@ const { service } = Astro.props;
     ))}
   </div>
   <section class="grid gap-6 rounded-lg bg-dark p-6 text-surface md:grid-cols-[2fr_3fr] lg:p-12">
-    <h2>Proses kerja</h2>
+    <h2>{t("Proses kerja", "How we work")}</h2>
     <ol class="list-decimal space-y-4 pl-6 marker:font-bold marker:text-accent">
       {service.steps.map((step) => (
         <li class="pl-2">{step}</li>
@@ -49,9 +54,9 @@ const { service } = Astro.props;
   </section>
   <a
     class="my-8 inline-flex rounded-sm bg-accent px-5 py-4 font-extrabold text-dark hover:underline"
-    href="/#konsultasi"
+    href={href("/#konsultasi")}
   >
-    Siapkan konsultasi
+    {t("Siapkan konsultasi", "Prepare a consultation")}
   </a>
 </Marketing>
 <style>

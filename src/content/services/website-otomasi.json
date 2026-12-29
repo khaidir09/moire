@@ -13,5 +13,20 @@
     "Bangun halaman dan hubungkan formulir ke penerima.",
     "Uji pengiriman dan penanganan kegagalan."
   ],
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "Website & automation",
+    "description": "Connect content to landing pages and follow-up flows so your sales team can respond to every enquiry.",
+    "problem": "Visitors are interested in your product, but their requests are scattered across channels and often miss a follow-up.",
+    "deliverables": [
+      "Landing page with an enquiry form",
+      "Notification flow and testing guide"
+    ],
+    "exclusions": ["Software subscriptions and custom CRM development"],
+    "steps": [
+      "Map the data your team needs.",
+      "Build the page and connect the form to its recipients.",
+      "Test delivery and failure handling."
+    ]
+  }
 }

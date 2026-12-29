@@ -1,43 +1,72 @@
 ---
 import Marketing from "../layouts/Marketing.astro";
 import { getServices } from "../content/services-data";
-import { whatsapp } from "../config/whatsapp";
-const services = await getServices();
+import { getWhatsapp } from "../config/whatsapp";
+import { localize } from "../i18n";
+const { lang, t, href } = localize(Astro.url);
+const whatsapp = getWhatsapp(lang);
+const services = await getServices(lang);
 const steps = [
   [
-    "Petakan perjalanan pelanggan",
-    "Dari mana orang mengenal bisnis Anda? Telusuri langkah mereka sampai menghubungi tim penjualan.",
+    t("Petakan perjalanan pelanggan", "Map the customer journey"),
+    t(
+      "Dari mana orang mengenal bisnis Anda? Telusuri langkah mereka sampai menghubungi tim penjualan.",
+      "How do people discover your business? Trace each step they take until they contact your sales team.",
+    ),
   ],
   [
-    "Bangun satu kampanye",
-    "Satukan pesan iklan, konten sosial, dan halaman tujuan dengan satu ajakan yang jelas.",
+    t("Bangun satu kampanye", "Build one campaign"),
+    t(
+      "Satukan pesan iklan, konten sosial, dan halaman tujuan dengan satu ajakan yang jelas.",
+      "Unite your ad message, social content, and landing page around one clear call to action.",
+    ),
   ],
   [
-    "Ukur dan perbaiki",
-    "Bandingkan jumlah kunjungan dengan pertanyaan yang relevan. Uji perubahan di titik yang paling banyak ditinggalkan.",
+    t("Ukur dan perbaiki", "Measure and improve"),
+    t(
+      "Bandingkan jumlah kunjungan dengan pertanyaan yang relevan. Uji perubahan di titik yang paling banyak ditinggalkan.",
+      "Compare visits with relevant enquiries. Test changes where most people drop off.",
+    ),
   ],
 ];
 ---
 
 <Marketing
-  title="Agensi kreatif dan pemasaran digital"
-  description="Padukan strategi pemasaran, konten kreatif, dan website untuk mengukur kampanye mana yang mendatangkan calon pelanggan."
+  title={t(
+    "Agensi kreatif dan pemasaran digital",
+    "Creative and digital marketing agency",
+  )}
+  description={t(
+    "Padukan strategi pemasaran, konten kreatif, dan website untuk mengukur kampanye mana yang mendatangkan calon pelanggan.",
+    "Combine marketing strategy, creative content, and websites to measure which campaigns bring in potential customers.",
+  )}
 >
   <section class="grid items-center rounded-lg bg-primary text-surface md:grid-cols-[56%_44%]">
-    <div class="p-6 md:pr-0 lg:p-12 lg:pr-0">
-      <p class="mb-6 text-sm font-bold">Agensi kreatif dan pemasaran digital</p>
+    <div class="min-w-0 p-6 md:pr-0 lg:p-12 lg:pr-0">
+      <p class="mb-6 text-sm font-bold">
+        {t(
+          "Agensi kreatif dan pemasaran digital",
+          "Creative and digital marketing agency",
+        )}
+      </p>
       <h1 class="text-display font-extrabold leading-[1.07] tracking-[-0.055em]">
-        Ubah perhatian audiens menjadi peluang penjualan.
+        {t(
+          "Ubah perhatian audiens menjadi peluang penjualan.",
+          "Turn audience attention into sales opportunities.",
+        )}
       </h1>
       <p class="my-6 max-w-lg leading-relaxed lg:text-lg">
-        Kami memadukan strategi pemasaran, konten kreatif, dan website agar Anda
-        bisa mengukur kampanye mana yang mendatangkan calon pelanggan.
+        {t(
+          "Kami memadukan strategi pemasaran, konten kreatif, dan website agar Anda bisa mengukur kampanye mana yang mendatangkan calon pelanggan.",
+          "We combine marketing strategy, creative content, and websites so you can measure which campaigns bring in potential customers.",
+        )}
       </p>
       <a
         class="inline-flex items-center gap-5 rounded-sm bg-accent px-5 py-4 font-extrabold text-dark hover:bg-surface focus-visible:outline-white"
         href="#konsultasi"
       >
-        Siapkan konsultasi <span aria-hidden="true">↓</span>
+        {t("Siapkan konsultasi", "Prepare a consultation")}{" "}
+        <span aria-hidden="true">↓</span>
       </a>
     </div>
     <svg
@@ -61,14 +90,16 @@ const steps = [
   </section>
   {services.length > 0 && (
     <section id="layanan" tabindex="-1" class="py-12 lg:py-24">
-      <h2>Layanan yang saling terhubung</h2>
+      <h2>
+        {t("Layanan yang saling terhubung", "Services that work together")}
+      </h2>
       <div class="mt-8 grid gap-6 md:grid-cols-3">
         {services.slice(0, 3).map(({ id, data }) => (
           <article class="border-t-2 border-primary pt-5">
             <h3>
               <a
                 class="inline-flex min-h-11 items-center hover:underline"
-                href={`/layanan/${id}`}
+                href={href(`/layanan/${id}`)}
               >
                 {data.title}
               </a>
@@ -79,9 +110,9 @@ const steps = [
       </div>
       <a
         class="mt-6 inline-flex py-3 font-bold text-primary underline"
-        href="/layanan"
+        href={href("/layanan")}
       >
-        Jelajahi semua layanan
+        {t("Jelajahi semua layanan", "Explore all services")}
       </a>
     </section>
   )}
@@ -90,7 +121,7 @@ const steps = [
     tabindex="-1"
     class="grid gap-8 rounded-lg bg-dark p-6 text-surface md:grid-cols-[2fr_3fr] lg:p-12"
   >
-    <h2>Proses kerja</h2>
+    <h2>{t("Proses kerja", "How we work")}</h2>
     <ol class="grid gap-8">
       {steps.map(([name, description], i) => (
         <li class="flex gap-4">
@@ -108,16 +139,25 @@ const steps = [
     tabindex="-1"
     class="grid gap-8 py-12 md:grid-cols-[2fr_3fr] lg:py-24"
   >
-    <h2>Pertanyaan umum</h2>
+    <h2>{t("Pertanyaan umum", "Frequently asked questions")}</h2>
     <div>
       {[
         [
-          "Apakah perlu membuat website baru?",
-          "Belum tentu. Periksa dulu apakah pengunjung bisa memahami penawaran dan menemukan cara menghubungi Anda dari ponsel.",
+          t("Apakah perlu membuat website baru?", "Do I need a new website?"),
+          t(
+            "Belum tentu. Periksa dulu apakah pengunjung bisa memahami penawaran dan menemukan cara menghubungi Anda dari ponsel.",
+            "Not necessarily. First check whether visitors can understand your offer and find how to contact you on a phone.",
+          ),
         ],
         [
-          "Bagaimana mengukur hasil kampanye?",
-          "Catat sumber setiap pertanyaan dan berapa yang berlanjut ke percakapan penjualan. Klik tombol kontak saja belum menunjukkan adanya permintaan.",
+          t(
+            "Bagaimana mengukur hasil kampanye?",
+            "How do I measure campaign results?",
+          ),
+          t(
+            "Catat sumber setiap pertanyaan dan berapa yang berlanjut ke percakapan penjualan. Klik tombol kontak saja belum menunjukkan adanya permintaan.",
+            "Record the source of every enquiry and how many lead to a sales conversation. Clicks on a contact button alone do not show demand.",
+          ),
         ],
       ].map(([q, a]) => (
         <details class="border-b border-muted/40 py-3">
@@ -132,11 +172,12 @@ const steps = [
     tabindex="-1"
     class="rounded-lg bg-accent p-6 lg:p-12"
   >
-    <h2>Siapkan konsultasi</h2>
+    <h2>{t("Siapkan konsultasi", "Prepare a consultation")}</h2>
     <p class="mt-4 max-w-2xl text-lg">
-      Catat produk yang ingin Anda pasarkan, siapa calon pembelinya, dan satu
-      kendala utama. Bawa contoh kampanye terakhir agar kita bisa membahas apa
-      yang perlu diperbaiki.
+      {t(
+        "Catat produk yang ingin Anda pasarkan, siapa calon pembelinya, dan satu kendala utama. Bawa contoh kampanye terakhir agar kita bisa membahas apa yang perlu diperbaiki.",
+        "Note the product you want to market, who its potential buyers are, and one main obstacle. Bring an example of your latest campaign so we can discuss what to improve.",
+      )}
     </p>
     <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-bold">
       {whatsapp && (
@@ -148,8 +189,10 @@ const steps = [
           Chat WhatsApp
         </a>
       )}
-      <a class="inline-flex py-3 underline" href="/kontak">
-        {Astro.site ? "Lihat halaman kontak" : "Buka pratinjau formulir"}
+      <a class="inline-flex py-3 underline" href={href("/kontak")}>
+        {Astro.site
+          ? t("Lihat halaman kontak", "View the contact page")
+          : t("Buka pratinjau formulir", "Open the form preview")}
       </a>
     </div>
   </section>

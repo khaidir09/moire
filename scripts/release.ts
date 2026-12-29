@@ -14,6 +14,13 @@ const previewCopy = [
   /\busulan\b/i,
   /\bmasih (dalam pen|di)injau/i,
   /\bbelum (ditetapkan|dikonfirmasi|tersedia)\b/i,
+  /\bpreview\b/i,
+  /\bdraft\b/i,
+  /\btest (entry|system|submission)\b/i,
+  /\bsample (data|contact)\b/i,
+  /\bproposed\b/i,
+  /\bunder review\b/i,
+  /\bnot (been (set|confirmed)|available yet)\b/i,
 ];
 
 export function findReleaseProblems(

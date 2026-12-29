@@ -46,6 +46,8 @@ it("accepts a complete release build", () => {
 it.each([
   ["preview copy", "assets/index.html", page("/", "Buka pratinjau formulir")],
   ["draft notice", "assets/index.html", page("/", "Privasi (draf)")],
+  ["English preview copy", "assets/index.html", page("/", "Form preview")],
+  ["English draft", "assets/index.html", page("/", "Privacy (draft)")],
   ["script copy", "assets/_astro/a.js", '"Isian uji sudah diterima"'],
   ["noindex", "assets/index.html", page("/", '<meta name="robots">')],
   ["inline code", "assets/index.html", page("/", "<style>a{}</style>")],

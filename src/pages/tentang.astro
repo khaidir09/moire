@@ -1,38 +1,55 @@
 ---
 import Marketing from "../layouts/Marketing.astro";
+import { localize } from "../i18n";
+const { t, href } = localize(Astro.url);
 const roles = [
   [
-    "Strategi",
-    "Menentukan calon pembeli yang ingin dijangkau dan pertanyaan yang perlu dijawab sebelum mereka menghubungi bisnis Anda.",
+    t("Strategi", "Strategy"),
+    t(
+      "Menentukan calon pembeli yang ingin dijangkau dan pertanyaan yang perlu dijawab sebelum mereka menghubungi bisnis Anda.",
+      "Defines which potential buyers to reach and which questions to answer before they contact your business.",
+    ),
   ],
   [
-    "Kreatif",
-    "Mengolah pertanyaan itu menjadi naskah, visual, dan contoh konten yang menjelaskan penawaran dengan bahasa pelanggan.",
+    t("Kreatif", "Creative"),
+    t(
+      "Mengolah pertanyaan itu menjadi naskah, visual, dan contoh konten yang menjelaskan penawaran dengan bahasa pelanggan.",
+      "Turns those questions into copy, visuals, and sample content that explain your offer in your customers’ language.",
+    ),
   ],
   [
-    "Teknologi",
-    "Menyusun halaman tujuan dan alur tindak lanjut agar tim penjualan tahu apa yang dibutuhkan calon pembeli.",
+    t("Teknologi", "Technology"),
+    t(
+      "Menyusun halaman tujuan dan alur tindak lanjut agar tim penjualan tahu apa yang dibutuhkan calon pembeli.",
+      "Builds the landing page and follow-up flow so your sales team knows what potential buyers need.",
+    ),
   ],
 ];
 ---
 
 <Marketing
-  title="Tentang kami"
-  description="Kenali cara kerja strategi, kreatif, dan teknologi dalam merancang satu kampanye pemasaran."
+  title={t("Tentang kami", "About us")}
+  description={t(
+    "Kenali cara kerja strategi, kreatif, dan teknologi dalam merancang satu kampanye pemasaran.",
+    "See how strategy, creative, and technology work together to shape one marketing campaign.",
+  )}
 >
   <header class="rounded-lg bg-primary p-6 text-surface lg:p-12">
-    <p class="mb-6 font-bold">Tentang kami</p>
+    <p class="mb-6 font-bold">{t("Tentang kami", "About us")}</p>
     <h1 class="max-w-4xl text-display font-extrabold leading-tight tracking-tight">
-      Satu kampanye, tiga peran.
+      {t("Satu kampanye, tiga peran.", "One campaign, three roles.")}
     </h1>
     <p class="mt-6 max-w-2xl text-lg">
-      Kami merancang pemasaran dari sudut pandang calon pembeli. Apa yang mereka
-      lihat pertama kali, apa yang membuat mereka ragu, dan seberapa mudah
-      mereka bisa bertanya?
+      {t(
+        "Kami merancang pemasaran dari sudut pandang calon pembeli. Apa yang mereka lihat pertama kali, apa yang membuat mereka ragu, dan seberapa mudah mereka bisa bertanya?",
+        "We design marketing from the potential buyer’s point of view. What do they see first, what makes them hesitate, and how easily can they ask a question?",
+      )}
     </p>
   </header>
   <section class="grid gap-8 py-12 md:grid-cols-[2fr_3fr] lg:py-24">
-    <h2 class="text-3xl font-extrabold tracking-tight">Pembagian kerja</h2>
+    <h2 class="text-3xl font-extrabold tracking-tight">
+      {t("Pembagian kerja", "Who does what")}
+    </h2>
     <dl class="grid gap-8">
       {roles.map(([role, description]) => (
         <div class="border-t-2 border-primary pt-4">
@@ -44,15 +61,19 @@ const roles = [
   </section>
   <section class="rounded-lg bg-dark p-6 text-surface lg:p-12">
     <h2 class="text-3xl font-extrabold tracking-tight">
-      Cara kami mengambil keputusan
+      {t("Cara kami mengambil keputusan", "How we make decisions")}
     </h2>
     <p class="my-5 max-w-2xl leading-relaxed">
-      Kami mulai dengan pertanyaan yang sering diterima tim penjualan. Jika
-      banyak orang menanyakan hal yang sama setelah membaca iklan, kami meninjau
-      kejelasan pesannya bersama Anda sebelum menyarankan tambahan anggaran.
+      {t(
+        "Kami mulai dengan pertanyaan yang sering diterima tim penjualan. Jika banyak orang menanyakan hal yang sama setelah membaca iklan, kami meninjau kejelasan pesannya bersama Anda sebelum menyarankan tambahan anggaran.",
+        "We start with the questions your sales team hears most often. If many people ask the same thing after reading an ad, we review how clear the message is with you before suggesting a bigger budget.",
+      )}
     </p>
-    <a class="inline-flex py-3 font-bold text-accent underline" href="/layanan">
-      Jelajahi layanan
+    <a
+      class="inline-flex py-3 font-bold text-accent underline"
+      href={href("/layanan")}
+    >
+      {t("Jelajahi layanan", "Explore services")}
     </a>
   </section>
 </Marketing>
