@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { site } from "../config/site";
 import { canonical } from "../config/seo";
+import EmailLink from "../components/EmailLink.astro";
 import Navigation from "../components/Navigation.astro";
 import { localize } from "../i18n";
 const { lang, t, href, pathFor, current } = localize(Astro.url);
@@ -77,6 +78,17 @@ const url =
       <slot />
     </main>
     <footer class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm font-bold">
+      <address class="flex w-full flex-wrap items-center gap-x-6 not-italic">
+        <p class="py-3">{site.company.name}</p>
+        <p class="w-full font-normal">{site.company.address}</p>
+        <a
+          class="py-3 underline"
+          href={"tel:" + site.company.phone.replace(/^0/, "+62")}
+        >
+          {site.company.phone}
+        </a>
+        <EmailLink class="py-3 underline" />
+      </address>
       <p>
         {site.brand && site.brand + " · "}
         {t(
