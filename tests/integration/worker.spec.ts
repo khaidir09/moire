@@ -64,6 +64,7 @@ test("T01 tautan lokal dan isolasi pratinjau", async ({ page, request }) => {
     .evaluateAll((nodes) => nodes.map((a) => (a as HTMLAnchorElement).href))) {
     const url = new URL(href);
     if (url.origin === "https://wa.me") continue;
+    if (["mailto:", "tel:"].includes(url.protocol)) continue;
     expect((await request.get(url.href)).status()).toBe(200);
     if (url.hash) await expect(page.locator(url.hash)).toHaveCount(1);
   }

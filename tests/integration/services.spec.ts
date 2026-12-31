@@ -58,6 +58,15 @@ for (const path of [
     await expect(
       page.locator(`footer a[href="${prefix}/privasi"]`),
     ).toBeVisible();
+    const company = page.locator("footer address");
+    await expect(company).toContainText("CV ARKANA TRISINERGI");
+    await expect(company).toContainText("Gerilya II No. 25");
+    await expect(company.locator('a[href^="tel:"]')).toHaveText(
+      "0882020637104",
+    );
+    await expect(company.locator('a[href^="mailto:"]')).toHaveText(
+      "agency@polaru.id",
+    );
     if (/^(\/en)?\/(layanan|tentang|kontak)$/.test(path)) {
       await expect(
         page.locator('nav a[aria-current="page"]:visible'),
@@ -72,6 +81,12 @@ for (const path of [
       if (url.origin === "https://wa.me") {
         expect(url.pathname).toMatch(/^\/628\d{8,11}$/);
         expect([...url.searchParams.keys()]).toEqual(["text"]);
+        continue;
+      }
+      if (["mailto:", "tel:"].includes(url.protocol)) {
+        expect(["mailto:agency@polaru.id", "tel:+62882020637104"]).toContain(
+          href,
+        );
         continue;
       }
       expect(url.origin).toBe(new URL(page.url()).origin);
